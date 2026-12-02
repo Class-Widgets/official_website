@@ -1,0 +1,95 @@
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes modal-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(12px) scale(0.96); }
+}
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes download-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@property --digit-reveal {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes digit-wipe-out {
+  from {
+    --digit-reveal: 0%;
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.7;
+  }
+  to {
+    --digit-reveal: 108%;
+    opacity: 0;
+  }
+}
+
+@keyframes digit-wipe-in {
+  from {
+    --digit-reveal: 0%;
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.55;
+  }
+  to {
+    --digit-reveal: 108%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .pill.is-pressed,
+  .pill--dragging {
+    transform: none !important;
+  }
+}

@@ -1,34 +1,46 @@
 {
-  "name": "official-website-new",
+  "name": "cw_official_website",
+  "private": true,
   "type": "module",
-  "version": "0.0.1",
+  "packageManager": "npm@11.19.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "build": "react-router build --config vite.config.ts",
+    "dev": "react-router dev --config vite.config.ts",
+    "lint": "eslint .",
+    "typecheck": "react-router typegen && tsc",
+    "prepare": "husky"
   },
   "dependencies": {
-    "@astrojs/partytown": "^2.1.4",
-    "@astrojs/react": "^4.3.0",
-    "@gudupao/astro-i18n": "latest",
-    "@tailwindcss/vite": "^4.1.7",
-    "@types/aos": "^3.0.7",
-    "aos": "3.0.0-beta.6",
-    "astro": "^5.8.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sharp": "^0.34.2",
-    "sharp-ico": "^0.1.5",
-    "tailwindcss": "^4.1.7"
+    "@gsap/react": "^2.1.2",
+    "@types/mdx": "^2.0.14",
+    "fumadocs-core": "^16.19.8",
+    "fumadocs-mdx": "^15.6.4",
+    "gsap": "^3.15.0",
+    "i18next": "^26.3.6",
+    "isbot": "^5.2.1",
+    "lucide-react": "^1.31.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-i18next": "^17.0.11",
+    "react-router": "^8.3.0"
   },
   "devDependencies": {
-    "@trivago/prettier-plugin-sort-imports": "^5.2.2",
-    "@types/react": "^19.1.6",
-    "prettier": "^3.5.3",
-    "prettier-plugin-astro": "^0.14.1",
-    "prettier-plugin-css-order": "^2.1.2",
-    "prettier-plugin-sort-json": "^4.1.1",
-    "prettier-plugin-tailwindcss": "^0.6.11"
+    "@eslint/js": "^10.0.1",
+    "@react-router/dev": "^8.3.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.20.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "eslint": "^10.8.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.11.0",
+    "husky": "^9.1.7",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.67.0",
+    "vite": "^8.2.1"
   }
 }

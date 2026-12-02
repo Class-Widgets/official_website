@@ -1,17 +1,28 @@
 {
+  "include": [
+    "src/**/*",
+    ".react-router/types/**/*",
+    "react-router.config.ts",
+    "vite.config.ts"
+  ],
   "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "types": ["node"],
     "baseUrl": ".",
+    "ignoreDeprecations": "5.0",
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "jsxImportSource": "react",
+    "rootDirs": [".", "./.react-router/types"],
     "paths": {
-      "@/*": ["./*"]
+      "~/*": ["./src/*"]
     },
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true
-  },
-  "exclude": ["dist"],
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "components/**/*.tsx", "plat.ts"]
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": true
+  }
 }

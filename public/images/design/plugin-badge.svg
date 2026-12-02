@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="51.8438" height="51.8438" viewBox="0 0 51.8438 51.8438" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 8">
+<foreignObject x="-5.25" y="-5.25" width="62.3438" height="62.3438"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2.62px);clip-path:url(#bgblur_0_0_867_clip_path);height:100%;width:100%"></div></foreignObject><g id="Ellipse 3" data-figma-bg-blur-radius="5.25">
+<circle cx="25.9219" cy="25.9219" r="25.9219" fill="url(#paint0_radial_0_867)" fill-opacity="0.75"/>
+<circle cx="25.9219" cy="25.9219" r="25.2656" stroke-width="1.3125" stroke="url(#paint1_linear_0_867)" stroke-opacity="0.75"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_867_clip_path" transform="translate(5.25 5.25)"><circle cx="25.9219" cy="25.9219" r="25.9219"/>
+</clipPath><radialGradient id="paint0_radial_0_867" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(25.4328 27.3891) rotate(-128.328) scale(20.7743 66.1775)">
+<stop stop-color="#9011FF" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#F97EFF"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_867" x1="19.1448" y1="4.97465" x2="45.977" y2="30.8982" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.456731" stop-color="white" stop-opacity="0"/>
+<stop offset="0.798077" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

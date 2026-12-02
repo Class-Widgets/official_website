@@ -1,16 +1,216 @@
-![截屏](readme_image.jpeg)
+# Class Widgets 2 官网
 
-# Class Widgets Offcial Website
+基于 React、React Router、TypeScript 和 Tailwind CSS 构建，教程文档使用 Fumadocs MDX。按照 Figma `Home-PC`（300:262）、`Components`（289:215）和 `Assets`（1341:81）实现，使用单一浅色外观。
 
-## 🧞 命令
+## 开发与检查
 
-所有命令都在项目根目录下通过终端运行：
+需要 Node.js 22.12 或更新版本。使用 npm 安装依赖：
 
-| 命令                   | 操作                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm i`               | 安装依赖                            |
-| `pnpm dev`             | 启动本地开发服务器，地址为 `http://localhost:4321/`      |
-| `pnpm build`           | 构建生产环境站点到 `./dist/` 目录          |
-| `pnpm preview`         | 在部署前本地预览构建结果     |
-| `pnpm astro ...`       | 运行 Astro CLI 命令，如 `astro add`, `astro check` |
-| `pnpm astro --help`    | 获取 Astro CLI 帮助信息                     |
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm run build
+```
+
+WebStorm 可直接在根目录 `package.json` 的 npm Scripts 中运行 `dev`。
+
+静态产物位于 `build/client`。首页、`/download`、`/community` 和 `/docs` 在构建时预渲染，不需要运行生产服务端。托管时可配置其他路径回退到首页。
+
+## 文档撰写
+
+文档内容位于 `content/docs`，访问路径统一以 `/docs` 开头。`content/docs/index.mdx` 是文档首页，其他 `.md` 或 `.mdx` 文件会根据目录和文件名自动生成页面。
+
+文档按读者分为两个部分：
+
+- `guide/`：面向普通用户的快速上手指南。
+- `development/`：面向插件、Widget 和界面开发者的开发文档。
+
+最小页面结构：
+
+```mdx
+---
+title: 安装
+---
+
+## Windows
+
+在正文中填写安装步骤。
+```
+
+注意：
+
+- `title` 必填，并会显示为页面标题和侧栏名称。
+- 页面标题由文档框架统一渲染，正文标题从 `##` 开始，不需要再写 `#`，否则会出现重复的一级标题。
+- 文件名建议使用小写英文和短横线，例如 `getting-started.mdx`、`import-calendar.mdx`。
+- 默认中文文件不带语言后缀，英文和日文分别使用 `.en.mdx`、`.ja.mdx`。
+
+### 国际化结构
+
+站点按 URL 路径区分语言，简体中文为默认语言且不带前缀：
+
+- 中文：`/`、`/docs`、`/download`、`/community`
+- 英文：`/en`、`/en/docs`、`/en/download`、`/en/community`
+- 日文：`/ja`、`/ja/docs`、`/ja/download`、`/ja/community`
+
+推荐目录结构：
+
+```text
+content/docs/
+├── index.mdx
+├── index.en.mdx
+├── index.ja.mdx
+├── meta.json
+├── meta.en.json
+├── meta.ja.json
+├── guide/
+│   ├── meta.json
+│   ├── meta.en.json
+│   ├── meta.ja.json
+│   ├── index.mdx
+│   ├── index.en.mdx
+│   └── index.ja.mdx
+└── development/
+    ├── meta.json
+    ├── meta.en.json
+    ├── meta.ja.json
+    ├── index.mdx
+    ├── index.en.mdx
+    └── index.ja.mdx
+```
+
+规则：
+
+- 同一页面必须放在相同目录，并使用相同基础文件名。
+- 中文使用 `page.mdx`，英文使用 `page.en.mdx`，日文使用 `page.ja.mdx`。
+- 目录标题和排序使用 `meta.json`；对应语言使用 `meta.en.json`、`meta.ja.json`。
+- 缺少某语言的正文或 `meta` 文件时自动回退中文。
+- 正文中的 `/docs/...` 站内链接会自动保留当前语言路径前缀。
+- 页面标题和正文按语言分别撰写，文件名、目录层级和链接目标保持一致。
+
+### 新增页面
+
+直接在 `content/docs` 中新建 `.mdx` 文件。例如：
+
+```text
+content/docs/
+├── index.mdx
+├── getting-started.mdx
+└── advanced/
+    ├── meta.json
+    ├── index.mdx
+    └── plugins.mdx
+```
+
+对应地址：
+
+- `content/docs/getting-started.mdx` → `/docs/getting-started`
+- `content/docs/advanced/index.mdx` → `/docs/advanced`
+- `content/docs/advanced/plugins.mdx` → `/docs/advanced/plugins`
+
+保存文件后，开发服务器会自动更新页面与侧栏。若开发服务器是在新增教程路由之前启动的，需要重启一次 `npm run dev`。
+
+### 目录与排序
+
+默认按文件名排序。需要调整侧栏标题、顺序或分组时，在对应目录添加 `meta.json`：
+
+```json
+{
+  "title": "高级教程",
+  "pages": [
+    "index",
+    "---扩展---",
+    "plugins",
+    "themes",
+    "..."
+  ]
+}
+```
+
+- `title` 是侧栏中的目录名称。
+- `pages` 按数组顺序展示页面。
+- `---扩展---` 会生成一个分组分隔标题。
+- `...` 表示在指定顺序之后自动收录剩余页面。
+- 一旦提供 `pages`，没有列出的页面和目录不会进入导航。新增页面后如果侧栏没有出现，先检查这里。
+- 页面地址在整个导航树中不能重复。
+
+### 正文格式
+
+常用 Markdown 写法：
+
+````mdx
+## 安装前准备
+
+正文段落。
+
+### 下载文件
+
+1. 打开下载页面。
+2. 选择对应平台。
+3. 解压或运行安装程序。
+
+- 列表项
+- 另一个列表项
+
+[前往安装教程](/docs/getting-started)
+
+```ts
+const platform = "windows";
+```
+````
+
+链接教程内其他页面时，建议使用 `/docs/...` 开头的站内绝对路径。代码块请标注语言，例如 `ts`、`json`、`bash`，方便后续增加语法高亮。
+
+### 图片资源
+
+将图片放在 `public/images/docs`，然后在文档中使用绝对路径：
+
+```mdx
+![课程表编辑器界面预览](/images/docs/schedule-editor.png)
+```
+
+文件名使用小写英文和短横线，避免中文路径和空格。图片必须有能说明内容的替代文本。
+
+### 本地预览与检查
+
+```sh
+npm run dev
+```
+
+打开 `http://localhost:5173/docs` 检查页面和侧栏。提交前运行：
+
+```sh
+npm run typecheck
+npm run lint
+npm run build
+```
+
+调整教程路由、内容源或导航组件时，还应检查桌面侧栏、移动端菜单和直接访问具体文档 URL 是否正常。
+
+## 控件与页面
+
+- `src/components/ui/controls.tsx`：Pill、Button、NavButton、Window。材质、按压光晕、拖动阻尼和弹性回弹参考 RinLit_Offical 的同名控件，使用 React 事件与原生 dialog 实现。
+- `src/routes/home.tsx`：首页各区块、课程表编辑器切换、主题切换、导航和语言菜单。
+- `src/components/site-panels.tsx`：获取窗口与社区窗口。
+- `src/routes/docs.tsx`：教程页面、桌面侧栏和移动端文档菜单。
+- `content/docs`：教程 Markdown/MDX 内容。
+- `src/lib/docs-collection.ts`：Fumadocs 内容集合配置。
+- `src/lib/source.ts`：文档页面树、路由与查询接口。
+- `src/lib/i18n.ts`：教程支持的语言、默认语言、文件后缀解析和中文回退规则。
+- `src/app.css`：Tailwind 组件层、自定义材质变量、响应式布局和减少动态效果支持。
+- `src/lib/copy.ts`：中文、英文、日文文案与路径本地化工具。中文使用无前缀路径，英文使用 `/en/...`，日文使用 `/ja/...`。
+
+字体沿用参考控件的 Sarasa 字体优先级，并提供系统字体回退。设计稿中的功能介绍占位文案仍作为草稿保留；英文与日文为实现时的初稿翻译。产品截图中的文字属于原始素材，不会随界面语言切换。
+
+## 下载数据
+
+下载窗口始终读取 `/2/releases.json`，源文件保持在仓库的 `public/2/releases.json`，字段结构为 `release` / `alpha` → `version` / `url`。仅展示数据中实际提供的下载 URL，不拼接文件名，也不添加代理前缀。现有版本更新 workflow 的源文件路径保留。
+
+Vite 的 `publicDir` 指向根目录 `public`，该目录内容会原样进入静态产物。
+
+## 设计资源
+
+`public/images/design` 保存从 Figma 导出的原始图片与 SVG。六张高亮背景按照素材库的导出说明使用图片；课程表编辑器、主题预览和插件图标分别对应设计稿中的素材。
+
+素材来源：Figma 文件 `bKhKtdylpTtEhxquE17aad`。没有使用页面截图作为实现，也没有运行时 Figma 临时链接。
