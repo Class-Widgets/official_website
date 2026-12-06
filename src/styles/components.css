@@ -509,10 +509,10 @@
     @apply gap-2.5;
   }
   .theme-card__preview {
-    @apply flex min-w-0 flex-1 items-center justify-center;
+    @apply flex min-w-0 flex-1 items-center justify-center self-stretch;
   }
   .theme-card__preview img {
-    @apply w-full max-w-[500px] object-contain;
+    @apply size-full object-contain;
     animation: art-in 240ms ease-out;
   }
   .more-grid {

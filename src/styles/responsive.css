@@ -99,6 +99,9 @@
   .more-card > p {
     font-size: 17px;
   }
+  .more-card--report__scene > p {
+    font-size: 17px;
+  }
   .more-card--report {
     padding: 32px 42px;
   }
@@ -330,6 +333,7 @@
   .theme-card__preview img {
     max-height: 160px;
     width: auto;
+    height: auto;
     max-width: 100%;
   }
   .more-grid {

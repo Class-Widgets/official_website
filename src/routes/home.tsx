@@ -604,18 +604,34 @@ function Editor({ copy }: { copy: Copy }) {
 function Themes({ copy }: { copy: Copy }) {
   const [selected, setSelected] = useState(0);
   const tabId = useId();
-  const options = [
-    copy.lightEffect,
-    copy.classic,
-    copy.skeuomorphic,
-    copy.fluent,
+  const themes = [
+    {
+      label: copy.lightEffect,
+      image: "theme-default.png",
+      width: 450,
+      height: 195,
+    },
+    {
+      label: copy.classic,
+      image: "theme-cw1.png",
+      width: 450,
+      height: 201,
+    },
+    {
+      label: copy.skeuomorphic,
+      image: "theme-vista.png",
+      width: 450,
+      height: 199,
+    },
+    {
+      label: copy.fluent,
+      image: "theme-win10.png",
+      width: 450,
+      height: 178,
+    },
   ];
-  const images = [
-    "theme-light.png",
-    "theme-cw1.png",
-    "theme-vista.png",
-    "theme-classic.png",
-  ];
+  const options = themes.map((theme) => theme.label);
+  const activeTheme = themes[selected];
   return (
     <article className="theme-card">
       <p>{copy.themeTitle}</p>
@@ -634,10 +650,10 @@ function Themes({ copy }: { copy: Copy }) {
           aria-labelledby={`${tabId}-tab-${selected}`}
         >
           <Art
-            key={images[selected]}
-            name={images[selected]}
-            width={500}
-            height={202}
+            key={activeTheme.image}
+            name={activeTheme.image}
+            width={activeTheme.width}
+            height={activeTheme.height}
             alt={`${options[selected]} · ${copy.themeAlt}`}
           />
         </div>
