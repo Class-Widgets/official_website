@@ -375,13 +375,7 @@ export function DownloadContent({
   );
 }
 
-export function CommunityContent({
-  copy,
-  locale,
-}: {
-  copy: Copy;
-  locale: Locale;
-}) {
+export function CommunityContent({ copy }: { copy: Copy }) {
   const items = [
     { label: copy.qq, href: "https://qm.qq.com/q/LrSAgiQvu" },
     { label: copy.discord, href: "https://discord.gg/xhZqhGuBxu" },
@@ -393,7 +387,7 @@ export function CommunityContent({
   return (
     <div className="community-content">
       <div className="window-intro">
-        <h3>{copy.communityTitle}</h3>
+        <h3>{copy.communityHeading}</h3>
         <p>{copy.communityDescription}</p>
       </div>
       <div className="community-links">
@@ -413,7 +407,13 @@ export function CommunityContent({
           </div>
         ))}
       </div>
-      <Button flat href={localePath(locale, DOCS)}>
+      <Button
+        flat
+        href="https://www.yuque.com/rinlit/standards/"
+        target="_blank"
+        rel="noreferrer"
+        data-external-title={copy.communityRules}
+      >
         {copy.communityRules}
       </Button>
     </div>

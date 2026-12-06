@@ -133,18 +133,19 @@
   .docs-prose .task-list-item input { @apply mr-2; accent-color: var(--color-primary-500); }
   .docs-prose :where(kbd) { @apply rounded-md border px-1.5 py-0.5 text-[0.85em]; border-color: var(--border-strong); }
   .docs-prose [data-footnotes] { @apply mt-10 border-t pt-4 text-sm; border-color: var(--border-strong); }
-  .docs-cards { @apply my-6 grid grid-cols-1 gap-3 sm:grid-cols-2; }
+  .docs-cards {
+    @apply my-6 grid gap-3;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
   .docs-card {
-    @apply block min-w-0 rounded-[24px] border p-5;
-    border-color: var(--border-strong);
-    background: rgb(255 255 255 / 40%);
+    @apply block min-w-0 rounded-[24px] bg-white p-5;
   }
   .docs-prose .docs-card--link {
     @apply no-underline;
     color: inherit;
-    transition: background-color 180ms ease, border-color 180ms ease;
+    transition: filter 180ms ease;
   }
-  .docs-card--link:hover { background: var(--pill-bg-hover); border-color: rgb(19 131 161 / 25%); }
+  .docs-card--link:hover { filter: brightness(0.985); }
   .docs-card__icon { @apply mb-3 inline-flex size-5; color: #1383a1; }
   .docs-card__icon svg { @apply size-full; }
   .docs-card__title { @apply block text-base font-semibold; }

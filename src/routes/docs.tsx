@@ -17,6 +17,7 @@ import { SiteLayout } from "../components/site-layout";
 import { Art } from "../components/ui/controls";
 import { Dropdown } from "../components/ui/dropdown";
 import { defaultDocsComponents } from "../components/docs/mdx-components";
+import { getPageCards, PageCardsProvider } from "../components/docs/page-cards";
 import { docs } from "../lib/docs-collection";
 import {
   getLocaleFromPathname,
@@ -350,6 +351,7 @@ export default function DocsPage() {
   const entry = docs.getPage(path, pageParams);
   const Content = entry?.body;
   const toc = entry?.toc ?? [];
+  const pageCards = getPageCards(tree, url);
   const trail = stripLocalePrefix(url) === "/docs" ? [] : breadcrumbTrail(tree.children, url);
   const breadcrumbs = [
     { name: copy.brand, href: "/docs" as string | undefined },
@@ -456,7 +458,11 @@ export default function DocsPage() {
                 <h1>{title}</h1>
                 {description && <p className="docs-description">{description}</p>}
                 <div className="docs-prose">
-                  {Content ? <Content components={defaultDocsComponents} /> : null}
+                  {Content ? (
+                    <PageCardsProvider cards={pageCards}>
+                      <Content components={defaultDocsComponents} />
+                    </PageCardsProvider>
+                  ) : null}
                 </div>
               </article>
               {toc.length > 0 ? (

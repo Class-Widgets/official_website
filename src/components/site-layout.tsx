@@ -247,7 +247,7 @@ export function SiteLayout({
           {panel === "download" ? (
             <DownloadContent copy={copy} locale={locale} />
           ) : (
-            <CommunityContent copy={copy} locale={locale} />
+            <CommunityContent copy={copy} />
           )}
         </Window>
       )}

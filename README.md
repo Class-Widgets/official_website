@@ -174,6 +174,7 @@ const platform = "windows";
 - 代码块使用 Shiki 高亮，支持 `title="config.ts"`、`lineNumbers`、`lineNumbers=4`、`noCopy`，以及 `[!code highlight]`、`[!code word:文本]`、`[!code ++]`、`[!code --]`、`[!code focus]` 注释。
 - 相邻代码块的 `tab="Windows"`、`tab="macOS"` 会自动组成页签。第一块代码添加 `tab-group="platform"`，即可让同组页签同步切换并记住选择；`npm` 语言代码块自动生成 npm、pnpm、yarn、bun 安装命令。
 - `Callout` 支持 `info`、`warn`、`error`、`success`、`idea`；`Card` 支持 `title`、`href` 和 JSX `icon`，不填 `href` 则作为普通内容卡片。
+- 目录首页使用 `<PageCards />` 自动读取当前目录下的页面，并按导航顺序生成卡片；卡片标题、摘要和链接分别来自各页面的 frontmatter 与路由。
 - `<include>./shared/requirements.mdx</include>` 可嵌入相对路径文件，也支持官方 include 的代码区域和章节选择。
 - 页签标题使用 Fumadocs 的 MDX 标题语法（已启用 `parseMdx: true`）。引用 `public` 下的 SVG 可写 `tab="<img src='/images/design/install-guide/windows.svg' alt='' /> Windows"`，无需导入组件；图标统一适配为 16×16。React 图标写 `tab="<Monitor /> Windows"` 时，必须先在 MDX 顶部添加 `import { Monitor } from 'lucide-react';`。普通文字页签继续写 `tab="Windows"`。
 

@@ -124,6 +124,7 @@ const zh = {
   previewNotice: "预览版包含开发中的功能，可能存在不稳定的情况。",
   installGuide: "安装与使用指南",
   communityTitle: "交流社区",
+  communityHeading: "找到我们",
   communityDescription:
     "分享你的桌面、交流使用心得，和我们一起探索课程表的未来形态。",
   qq: "QQ 交流群",
@@ -271,6 +272,7 @@ const en: Copy = {
     "Preview releases include features in development and may be unstable.",
   installGuide: "Installation and user guide",
   communityTitle: "Join the community",
+  communityHeading: "Find us",
   communityDescription:
     "Share your desktop, exchange ideas, and explore the future of schedules with us.",
   qq: "QQ group",
@@ -417,6 +419,7 @@ const ja: Copy = {
     "プレビュー版には開発中の機能が含まれ、動作が不安定な場合があります。",
   installGuide: "インストール・ユーザーガイド",
   communityTitle: "コミュニティ",
+  communityHeading: "つながりましょう",
   communityDescription:
     "デスクトップや使い方を共有し、時間割の未来を一緒に探りましょう。",
   qq: "QQ グループ",
