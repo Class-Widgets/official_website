@@ -775,6 +775,35 @@
     @apply mx-auto mt-4 flex w-fit max-w-full flex-col items-center gap-2 text-sm;
     color: var(--text-muted);
   }
+  .other-download-actions {
+    @apply flex flex-wrap items-center justify-center gap-x-2 gap-y-1;
+  }
+  .download-route {
+    @apply m-0;
+  }
+  .download-route-trigger {
+    --pill-bg: transparent;
+    --pill-shadow: transparent;
+    --pill-press-scale: 1;
+    --pill-drag-scale: 0;
+  }
+  .download-route-trigger .pill__bg-layer,
+  .download-route-trigger .pill__bg-layer::before {
+    display: none;
+  }
+  .download-route-trigger .btn {
+    @apply h-8 w-auto gap-1.5 px-2 text-sm font-medium;
+    color: var(--text-muted);
+  }
+  .download-route-trigger .btn__text {
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap;
+  }
+  .download-route-menu {
+    width: 232px;
+  }
+  .download-route-menu .menu-list button {
+    @apply h-10;
+  }
   .other-download-selector {
     @apply m-0;
   }

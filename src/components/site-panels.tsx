@@ -1,9 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Art, Button } from "./ui/controls";
 import { Dropdown } from "./ui/dropdown";
 import { WindowsInstallGuide } from "./windows-install-guide";
 import { localePath, type Copy, type Locale } from "../lib/copy";
+import {
+  GITHUB_MIRRORS,
+  readDownloadRoute,
+  resolveDownloadUrl,
+  setDownloadRoute,
+  subscribeDownloadRoute,
+  type DownloadRoute,
+} from "../lib/github-mirror";
 
 const REPOSITORY = "https://github.com/RinLit-233-shiroko/Class-Widgets-2";
 const DOCS = "/docs";
@@ -67,6 +75,49 @@ function ReleaseChannelDropdown({
   );
 }
 
+function DownloadRouteDropdown({
+  copy,
+  value,
+  onChange,
+}: {
+  copy: Copy;
+  value: DownloadRoute;
+  onChange: (value: DownloadRoute) => void;
+}) {
+  const label =
+    value === "auto"
+      ? copy.routeAuto
+      : value === "direct"
+        ? copy.routeDirect
+        : GITHUB_MIRRORS.find((mirror) => mirror.id === value)?.label ??
+          copy.routeAuto;
+  return (
+    <Dropdown
+      className="download-route"
+      triggerClassName="download-route-trigger"
+      menuClassName="download-route-menu"
+      flat
+      align="center"
+      role="menu"
+      label={copy.downloadRoute}
+      triggerLabel={`${copy.downloadRoute}: ${label}`}
+      value={value}
+      options={[
+        { value: "auto", label: copy.routeAuto },
+        { value: "direct", label: copy.routeDirect },
+        ...GITHUB_MIRRORS.map((mirror) => ({
+          value: mirror.id,
+          label: mirror.label,
+        })),
+      ]}
+      onChange={onChange}
+    >
+      {copy.downloadRoute}
+      <ChevronDown size={15} aria-hidden="true" />
+    </Dropdown>
+  );
+}
+
 function detectPlatform(): DownloadPlatform {
   const agent = navigator.userAgent.toLowerCase();
   if (agent.includes("macintosh") || agent.includes("mac os")) return "macos";
@@ -123,6 +174,11 @@ export function DownloadContent({
   const [platform, setPlatform] = useState<DownloadPlatform | null>(null);
   const [macArchitecture, setMacArchitecture] =
     useState<MacArchitecture>("arm64");
+  const route = useSyncExternalStore(
+    subscribeDownloadRoute,
+    readDownloadRoute,
+    () => "auto" as const,
+  );
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       const detectedPlatform = detectPlatform();
@@ -153,17 +209,24 @@ export function DownloadContent({
     return () => controller.abort();
   }, [request]);
   const release = result.data?.[channel];
+  const downloadUrl = (url: string | undefined) =>
+    resolveDownloadUrl(url, route);
   const otherMacArchitecture = macArchitecture === "arm64" ? "x64" : "arm64";
-  const windowsInstallerUrl = release?.url.windowsInstaller;
+  const windowsInstallerUrl = downloadUrl(release?.url.windowsInstaller);
   const platformUrls: Record<DownloadPlatform, string | undefined> = {
-    windows: release?.url.windows,
-    macos: release?.url[macArchitecture === "arm64" ? "macosArm64" : "macosX64"] ?? release?.url.macos,
-    linux: release?.url.linux,
+    windows: downloadUrl(release?.url.windows),
+    macos: downloadUrl(
+      release?.url[macArchitecture === "arm64" ? "macosArm64" : "macosX64"] ??
+        release?.url.macos,
+    ),
+    linux: downloadUrl(release?.url.linux),
   };
-  const windowsPortableUrl = release?.url.windowsPortable;
-  const otherMacUrl = release?.url[
-    otherMacArchitecture === "arm64" ? "macosArm64" : "macosX64"
-  ];
+  const windowsPortableUrl = downloadUrl(release?.url.windowsPortable);
+  const otherMacUrl = downloadUrl(
+    release?.url[
+      otherMacArchitecture === "arm64" ? "macosArm64" : "macosX64"
+    ],
+  );
   const platformUrl = platform ? platformUrls[platform] : undefined;
   const downloadLabel =
     platform === "macos"
@@ -253,42 +316,49 @@ export function DownloadContent({
         </div>
       )}
       <div className="other-downloads">
-        <Dropdown
-          className="other-download-selector"
-          triggerClassName="other-download-trigger"
-          menuClassName="other-download-menu"
-          flat
-          align="center"
-          role="menu"
-          label={copy.chooseDownloadPlatform}
-          triggerLabel={copy.otherDownloads}
-          value={platform === "macos" ? "macos" : "windows"}
-          options={[
-            { value: "windows", label: "Windows" },
-            { value: "macos", label: "macOS" },
-          ]}
-          onChange={(value) => {
-            if (value === "windows" || value === "macos") {
-              setPlatform(value);
-              if (value === "macos") setMacArchitecture("arm64");
+        <div className="other-download-actions">
+          <Dropdown
+            className="other-download-selector"
+            triggerClassName="other-download-trigger"
+            menuClassName="other-download-menu"
+            flat
+            align="center"
+            role="menu"
+            label={copy.chooseDownloadPlatform}
+            triggerLabel={copy.otherDownloads}
+            value={platform === "macos" ? "macos" : "windows"}
+            options={[
+              { value: "windows", label: "Windows" },
+              { value: "macos", label: "macOS" },
+            ]}
+            onChange={(value) => {
+              if (value === "windows" || value === "macos") {
+                setPlatform(value);
+                if (value === "macos") setMacArchitecture("arm64");
+              }
+            }}
+            menuFooter={
+              <a
+                href={`${REPOSITORY}/releases`}
+                target="_blank"
+                rel="noreferrer"
+                role="menuitem"
+                data-external-title={copy.source}
+              >
+                <span>{copy.allReleases}</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             }
-          }}
-          menuFooter={
-            <a
-              href={`${REPOSITORY}/releases`}
-              target="_blank"
-              rel="noreferrer"
-              role="menuitem"
-              data-external-title={copy.source}
-            >
-              <span>{copy.allReleases}</span>
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          }
-        >
-          {copy.otherDownloads}
-          <ChevronDown size={15} aria-hidden="true" />
-        </Dropdown>
+          >
+            {copy.otherDownloads}
+            <ChevronDown size={15} aria-hidden="true" />
+          </Dropdown>
+          <DownloadRouteDropdown
+            copy={copy}
+            value={route}
+            onChange={setDownloadRoute}
+          />
+        </div>
       </div>
       <div className="download-footer">
         <a
