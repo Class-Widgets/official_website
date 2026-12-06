@@ -5,8 +5,14 @@ import {
   TOCItem,
   type TOCItemType,
 } from "fumadocs-core/toc";
-import { Link, useLoaderData } from "react-router";
+import {
+  Link,
+  isRouteErrorResponse,
+  useLoaderData,
+  useRouteError,
+} from "react-router";
 import type { Route } from "./+types/docs";
+import { NotFoundPage } from "../components/not-found-page";
 import { SiteLayout } from "../components/site-layout";
 import { Art } from "../components/ui/controls";
 import { Dropdown } from "../components/ui/dropdown";
@@ -163,6 +169,14 @@ export function loader(args: Route.LoaderArgs) {
 
 export function clientLoader(args: Route.ClientLoaderArgs) {
   return loadDocs(args);
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+  throw error;
 }
 
 type TreeNode = ReturnType<typeof source.getPageTree>["children"][number];

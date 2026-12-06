@@ -112,6 +112,9 @@
   .footer-inner {
     gap: 20px;
   }
+  .not-found-copy h1 {
+    font-size: 40px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -409,6 +412,33 @@
   .footer-divider {
     display: none;
   }
+  .not-found-main {
+    padding-block: 40px;
+  }
+  .not-found-hero {
+    gap: 28px;
+    text-align: center;
+  }
+  .not-found-art {
+    min-height: 0;
+  }
+  .not-found-art__image {
+    width: 112px;
+    height: 112px;
+  }
+  .not-found-copy {
+    align-items: center;
+  }
+  .not-found-copy h1 {
+    font-size: 34px;
+  }
+  .not-found-description {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .not-found-actions {
+    justify-content: center;
+  }
   .modal {
     width: calc(100vw - 32px);
     max-width: 560px;
@@ -442,6 +472,18 @@
   }
   .more-card--report {
     padding: 0;
+  }
+  .not-found-hero {
+    gap: 24px;
+  }
+  .not-found-copy h1 {
+    font-size: 30px;
+  }
+  .not-found-actions {
+    width: 100%;
+  }
+  .not-found-actions .pill {
+    width: 100%;
   }
   .window-links {
     gap: 8px;

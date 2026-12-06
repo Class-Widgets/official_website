@@ -580,6 +580,37 @@
     @apply h-[17px] w-auto;
   }
 
+  .not-found-page {
+    @apply flex min-h-svh flex-col gap-16;
+  }
+  .not-found-main {
+    @apply mx-auto flex w-full max-w-[920px] flex-1 items-center justify-center py-16;
+  }
+  .not-found-hero {
+    @apply flex w-full flex-col items-center gap-7 text-center;
+  }
+  .not-found-art {
+    @apply flex items-center justify-center;
+  }
+  .not-found-art__image {
+    @apply size-32 object-contain;
+    filter: drop-shadow(0 12px 20px rgb(39 95 109 / 12%));
+  }
+  .not-found-copy {
+    @apply flex flex-col items-center gap-4;
+  }
+  .not-found-copy h1 {
+    @apply m-0 max-w-[620px] text-[46px] leading-[1.16] font-bold tracking-tight;
+    text-wrap: balance;
+  }
+  .not-found-description {
+    @apply m-0 max-w-[560px] text-[17px] leading-[1.75] font-medium;
+    color: var(--text-muted);
+  }
+  .not-found-actions {
+    @apply mt-3 flex flex-wrap items-center gap-3;
+  }
+
   .modal {
     @apply fixed inset-0 m-auto max-h-[calc(100dvh-48px)] w-[700px] max-w-[calc(100vw-48px)] overflow-visible border-0 bg-transparent p-0;
     color: var(--text);

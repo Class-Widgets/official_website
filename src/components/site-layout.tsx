@@ -65,7 +65,7 @@ export function Header({
   locale: Locale;
   changeLocale: (locale: Locale) => void;
   openPanel: (panel: Panel) => void;
-  activePage?: "home" | "docs";
+  activePage?: "home" | "docs" | null;
   leadingControls?: ReactNode;
   showHeaderFade?: boolean;
   panelLinks?: boolean;
@@ -212,7 +212,19 @@ export function Footer({
   );
 }
 
-export function SiteLayout({ children, leadingControls }: { children: ReactNode; leadingControls?: ReactNode }) {
+export function SiteLayout({
+  children,
+  leadingControls,
+  activePage = "docs",
+  panelLinks = false,
+  contentClassName = "homepage docs-page",
+}: {
+  children: ReactNode;
+  leadingControls?: ReactNode;
+  activePage?: "home" | "docs" | null;
+  panelLinks?: boolean;
+  contentClassName?: string;
+}) {
   const { copy, locale, changeLocale, hydrated } = useCopy();
   const [params, setParams] = useSearchParams();
   const panel = hydrated ? params.get("panel") : null;
@@ -225,8 +237,8 @@ export function SiteLayout({ children, leadingControls }: { children: ReactNode;
   return (
     <>
       <a href="#main" className="skip-link">{copy.skip}</a>
-      <Header copy={copy} locale={locale} changeLocale={changeLocale} openPanel={openPanel} activePage="docs" leadingControls={leadingControls} showHeaderFade />
-      <div className="homepage docs-page">
+      <Header copy={copy} locale={locale} changeLocale={changeLocale} openPanel={openPanel} activePage={activePage} leadingControls={leadingControls} panelLinks={panelLinks} showHeaderFade />
+      <div className={contentClassName}>
         {children}
         <Footer copy={copy} locale={locale} openPanel={openPanel} />
       </div>

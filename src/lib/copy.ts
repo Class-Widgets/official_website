@@ -15,6 +15,10 @@ const zh = {
   language: "语言",
   close: "关闭",
   back: "返回",
+  notFoundTitle: "这里空空如也 o(TヘTo)",
+  notFoundDescription: "嘶，这页好像不存在啊。或许是链接的问题……不妨先去别处逛逛？",
+  backHome: "返回主页",
+  browseDocs: "浏览教程",
   loading: "正在获取版本信息…",
   retry: "重试",
   downloadError: "暂时无法获取版本信息，请稍后重试或前往 GitHub。",
@@ -151,6 +155,11 @@ const en: Copy = {
   language: "Language",
   close: "Close",
   back: "Back",
+  notFoundTitle: "There’s nothing here o(TヘTo)",
+  notFoundDescription:
+    "Hmm, this page doesn’t seem to exist. Maybe the link is off... Why not look around elsewhere?",
+  backHome: "Back to home",
+  browseDocs: "Browse tutorials",
   loading: "Fetching release information…",
   retry: "Retry",
   downloadError:
@@ -289,6 +298,11 @@ const ja: Copy = {
   language: "言語",
   close: "閉じる",
   back: "戻る",
+  notFoundTitle: "ここは空っぽです o(TヘTo)",
+  notFoundDescription:
+    "うーん、このページは存在しないみたいです。リンクが違うのかも……ほかの場所を見てみませんか？",
+  backHome: "ホームへ戻る",
+  browseDocs: "ガイドを見る",
   loading: "バージョン情報を取得中…",
   retry: "再試行",
   downloadError:

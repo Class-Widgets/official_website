@@ -16,4 +16,5 @@ export default [
   ...appRoutes("zh"),
   ...withPrefix("en", appRoutes("en")),
   ...withPrefix("ja", appRoutes("ja")),
+  route("*", "routes/not-found.tsx", { id: "not-found" }),
 ] satisfies RouteConfig;
