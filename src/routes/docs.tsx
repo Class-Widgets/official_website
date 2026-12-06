@@ -19,6 +19,12 @@ import {
   type Locale,
 } from "../lib/copy";
 import { source } from "../lib/source";
+import {
+  SEO_COPY,
+  absoluteUrl,
+  buildDocsJsonLd,
+  buildPageMeta,
+} from "../lib/seo";
 
 const docsCopy = {
   zh: {
@@ -57,6 +63,13 @@ function withLocale(url: string, locale: Locale) {
 
 type DocsLoaderArgs = Pick<Route.LoaderArgs, "params" | "request">;
 
+const ALL_LOCALES: readonly Locale[] = ["zh", "en", "ja"];
+
+function isLocalizedFile(filePath: string, locale: Locale): boolean {
+  if (locale === "zh") return !/\.(en|ja)\.mdx?$/i.test(filePath);
+  return new RegExp(`\\.${locale}\\.mdx?$`, "i").test(filePath);
+}
+
 function loadDocs({ params, request }: DocsLoaderArgs) {
   const slugs = (params["*"] ?? "").split("/").filter(Boolean);
   const pathname = new URL(request.url).pathname;
@@ -70,15 +83,78 @@ function loadDocs({ params, request }: DocsLoaderArgs) {
     throw new Response("Not Found", { status: 404 });
   }
 
+  const tree = source.getPageTree(locale);
+  const availableLocales = ALL_LOCALES.filter((lang) => {
+    const localizedPage = source.getPageByUrl(page.url, lang);
+    return localizedPage ? isLocalizedFile(localizedPage.path, lang) : false;
+  });
+  const normalizedLocales: Locale[] = availableLocales.length ? availableLocales : ["zh"];
+  const isFallback = !normalizedLocales.includes(locale);
+  const trail = stripLocalePrefix(page.url) === "/docs" ? [] : breadcrumbTrail(tree.children, page.url);
+  const seoBreadcrumbs = [
+    { name: "Class Widgets", href: localePath(locale, "/") },
+    { name: docsCopy[locale].brand, href: localePath(locale, "/docs") },
+    ...trail.map((node) => {
+      const target = nodeUrl(node);
+      return {
+        name: nodeName(node),
+        href: target ? localePath(locale, target) : undefined,
+      };
+    }),
+  ];
+
   return {
     path: page.path,
     url: page.url,
     title: page.data.title,
     description: page.data.description,
     pageParams: page.params,
-    tree: source.getPageTree(locale),
+    tree,
     locale,
+    availableLocales: normalizedLocales,
+    isFallback,
+    seoBreadcrumbs,
   };
+}
+
+export function meta({ loaderData, location }: Route.MetaArgs) {
+  const locale = loaderData?.locale ?? getLocaleFromPathname(location.pathname);
+  const seo = SEO_COPY[locale];
+  if (!loaderData) {
+    return buildPageMeta({
+      locale,
+      canonicalPath: "/docs",
+      title: seo.notFoundTitle,
+      description: seo.notFoundDescription,
+      noIndex: true,
+    });
+  }
+  const canonicalPath = stripLocalePrefix(loaderData.url);
+  const suffix =
+    locale === "zh" ? "Class Widgets 2 教程文档" : seo.docsSuffix;
+  const pageTitle =
+    canonicalPath === "/docs"
+      ? `${loaderData.title} · ${suffix}`
+      : `${loaderData.title} - ${suffix}`;
+  const description = loaderData.description?.trim() || seo.docsFallbackDescription;
+  const pageUrl = absoluteUrl(localePath(locale, canonicalPath));
+
+  return buildPageMeta({
+    locale,
+    canonicalPath,
+    title: pageTitle,
+    description,
+    type: "article",
+    availableLocales: loaderData.availableLocales,
+    noIndex: loaderData.isFallback,
+    jsonLd: buildDocsJsonLd({
+      locale,
+      url: pageUrl,
+      title: loaderData.title,
+      description,
+      breadcrumbs: loaderData.seoBreadcrumbs,
+    }),
+  });
 }
 
 export function loader(args: Route.LoaderArgs) {

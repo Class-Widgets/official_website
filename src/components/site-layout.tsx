@@ -59,6 +59,7 @@ export function Header({
   activePage = "home",
   leadingControls,
   showHeaderFade = false,
+  panelLinks = false,
 }: {
   copy: Copy;
   locale: Locale;
@@ -67,6 +68,7 @@ export function Header({
   activePage?: "home" | "docs";
   leadingControls?: ReactNode;
   showHeaderFade?: boolean;
+  panelLinks?: boolean;
 }) {
   return (
     <>
@@ -99,7 +101,9 @@ export function Header({
             </NavButton>
             <NavButton
               aria-label={copy.community}
-              onClick={() => openPanel("community")}
+              {...(panelLinks
+                ? { href: localePath(locale, "/community") }
+                : { onClick: () => openPanel("community") })}
             >
               <span className="nav-label-full">{copy.community}</span>
               <span className="nav-label-compact">{copy.communityShort}</span>
@@ -123,7 +127,9 @@ export function Header({
             primary
             icon={<ArrowDownToLine size={20} />}
             aria-label={copy.get}
-            onClick={() => openPanel("download")}
+            {...(panelLinks
+              ? { href: localePath(locale, "/download") }
+              : { onClick: () => openPanel("download") })}
           >
             {copy.get}
           </Button>

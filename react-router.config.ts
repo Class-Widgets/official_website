@@ -1,20 +1,22 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Config } from "@react-router/dev/config";
+import { buildSitemapXml, getAllPrerenderPaths } from "./src/lib/docs-paths";
 
 export default {
   appDirectory: "src",
   ssr: false,
-  prerender: [
-    "/",
-    "/download",
-    "/community",
-    "/docs",
-    "/en",
-    "/en/download",
-    "/en/community",
-    "/en/docs",
-    "/ja",
-    "/ja/download",
-    "/ja/community",
-    "/ja/docs",
-  ],
+  prerender: {
+    paths: () => getAllPrerenderPaths(),
+    concurrency: 4,
+  },
+  buildEnd: async ({ reactRouterConfig }) => {
+    const clientDir = path.join(reactRouterConfig.buildDirectory, "client");
+    if (!fs.existsSync(clientDir)) return;
+    fs.writeFileSync(
+      path.join(clientDir, "sitemap.xml"),
+      buildSitemapXml(),
+      "utf8",
+    );
+  },
 } satisfies Config;

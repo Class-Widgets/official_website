@@ -4,7 +4,7 @@ export const systemCompatibilityCopy = {
   zh: {
     checking: "正在检查当前设备…",
     supported: "你的设备可以运行 Class Widgets 2",
-    unsupported: "你的设备目前不满足 Class Widgets 2 要求",
+    unsupported: "你的设备目前不满足 Class Widgets 2 的要求",
     undetectable: "当前浏览器环境无法准确检测",
     meets: "此设备的操作系统版本符合要求",
     below: "此设备的操作系统版本不符合要求",

@@ -5,7 +5,7 @@ import { Callout } from "./fumadocs-components";
 const messages = {
   zh: {
     title: "翻译进行中",
-    before: "此文档仍在国际化，请前往",
+    before: "此文档仍在翻译中，请前往",
     link: "简体中文页面",
     after: "查看完整内容。",
   },

@@ -6,6 +6,7 @@ import {
 } from "react";
 import { ArrowDownToLine, X } from "lucide-react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
+import type { Route } from "./+types/home";
 import {
   Art,
   Button,
@@ -14,12 +15,18 @@ import {
 import { Header, Footer, type Panel } from "../components/site-layout";
 import { DownloadContent, CommunityContent } from "../components/site-panels";
 import {
+  getLocaleFromPathname,
   localePath,
   stripLocalePrefix,
   useCopy,
   type Copy,
   type Locale,
 } from "../lib/copy";
+import { buildAppPageMeta } from "../lib/seo";
+
+export function meta({ location }: Route.MetaArgs) {
+  return buildAppPageMeta("home", getLocaleFromPathname(location.pathname));
+}
 
 const DOCS = "/docs";
 const PLAZA = "https://plaza.cw.rinlit.cn/";
@@ -347,7 +354,7 @@ function WidgetWall({
         <Widget label={copy.next}>{copy.nextShort}</Widget>
       </div>
       <div className="widget-wall__row">
-        <Widget label={copy.remaining}>
+        <Widget label={copy.endsIn}>
           <Timer time="5:14" color="#d28b59" />
         </Widget>
         <Widget label={copy.next}>{copy.nextLong}</Widget>
@@ -469,11 +476,13 @@ function Highlight({
   children,
   bottom = false,
   dark = false,
+  alt = "",
 }: {
   image: string;
   children: ReactNode;
   bottom?: boolean;
   dark?: boolean;
+  alt?: string;
 }) {
   return (
     <article
@@ -484,6 +493,7 @@ function Highlight({
         width={400}
         height={300}
         className="highlight-card__art"
+        alt={alt}
       />
       <p>{children}</p>
     </article>
@@ -598,15 +608,13 @@ function Themes({ copy }: { copy: Copy }) {
     copy.lightEffect,
     copy.classic,
     copy.skeuomorphic,
-    "Material",
-    "CW1",
+    copy.fluent,
   ];
   const images = [
     "theme-light.png",
-    "theme-classic.png",
-    "theme-vista.png",
-    "theme-material.png",
     "theme-cw1.png",
+    "theme-vista.png",
+    "theme-classic.png",
   ];
   return (
     <article className="theme-card">
@@ -758,6 +766,7 @@ export default function Home() {
         locale={locale}
         changeLocale={changeLocale}
         openPanel={openPanel}
+        panelLinks
       />
       <main id="main" className="homepage">
         <Hero copy={copy} locale={locale} openPanel={openPanel} />
@@ -774,7 +783,7 @@ export default function Home() {
             description={copy.intro}
           >
             <div className="desktop-preview">
-              <Art name="desktop.png" width={1224} height={300} />
+              <Art name="desktop.png" width={1224} height={300} alt={copy.preview} />
               <WidgetWall copy={copy} locale={locale} compact live />
               <div className="desktop-preview__mobile">
                 <WidgetWall copy={copy} locale={locale} compact mobile live />
@@ -783,13 +792,13 @@ export default function Home() {
           </Section>
           <Section nodeId="1085:1959" title={copy.highlightsTitle}>
             <div className="highlight-grid">
-              <Highlight image="highlight-design.png">
+              <Highlight image="highlight-design.png" alt={copy.highlightDesign}>
                 {copy.highlightDesign}
               </Highlight>
-              <Highlight image="highlight-editor.png" bottom>
+              <Highlight image="highlight-editor.png" bottom alt={copy.highlightEditor}>
                 {copy.highlightEditor}
               </Highlight>
-              <Highlight image="highlight-ecosystem.png" bottom dark>
+              <Highlight image="highlight-ecosystem.png" bottom dark alt={copy.highlightEcosystem}>
                 {copy.highlightEcosystem}
               </Highlight>
             </div>
@@ -820,13 +829,13 @@ export default function Home() {
           </Section>
           <Section nodeId="1085:1971" title={copy.convenienceTitle}>
             <div className="highlight-grid">
-              <Highlight image="feature-mini.png">
+              <Highlight image="feature-mini.png" alt={copy.miniDescription}>
                 {copy.miniDescription}
               </Highlight>
-              <Highlight image="feature-calendar.png" bottom dark>
+              <Highlight image="feature-calendar.png" bottom dark alt={copy.calendarDescription}>
                 {copy.calendarDescription}
               </Highlight>
-              <Highlight image="feature-swap.png">
+              <Highlight image="feature-swap.png" alt={copy.swapDescription}>
                 {copy.swapDescription}
               </Highlight>
             </div>

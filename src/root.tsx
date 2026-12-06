@@ -1,26 +1,33 @@
 import "./app.css";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useLocation,
+} from "react-router";
 import type { ReactNode } from "react";
 import { ExternalLinkProvider } from "./components/external-link-provider";
+import { getLocaleFromPathname } from "./lib/copy";
 
 export function Layout({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const locale = getLocaleFromPathname(pathname);
   return (
-    <html lang="zh-CN">
+    <html lang={locale === "zh" ? "zh-CN" : locale}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light" />
-        <meta
-          name="description"
-          content="Class Widgets 2：美观、易用、可自定义的桌面课表组件。探索时间线、课程表编辑器、插件和主题。"
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="128x128"
+          href="/images/cw2_logo128.png"
         />
-        <meta
-          property="og:title"
-          content="Class Widgets 2 · 课程表的终极形态"
-        />
-        <meta property="og:description" content="探索未来形态的桌面课程表。" />
-        <meta property="og:type" content="website" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="apple-touch-icon" href="/images/design/logo.png" />
         <Meta />
         <Links />
       </head>
