@@ -9,6 +9,10 @@
     color: rgb(16 18 22 / 78%);
   }
   .docs-description { @apply mb-7 text-lg leading-8; color: var(--text-muted); }
+  .docs-article-meta {
+    @apply -mt-3 mb-5 flex flex-wrap items-center gap-1.5 text-xs leading-5;
+    color: var(--text-muted);
+  }
   .docs-prose .docs-heading-anchor {
     @apply ml-2 inline-block text-sm font-medium no-underline opacity-0;
     color: var(--text-muted);
@@ -201,6 +205,34 @@
   .docs-content-tabs__body { @apply min-w-0 px-5 py-4; }
   .docs-content-tabs__body > :first-child { margin-top: 0; }
   .docs-content-tabs__body > :last-child { margin-bottom: 0; }
+  .docs-page-footer { @apply mt-14 grid gap-4; }
+  .docs-pagination { @apply grid gap-3 sm:grid-cols-2; }
+  .docs-pagination__slot { @apply min-w-0; }
+  .docs-pagination__slot--next { @apply sm:col-start-2; }
+  .docs-pagination__link {
+    @apply flex min-h-24 min-w-0 flex-col justify-center gap-2 rounded-[24px] bg-white p-5 no-underline;
+    color: var(--text);
+    transition: filter 180ms ease;
+  }
+  .docs-pagination__link:hover { filter: brightness(0.985); }
+  .docs-pagination__link--next { @apply items-end text-right; }
+  .docs-pagination__label {
+    @apply inline-flex items-center gap-1 text-xs leading-5 font-semibold;
+    color: var(--text-muted);
+  }
+  .docs-pagination__title {
+    @apply line-clamp-2 text-base leading-6 font-semibold;
+    color: var(--text-strong);
+  }
+  .docs-footer-meta {
+    @apply flex flex-wrap items-center justify-between gap-3 px-1 py-1;
+  }
+  .docs-edit-link {
+    @apply inline-flex w-fit items-center gap-2 text-sm font-semibold no-underline;
+    color: #1383a1;
+  }
+  .docs-edit-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .docs-updated { @apply m-0 text-xs leading-5; color: var(--text-muted); }
 }
 
 @keyframes docs-compatibility-spin { to { transform: rotate(360deg); } }
@@ -212,9 +244,12 @@
   .docs-prose h3 { @apply mt-7 text-[17px]; }
   .docs-prose :where(h2, h3, h4, h5, h6) { scroll-margin-top: 56px; }
   .docs-prose pre { @apply p-4; }
+  .docs-page-footer { @apply mt-10; }
+  .docs-pagination__slot:empty { @apply hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .docs-prose .docs-card--link { transition: none; }
+  .docs-prose .docs-card--link,
+  .docs-pagination__link { transition: none; }
   .docs-compatibility__spinner { animation: none; }
 }

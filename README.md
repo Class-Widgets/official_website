@@ -236,6 +236,15 @@ npm run build
 
 调整教程路由、内容源或导航组件时，还应检查桌面侧栏、移动端菜单和直接访问具体文档 URL 是否正常。
 
+## 贡献
+
+文档页脚会展示上一篇/下一篇导航、当前 MDX 文件在 GitHub 上的编辑入口，以及根据 Git 提交记录自动生成的最后更新日期。鸣谢名单位于 [`content/docs/acknowledgements.mdx`](./content/docs/acknowledgements.mdx)，并在导航中通过分隔符排在隐私政策之后。当前名单包括：
+
+- [RinLit](https://github.com/RinLit-233-shiroko)
+- [lidongxun967](https://github.com/lidongxun967)
+
+新增或修改文档后，如需加入鸣谢名单，请在鸣谢 MDX 的“文档编写”列表中按 `[名字](GitHub 主页)` 格式补充。提交改动前请运行 `npm run typecheck`、`npm run lint` 和 `npm run build`。
+
 ## 控件与页面
 
 - `src/components/ui/controls.tsx`：Pill、Button、NavButton、Window。材质、按压光晕、拖动阻尼和弹性回弹参考 RinLit_Offical 的同名控件，使用 React 事件与原生 dialog 实现。

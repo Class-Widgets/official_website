@@ -1,10 +1,11 @@
 import { Fragment, useState } from "react";
-import { ChevronDown, ChevronRight, List, Menu } from "lucide-react";
+import { ChevronDown, ChevronRight, Clock, List, Menu } from "lucide-react";
 import {
   AnchorProvider,
   TOCItem,
   type TOCItemType,
 } from "fumadocs-core/toc";
+import { findNeighbour } from "fumadocs-core/page-tree";
 import {
   Link,
   isRouteErrorResponse,
@@ -17,6 +18,7 @@ import { SiteLayout } from "../components/site-layout";
 import { Art } from "../components/ui/controls";
 import { Dropdown } from "../components/ui/dropdown";
 import { defaultDocsComponents } from "../components/docs/mdx-components";
+import { DocsPageFooter } from "../components/docs/docs-page-footer";
 import { getPageCards, PageCardsProvider } from "../components/docs/page-cards";
 import { docs } from "../lib/docs-collection";
 import {
@@ -26,6 +28,7 @@ import {
   type Locale,
 } from "../lib/copy";
 import { source } from "../lib/source";
+import { estimateReadingMinutes } from "../lib/reading-time";
 import {
   SEO_COPY,
   absoluteUrl,
@@ -66,6 +69,12 @@ const docsCopy = {
 function withLocale(url: string, locale: Locale) {
   if (!url.startsWith("/") || url.startsWith("//")) return url;
   return localePath(locale, url);
+}
+
+function readingTimeText(locale: Locale, minutes: number) {
+  if (locale === "en") return `${minutes} min read`;
+  if (locale === "ja") return `約 ${minutes} 分`;
+  return `预计阅读 ${minutes} 分钟`;
 }
 
 type DocsLoaderArgs = Pick<Route.LoaderArgs, "params" | "request">;
@@ -286,14 +295,20 @@ function NavigationItems({
         <li role={menu ? "presentation" : undefined} className="docs-nav-folder" key={`${node.name}-${depth}`}>
           <div className="docs-nav-folder__row">
             {indexPage ? (
-              <Link
-                className={indexPage.url === currentPath ? "is-current" : undefined}
-                to={withLocale(indexPage.url, locale)}
-                onClick={() => setExpandedFolder(folderName)}
-                role={menu ? "menuitem" : undefined}
-                tabIndex={menu ? -1 : undefined}
-                aria-current={indexPage.url === currentPath ? "page" : undefined}
-              >{node.name}</Link>
+              menu ? (
+                <button type="button" className="docs-nav-folder__label"
+                  aria-expanded={isExpanded}
+                  onClick={() => setExpandedFolder(isExpanded ? null : folderName)}>
+                  {node.name}
+                </button>
+              ) : (
+                <Link
+                  className={indexPage.url === currentPath ? "is-current" : undefined}
+                  to={withLocale(indexPage.url, locale)}
+                  onClick={() => setExpandedFolder(folderName)}
+                  aria-current={indexPage.url === currentPath ? "page" : undefined}
+                >{node.name}</Link>
+              )
             ) : (
               <button type="button" className="docs-nav-folder__label" aria-expanded={isExpanded}
                 onClick={() => setExpandedFolder(isExpanded ? null : folderName)}>{node.name}</button>
@@ -308,18 +323,23 @@ function NavigationItems({
               </button>
             )}
           </div>
-          {isExpanded && children.length > 0 ? (
-            <ul role={menu ? "group" : undefined}>
-              <NavigationItems
-                nodes={children}
-                currentPath={currentPath}
-                expandedFolder={expandedFolder}
-                setExpandedFolder={setExpandedFolder}
-                depth={depth + 1}
-                menu={menu}
-                locale={locale}
-              />
-            </ul>
+          {children.length > 0 ? (
+            <div className={`docs-nav-folder__collapsible${isExpanded ? " is-expanded" : ""}`}
+              aria-hidden={!isExpanded} inert={!isExpanded}>
+              <div className="docs-nav-folder__collapsible-inner">
+                <ul role={menu ? "group" : undefined}>
+                  <NavigationItems
+                    nodes={children}
+                    currentPath={currentPath}
+                    expandedFolder={expandedFolder}
+                    setExpandedFolder={setExpandedFolder}
+                    depth={depth + 1}
+                    menu={menu}
+                    locale={locale}
+                  />
+                </ul>
+              </div>
+            </div>
           ) : null}
         </li>
       );
@@ -352,6 +372,18 @@ export default function DocsPage() {
   const Content = entry?.body;
   const toc = entry?.toc ?? [];
   const pageCards = getPageCards(tree, url);
+  const readingMinutes = estimateReadingMinutes(entry?.structuredData);
+  const neighbours = findNeighbour(tree, url);
+  const previous = neighbours.previous && {
+    name: neighbours.previous.name,
+    href: withLocale(neighbours.previous.url, locale),
+    external: neighbours.previous.external,
+  };
+  const next = neighbours.next && {
+    name: neighbours.next.name,
+    href: withLocale(neighbours.next.url, locale),
+    external: neighbours.next.external,
+  };
   const trail = stripLocalePrefix(url) === "/docs" ? [] : breadcrumbTrail(tree.children, url);
   const breadcrumbs = [
     { name: copy.brand, href: "/docs" as string | undefined },
@@ -369,7 +401,6 @@ export default function DocsPage() {
           menuClassName="docs-navigation-menu"
           menuContent={
             <div className="docs-navigation-content">
-              <div className="docs-sidebar-heading">{copy.brand}</div>
               <ul className="docs-nav-list" role="group" aria-label={copy.pages}>
                 <NavigationItems
                   nodes={tree.children}
@@ -420,15 +451,18 @@ export default function DocsPage() {
             <div className="docs-toolbar-wrap">
               <div className="docs-toolbar">
                 <nav className="docs-breadcrumbs" aria-label={copy.navigation}>
-                  <Link to={withLocale("/", locale)}>Class Widgets</Link>
+                  <Link className="docs-breadcrumbs__root" to={withLocale("/", locale)}>Class Widgets</Link>
+                  <span className="docs-breadcrumbs__ellipsis" aria-hidden="true">…</span>
                   {breadcrumbs.map((item, index) => {
                     const isCurrent = index === breadcrumbs.length - 1;
+                    const className = index < breadcrumbs.length - 2
+                      ? "docs-breadcrumbs__overflow" : undefined;
                     return (
                       <Fragment key={item.href ?? index}>
-                        <ChevronRight size={14} aria-hidden="true" />
+                        <ChevronRight className={className} size={14} aria-hidden="true" />
                         {isCurrent || !item.href
-                          ? <span aria-current={isCurrent ? "page" : undefined}>{item.name}</span>
-                          : <Link to={withLocale(item.href, locale)}>{item.name}</Link>}
+                          ? <span className={className} aria-current={isCurrent ? "page" : undefined}>{item.name}</span>
+                          : <Link className={className} to={withLocale(item.href, locale)}>{item.name}</Link>}
                       </Fragment>
                     );
                   })}
@@ -456,6 +490,12 @@ export default function DocsPage() {
             <div className={`docs-content-layout${toc.length ? " docs-content-layout--with-toc" : ""}`}>
               <article className="docs-article">
                 <h1>{title}</h1>
+                {readingMinutes ? (
+                  <div className="docs-article-meta">
+                    <Clock size={14} aria-hidden="true" />
+                    <span>{readingTimeText(locale, readingMinutes)}</span>
+                  </div>
+                ) : null}
                 {description && <p className="docs-description">{description}</p>}
                 <div className="docs-prose">
                   {Content ? (
@@ -464,6 +504,13 @@ export default function DocsPage() {
                     </PageCardsProvider>
                   ) : null}
                 </div>
+                <DocsPageFooter
+                  locale={locale}
+                  pagePath={path}
+                  lastModified={entry?.lastModified}
+                  previous={previous}
+                  next={next}
+                />
               </article>
               {toc.length > 0 ? (
                 <aside className="docs-toc" aria-label={copy.onThisPage}>
