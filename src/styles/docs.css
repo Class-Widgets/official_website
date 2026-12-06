@@ -21,19 +21,24 @@
   .docs-nav-list,
   .docs-nav-folder ul { @apply m-0 grid list-none gap-1 p-0; }
   .docs-nav-list a,
-  .docs-nav-folder > button {
+  .docs-nav-folder__label {
     @apply flex min-h-10 items-center gap-2 rounded-2xl px-3 py-2 text-sm leading-6 font-medium no-underline;
     color: var(--text);
     transition: background-color 180ms ease, color 180ms ease;
   }
-  .docs-nav-folder > button {
+  .docs-nav-folder__label {
     @apply w-full cursor-pointer justify-between border-0 bg-transparent text-left;
     font-family: inherit;
   }
-  .docs-nav-folder > button:hover,
+  .docs-nav-folder__label:hover,
   .docs-nav-list a:hover { background: var(--pill-bg-hover); }
-  .docs-nav-folder > button svg { @apply shrink-0 transition-transform; }
-  .docs-nav-folder > button[aria-expanded="true"] svg { @apply rotate-180; }
+  .docs-nav-folder__row { @apply flex min-w-0 items-center gap-1; }
+  .docs-nav-folder__row > a,
+  .docs-nav-folder__label { @apply min-w-0 flex-1; }
+  .docs-nav-folder__toggle { @apply flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full; color: var(--text); }
+  .docs-nav-folder__toggle:hover { background: var(--pill-bg-hover); }
+  .docs-nav-folder__toggle svg { @apply shrink-0 transition-transform; }
+  .docs-nav-folder__toggle[aria-expanded="true"] svg { @apply rotate-180; }
   .docs-nav-list a.is-current {
     @apply font-semibold;
     background: var(--pill-bg-active);
@@ -55,7 +60,7 @@
   }
   .docs-toolbar { @apply flex min-h-9 items-center justify-between gap-3; }
   .docs-breadcrumbs {
-    @apply relative inline-flex w-fit max-w-full min-w-0 items-center gap-2 text-[13px] leading-6;
+    @apply relative inline-flex w-fit max-w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-0 text-[13px] leading-6;
     color: var(--text-muted);
   }
 
@@ -142,6 +147,15 @@
   }
   .docs-navigation-menu { @apply w-[280px]; }
   .docs-navigation-content { @apply p-3; }
+
+
+  /*-- lucide --*/
+  .lucide {
+    display: inline;
+    width: 1.2em;       /* 随当前字号自动缩放 */
+    height: 1.2em;
+    vertical-align: -0.15em;
+  }
 }
 
 @media (min-width: 1280px) {
@@ -173,7 +187,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .docs-nav-list a,
-  .docs-nav-folder > button,
-  .docs-nav-folder > button svg,
+  .docs-nav-folder__label,
+  .docs-nav-folder__toggle svg,
   .docs-toc-list a { transition: none; }
 }

@@ -1,5 +1,5 @@
-import { useState, type AnchorHTMLAttributes, type ReactNode } from "react";
-import { CircleAlert, CircleCheck, CircleX, ChevronDown, ChevronRight, Info, Lightbulb, List, Menu } from "lucide-react";
+import { Fragment, useState } from "react";
+import { ChevronDown, ChevronRight, List, Menu } from "lucide-react";
 import {
   AnchorProvider,
   TOCItem,
@@ -10,6 +10,7 @@ import type { Route } from "./+types/docs";
 import { SiteLayout } from "../components/site-layout";
 import { Art } from "../components/ui/controls";
 import { Dropdown } from "../components/ui/dropdown";
+import { defaultDocsComponents } from "../components/docs/mdx-components";
 import { docs } from "../lib/docs-collection";
 import {
   getLocaleFromPathname,
@@ -26,6 +27,8 @@ const docsCopy = {
     openNavigation: "打开教程导航",
     pages: "教程页面",
     onThisPage: "本页目录",
+    expand: "展开",
+    collapse: "收起",
   },
   en: {
     brand: "Tutorials",
@@ -33,6 +36,8 @@ const docsCopy = {
     openNavigation: "Open tutorial navigation",
     pages: "Tutorial pages",
     onThisPage: "On this page",
+    expand: "Expand",
+    collapse: "Collapse",
   },
   ja: {
     brand: "チュートリアル",
@@ -40,6 +45,8 @@ const docsCopy = {
     openNavigation: "チュートリアルナビゲーションを開く",
     pages: "チュートリアルページ",
     onThisPage: "このページの内容",
+    expand: "展開",
+    collapse: "折りたたむ",
   },
 } satisfies Record<Locale, Record<string, string>>;
 
@@ -67,6 +74,8 @@ function loadDocs({ params, request }: DocsLoaderArgs) {
     path: page.path,
     url: page.url,
     title: page.data.title,
+    description: page.data.description,
+    pageParams: page.params,
     tree: source.getPageTree(locale),
     locale,
   };
@@ -82,36 +91,34 @@ export function clientLoader(args: Route.ClientLoaderArgs) {
 
 type TreeNode = ReturnType<typeof source.getPageTree>["children"][number];
 
-type CalloutType = "info" | "warn" | "error" | "success" | "idea";
-
-const calloutIcons = {
-  info: Info,
-  warn: CircleAlert,
-  error: CircleX,
-  success: CircleCheck,
-  idea: Lightbulb,
-} satisfies Record<CalloutType, typeof Info>;
-
-function Callout({
-  type = "info",
-  title,
-  children,
-}: {
-  type?: CalloutType;
-  title?: string;
-  children: ReactNode;
-}) {
-  const Icon = calloutIcons[type] ?? Info;
-
-  return (
-    <aside className={`docs-callout docs-callout--${type}`} role="note">
-      <Icon className="docs-callout__icon" size={18} aria-hidden="true" />
-      <div className="docs-callout__body">
-        {title && <strong className="docs-callout__title">{title}</strong>}
-        {children}
-      </div>
-    </aside>
+function folderIndex(node: Extract<TreeNode, { type: "folder" }>) {
+  return node.index ?? node.children.find(
+    (child): child is Extract<TreeNode, { type: "page" }> =>
+      child.type === "page" && /(^|\/)index(?:\.(?:en|ja))?\.mdx?$/.test(child.$ref ?? ""),
   );
+}
+
+function breadcrumbTrail(nodes: TreeNode[], currentUrl: string): TreeNode[] {
+  for (const node of nodes) {
+    if (node.type === "page") {
+      if (node.url === currentUrl) return [node];
+      continue;
+    }
+    if (node.type === "folder") {
+      if (folderIndex(node)?.url === currentUrl) return [node];
+      const nested = breadcrumbTrail(node.children, currentUrl);
+      if (nested.length) return [node, ...nested];
+    }
+  }
+  return [];
+}
+
+function nodeName(node: TreeNode) {
+  return typeof node.name === "string" ? node.name : String(node.name ?? "");
+}
+
+function nodeUrl(node: TreeNode) {
+  return node.type === "page" ? node.url : node.type === "folder" ? folderIndex(node)?.url : undefined;
 }
 
 function TOCList({
@@ -181,20 +188,39 @@ function NavigationItems({
       const folderName =
         typeof node.name === "string" ? node.name : String(node.name ?? "");
       const isExpanded = expandedFolder === folderName;
+      const indexPage = folderIndex(node);
+      const children = node.children.filter(child => child.type !== "page" || child.url !== indexPage?.url);
+      const copy = docsCopy[locale];
       return (
         <li role={menu ? "presentation" : undefined} className="docs-nav-folder" key={`${node.name}-${depth}`}>
-          <button
-            type="button"
-            aria-expanded={isExpanded}
-            onClick={() => setExpandedFolder(isExpanded ? null : folderName)}
-          >
-            <span>{node.name}</span>
-            <ChevronDown size={16} aria-hidden="true" />
-          </button>
-          {isExpanded ? (
+          <div className="docs-nav-folder__row">
+            {indexPage ? (
+              <Link
+                className={indexPage.url === currentPath ? "is-current" : undefined}
+                to={withLocale(indexPage.url, locale)}
+                onClick={() => setExpandedFolder(folderName)}
+                role={menu ? "menuitem" : undefined}
+                tabIndex={menu ? -1 : undefined}
+                aria-current={indexPage.url === currentPath ? "page" : undefined}
+              >{node.name}</Link>
+            ) : (
+              <button type="button" className="docs-nav-folder__label" aria-expanded={isExpanded}
+                onClick={() => setExpandedFolder(isExpanded ? null : folderName)}>{node.name}</button>
+            )}
+            {children.length > 0 && (
+              <button type="button" className="docs-nav-folder__toggle"
+                aria-label={`${isExpanded ? copy.collapse : copy.expand} ${folderName}`}
+                aria-expanded={isExpanded} role={menu ? "menuitem" : undefined}
+                tabIndex={menu ? -1 : undefined}
+                onClick={() => setExpandedFolder(isExpanded ? null : folderName)}>
+                <ChevronDown size={16} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+          {isExpanded && children.length > 0 ? (
             <ul role={menu ? "group" : undefined}>
               <NavigationItems
-                nodes={node.children}
+                nodes={children}
                 currentPath={currentPath}
                 expandedFolder={expandedFolder}
                 setExpandedFolder={setExpandedFolder}
@@ -225,31 +251,20 @@ function NavigationItems({
 }
 
 export default function DocsPage() {
-  const { path, title, tree, url, locale } = useLoaderData<typeof loader>();
+  const { path, title, description, pageParams, tree, url, locale } = useLoaderData<typeof loader>();
   const [expandedFolder, setExpandedFolder] = useState<string | null>(() => {
-    const activeFolder = tree.children.find(
-      (node) =>
-        node.type === "folder" &&
-        node.children.some(
-          (child) => child.type === "page" && child.url === url,
-        ),
-    );
-    return activeFolder?.name
-      ? typeof activeFolder.name === "string"
-        ? activeFolder.name
-        : null
-      : null;
+    const activeFolder = breadcrumbTrail(tree.children, url).find(node => node.type === "folder");
+    return activeFolder ? nodeName(activeFolder) : null;
   });
   const copy = docsCopy[locale];
-  const entry = docs.getPage(path) ?? docs.getPage(path, { language: locale });
+  const entry = docs.getPage(path, pageParams);
   const Content = entry?.body;
   const toc = entry?.toc ?? [];
-  const localizedLink = ({
-    href,
-    ...props
-  }: AnchorHTMLAttributes<HTMLAnchorElement>) => (
-    <a href={href ? withLocale(href, locale) : href} {...props} />
-  );
+  const trail = stripLocalePrefix(url) === "/docs" ? [] : breadcrumbTrail(tree.children, url);
+  const breadcrumbs = [
+    { name: copy.brand, href: "/docs" as string | undefined },
+    ...trail.map(node => ({ name: node.name, href: nodeUrl(node) })),
+  ];
 
   return (
     <SiteLayout
@@ -314,8 +329,17 @@ export default function DocsPage() {
               <div className="docs-toolbar">
                 <nav className="docs-breadcrumbs" aria-label={copy.navigation}>
                   <Link to={withLocale("/", locale)}>Class Widgets</Link>
-                  <ChevronRight size={14} aria-hidden="true" />
-                  <span>{copy.brand}</span>
+                  {breadcrumbs.map((item, index) => {
+                    const isCurrent = index === breadcrumbs.length - 1;
+                    return (
+                      <Fragment key={item.href ?? index}>
+                        <ChevronRight size={14} aria-hidden="true" />
+                        {isCurrent || !item.href
+                          ? <span aria-current={isCurrent ? "page" : undefined}>{item.name}</span>
+                          : <Link to={withLocale(item.href, locale)}>{item.name}</Link>}
+                      </Fragment>
+                    );
+                  })}
                 </nav>
                 {toc.length > 0 ? (
                   <Dropdown
@@ -340,8 +364,9 @@ export default function DocsPage() {
             <div className={`docs-content-layout${toc.length ? " docs-content-layout--with-toc" : ""}`}>
               <article className="docs-article">
                 <h1>{title}</h1>
+                {description && <p className="docs-description">{description}</p>}
                 <div className="docs-prose">
-                  {Content ? <Content components={{ a: localizedLink, Callout }} /> : null}
+                  {Content ? <Content components={defaultDocsComponents} /> : null}
                 </div>
               </article>
               {toc.length > 0 ? (

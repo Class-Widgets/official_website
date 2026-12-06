@@ -1,0 +1,88 @@
+---
+title: 快速开始
+---
+
+## 环境
+
+- Python `>=3.12,<3.14`
+- Class Widgets 2 主程序
+- `class-widgets-sdk`（类型声明与打包工具）
+
+```bash
+pip install class-widgets-sdk
+```
+
+## 创建插件
+
+```bash
+cw-plugin-init
+```
+
+也可直接使用插件模板。
+
+```bash
+git clone https://github.com/Class-Widgets/plugin-template-v2 my-plugin
+```
+
+生成后的最小结构：
+
+```text
+my-plugin/
+  cwplugin.json
+  main.py
+  icon.png
+  README.md
+  qml/
+  assets/
+```
+
+## 入口文件
+
+入口文件由 `cwplugin.json` 的 `entry` 指定，类名固定为 `Plugin`。
+
+```python
+from ClassWidgets.SDK import CW2Plugin, PluginAPI
+
+
+class Plugin(CW2Plugin):
+    def __init__(self, api: PluginAPI) -> None:
+        super().__init__(api)
+
+    def on_load(self) -> None:
+        super().on_load()
+
+    def on_unload(self) -> None:
+        pass
+```
+
+## 注册 Widget
+
+```python
+from ClassWidgets.SDK import CW2Plugin, PluginAPI
+
+
+class Plugin(CW2Plugin):
+    def __init__(self, api: PluginAPI) -> None:
+        super().__init__(api)
+
+    def on_load(self) -> None:
+        super().on_load()
+        if self.pid is None:
+            return
+        self.api.widgets.register(
+            widget_id="com.example.hello.widget",
+            name="Hello Widget",
+            qml_path="qml/widget.qml",
+        )
+```
+
+## 在本地加载
+
+1. 把插件目录放到工作目录的 `plugins/` 下。
+2. 启动 Class Widgets 2。
+3. 在“设置” > “插件”中启用插件。
+
+工作目录：
+
+- Windows：`%LOCALAPPDATA%\Class_Widgets_2`
+- 便携模式：安装目录下的 `data/`

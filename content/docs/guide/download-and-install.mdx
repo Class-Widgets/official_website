@@ -1,0 +1,125 @@
+---
+title: 下载并安装
+---
+
+import { ArrowDownToLine } from "lucide-react";
+
+
+本篇将指引你下载及安装 Class Widgets。
+
+## 下载之前
+
+{/* info、warn、error、success、idea */}
+
+<Callout type="info" title="提示">
+  在下载并安装本应用前，应照本章节的指示检查你所使用设备的系统配置是否符合本应用的要求。
+</Callout>
+
+首先，确认你的设备是否满足以下需求。
+
+<Tabs items={[
+  <><img src="/images/design/install-guide/windows.svg" alt="" /> Windows</>,
+  <><img src="/images/design/install-guide/macos.svg" alt="" /> macOS</>,
+]}>
+
+<Tab>
+Windows 10（版本 1809 及以上）或 Windows 11，x86_64（64位）架构
+</Tab>
+<Tab>
+macOS 13（Ventura）及更高版本，64 位 Intel 或 Apple 芯片架构
+</Tab>
+
+</Tabs>
+
+### 自动检测
+
+建议在需要安装本应用的设备上打开此页面，以便直接查看下方自动检测到的环境信息。若受当前设备或浏览器环境限制无法获取检测结果，可参考后文手动确认。
+
+<SystemCompatibility />
+
+### 手动检查
+
+根据你所使用的操作系统，按照对应步骤查看系统版本与处理器架构。
+
+<Tabs items={[
+  <><img src="/images/design/install-guide/windows.svg" alt="" /> Windows</>,
+  <><img src="/images/design/install-guide/macos.svg" alt="" /> macOS</>,
+]}>
+
+  <Tab>
+    1. 点击屏幕底部任务栏的“开始”图标（<InlineIcon src="/images/design/install-guide/windows.svg">Windows 徽标</InlineIcon>），打开“设置”；
+    ![打开设置](/images/docs/guide/check-compat-windows-1.png)
+
+    2. 点击“系统”，向下滑动列表并选择“关于”（Windows 11 显示为 “系统信息”）；
+    ![进入菜单项](/images/docs/guide/check-compat-windows-2.png)
+
+    3. 核对页面中的以下两项信息。
+    - **系统类型**：需为 `64 位操作系统，基于 x64 的处理器`
+    - **版本**：Windows 10 需为 `1809` 或更高；Windows 11 均符合要求
+    ![核对系统信息](/images/docs/guide/check-compat-windows-3.png)
+
+  </Tab>
+  <Tab>
+    1. 点击屏幕左上角的“苹果菜单”（），选择 “关于本机”；
+    2. 在弹出的窗口中核对以下两项信息。
+    - **芯片 / 处理器**：显示为 `Apple M1` 及更新芯片，或 `Intel` 处理器
+    - **macOS 版本**：需为 `Ventura 13.0` 或更高版本
+    ![核对系统信息](/images/docs/guide/check-compat-macos.png)
+  </Tab>
+
+</Tabs>
+
+
+## 下载本应用
+
+你可以在我们的官方网站、GitHub Releases等渠道获得本应用！本篇将以在 Class Widgets 官网下载为例。
+
+目前你已位于官网内，接下来仅需点击导航栏中的“ <ArrowDownToLine size={20} />获取”按钮即可打开下载面板，
+抑或是在浏览器中打开 [这条链接](https://cw.rinlit.cn/?panel=download) 前往。
+
+你需要根据前文所了解的系统信息中的架构信息下载对应架构的安装包。
+
+![下载面板](/images/docs/guide/download-site-1.png)
+
+
+## 安装本应用
+
+根据你所使用的操作系统，按照对应步骤查看安装步骤。
+
+<Tabs items={[
+  <><img src="/images/design/install-guide/windows.svg" alt="" /> Windows</>,
+  <><img src="/images/design/install-guide/macos.svg" alt="" /> macOS</>,
+]}>
+
+  <Tab>
+    1. 当下载完成后，从当前的浏览器窗口右上角的下载内容列表中打开 <InlineIcon src="/images/docs/installer-logo.png" size={20}>安装程序</InlineIcon>。名称通常为：`ClassWidgets-{版本号}-Win-Installer`；
+    2. 打开安装器时，系统可能会弹出用户账户控制（UAC）警告弹窗。请在系统对话框中点击“是”以继续；
+      ![用户账户控制警告弹窗](/images/docs/guide/install-uac-dialog.png)
+    3. 在安装器窗口的下拉框中选择“简体中文”；
+      ![安装器示意-选择语言](/images/docs/guide/installer/installer-1.png)
+    4. 在安装器的指示下完成安装步骤即可。
+      ![安装器示意-安装完成](/images/docs/guide/installer/installer-6.png)
+
+  </Tab>
+  <Tab>
+    1. 下载完成后，双击打开 `.dmg` 磁盘映像文件（文件名通常为 `ClassWidgets-2-macOS-ARM64.dmg` 或 `ClassWidgets-2-macOS-X64.dmg`）；
+    2. 在弹出的窗口中，将 <InlineIcon src="/images/cw2_logo128.png" size={24}>Class Widgets 2</InlineIcon> 图标拖入 “应用程序”（Applications）文件夹中；
+    3. 拖入完成后，可推出（卸载）挂载的磁盘映像，然后在“启动台”或“访达” > “应用程序”中找到并打开 <InlineIcon src="/images/cw2_logo128.png" size={24}>Class Widgets 2</InlineIcon>；
+    4. 首次打开时，macOS 安全机制（Gatekeeper）可能会拦截未经过公证/签名的应用并提示无法打开：
+      ![拦截窗口](/images/docs/guide/install-gatekeeper-dialog.png)
+
+      - 打开“系统设置” > “隐私与安全性”。
+      - 向下滚动找到关于 Class Widgets 2 被阻止的提示，点击“仍要打开”，并按提示验证密码或指纹（Touch ID）即可启动。
+        ![系统设置-隐私安全性](/images/docs/guide/install-settings-macos.png)
+  </Tab>
+
+</Tabs>
+
+## 大功告成
+
+安装完成后，双击或单击 <InlineIcon src="/images/cw2_logo128.png" size={24}>“Class Widgets 2”</InlineIcon>应用图标
+即可打开本应用。
+![欢迎界面](/images/docs/guide/welcome-screen.png)
+
+🎉 恭喜你，至此已成功安装并运行了 Class Widgets 2！
+

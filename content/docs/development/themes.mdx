@@ -1,0 +1,104 @@
+---
+title: 主题开发
+---
+
+## 目录
+
+```text
+my-theme/
+  cwtheme.json
+  ClassWidgets/
+    theme/
+      qmldir
+      components/
+        Widget.qml
+        Title.qml
+```
+
+## cwtheme.json
+
+```json
+{
+  "id": "com.example.mytheme",
+  "name": "My Theme",
+  "description": "A Class Widgets theme.",
+  "author": "Developer",
+  "version": "1.0.0",
+  "api_version": ">=2.0.0",
+  "preview": "preview.png"
+}
+```
+
+| 字段 | 必填 | 说明 |
+|:-----|:-----|:-----|
+| `id` | 是 | 唯一标识 |
+| `name` | 是 | 显示名称 |
+| `author` | 是 | 作者 |
+| `version` | 是 | 主题版本 |
+| `api_version` | 是 | 所需主题 API 版本；PEP 440 范围 |
+| `description` | 否 | 描述 |
+| `preview` | 否 | 预览图；相对主题根目录 |
+| `color` | 否 | 主题强调色 |
+
+## 组件覆盖
+
+主题是覆盖层：只提供要修改的组件，缺失组件回落到默认主题。
+
+可覆盖组件：
+
+- `Widget`
+- `BaseWidget`
+- `FloatingWidget`
+- `Text`
+- `Title`
+- `Subtitle`
+- `Icon`
+- `AnimatedDigits`
+- `MarqueeTitle`
+- `ProgressBar`
+- `ProgressRing`
+
+最小 `qmldir`：
+
+```text
+module ClassWidgets.Theme
+
+Widget 1.0 components/Widget.qml
+```
+
+只列出实际覆盖的组件。不要复制默认主题的完整 `qmldir`。
+
+## 最小 Widget
+
+```qml
+import QtQuick
+import RinUI
+import ClassWidgets.Theme 1.0 as BaseTheme
+
+BaseTheme.BaseWidget {
+    id: root
+
+    backgroundColor: "#1E1D22"
+    borderColor: "#FFFFFF"
+
+    Column {
+        anchors.centerIn: parent
+        spacing: 4
+
+        BaseTheme.Title {
+            text: root.text
+        }
+    }
+}
+```
+
+## 加载规则
+
+- 主题目录放在工作目录的 `themes/` 下。
+- 主题 QML 从 `ClassWidgets/theme/` 开始匹配。
+- 当前主题缺少某个文件时，使用默认主题的同名文件。
+- 主题 API 不兼容时，界面会提示。
+
+## 导入
+
+主题可打包为 `.zip` 或 `.cwtheme`，通过“设置” > “个性化”导入。

@@ -1,0 +1,121 @@
+---
+title: Widget 开发
+---
+
+## 注册
+
+```python
+self.api.widgets.register(
+    widget_id="com.example.weather.card",
+    name="Weather Card",
+    qml_path="qml/widget.qml",
+    settings_qml="qml/settings.qml",
+    default_settings={"city": "Shanghai"},
+)
+```
+
+| 参数 | 说明 |
+|:-----|:-----|
+| `widget_id` | 全局唯一；建议使用域名式前缀 |
+| `name` | 显示名称 |
+| `qml_path` | Widget 的 QML 文件 |
+| `backend_obj` | 可选；暴露给 QML 的后端对象 |
+| `settings_qml` | 可选；Widget 设置页 |
+| `default_settings` | 可选；实例默认设置 |
+
+## QML 根组件
+
+```qml
+import QtQuick
+import ClassWidgets.Theme
+
+Widget {
+    id: root
+
+    text: qsTr("Weather")
+
+    Title {
+        anchors.centerIn: parent
+        text: settings.city
+    }
+}
+```
+
+`Widget` 由当前主题提供。可用成员：
+
+| 成员 | 说明 |
+|:-----|:-----|
+| `backend` | 注册时传入的 `backend_obj` |
+| `settings` | 当前实例设置 |
+| `instanceId` | 当前实例 ID |
+| `widget_id` | Widget 类型 ID |
+| `miniMode` | 是否迷你模式 |
+| `editMode` | 是否编辑模式 |
+| `hide` | 是否处于隐藏状态 |
+| `hovered` | 是否悬停 |
+| `text` | 标题文本 |
+| `updateSettings(changes)` | 合并并保存实例设置 |
+
+## 后端对象
+
+```python
+from PySide6.QtCore import Slot
+from ClassWidgets.SDK import CW2Plugin, PluginAPI
+
+
+class Plugin(CW2Plugin):
+    def __init__(self, api: PluginAPI) -> None:
+        super().__init__(api)
+
+    @Slot(result=str)
+    def greeting(self) -> str:
+        return "Hello"
+
+    def on_load(self) -> None:
+        super().on_load()
+        self.api.widgets.register(
+            widget_id="com.example.hello.widget",
+            name="Hello Widget",
+            qml_path="qml/widget.qml",
+            backend_obj=self,
+        )
+```
+
+QML 调用：
+
+```qml
+Widget {
+    text: backend.greeting()
+}
+```
+
+## Widget 设置页
+
+`settings_qml` 的根组件是 `SettingsLayout`，它提供 `settings` 和 `instanceId`。
+
+```qml
+import QtQuick
+import QtQuick.Layouts
+import RinUI
+import ClassWidgets.Plugins
+
+SettingsLayout {
+    SettingCard {
+        Layout.fillWidth: true
+        title: qsTr("City")
+
+        TextField {
+            text: settings.city
+            onTextChanged: settings.city = text
+        }
+    }
+}
+```
+
+关闭设置对话框时，主程序会把 `settings` 写回当前 `instanceId` 对应的 Widget 实例。
+
+## 约束
+
+- 路径相对插件根目录。
+- `widget_id` 不要与其他插件重复。
+- Widget 的 QML 根组件应为主题提供的 `Widget`，否则样式不会随主题切换。

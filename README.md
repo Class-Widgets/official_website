@@ -27,6 +27,8 @@ WebStorm 可直接在根目录 `package.json` 的 npm Scripts 中运行 `dev`。
 - `guide/`：面向普通用户的快速上手指南。
 - `development/`：面向插件、Widget 和界面开发者的开发文档。
 
+每个目录的 `index.mdx` 是目录首页。安装教程位于 `guide/download-and-install.mdx`（`/docs/guide/download-and-install`），开发概览位于 `development/overview.mdx`。在对应 `meta.json` 的 `pages` 中添加正文文件名来控制顺序；目录标题直接链接到该目录首页，箭头单独控制展开。
+
 最小页面结构：
 
 ```mdx
@@ -87,6 +89,9 @@ content/docs/
 - 目录标题和排序使用 `meta.json`；对应语言使用 `meta.en.json`、`meta.ja.json`。
 - 缺少某语言的正文或 `meta` 文件时自动回退中文。
 - 正文中的 `/docs/...` 站内链接会自动保留当前语言路径前缀。
+- 翻译完成前，在英文或日文目录首页写 `<TranslationNotice />` 即可显示翻译中提示，无需导入。组件自动使用当前页面的语言，链接至对应的简体中文页面；如需指定目标，使用 `<TranslationNotice href="/docs/guide" />`。简体中文页面中该组件不显示。翻译完成后移除这行即可。
+
+正文内小图标可直接使用已注册的 `<InlineIcon src="/images/design/install-guide/windows.svg">Windows 徽标</InlineIcon>`，无需导入。组件统一提供 16px 尺寸、零圆角、零外边距与行内对齐，并保持图标和文字不拆行；只有图标时，用 `alt` 提供说明。
 - 页面标题和正文按语言分别撰写，文件名、目录层级和链接目标保持一致。
 
 ### 新增页面
@@ -160,7 +165,49 @@ const platform = "windows";
 ```
 ````
 
-链接教程内其他页面时，建议使用 `/docs/...` 开头的站内绝对路径。代码块请标注语言，例如 `ts`、`json`、`bash`，方便后续增加语法高亮。
+链接教程内其他页面时，建议使用 `/docs/...` 开头的站内绝对路径。站内链接会保留当前语言，外部 HTTP(S) 链接默认在新标签页打开。
+
+正文支持 [Fumadocs 默认 Markdown 语法](https://www.fumadocs.dev/zh-TW/docs/next/markdown)。`Callout`、`Cards`、`Card`、内容页签及代码页签由 `src/components/docs/fumadocs-components.tsx` 提供。项目专属组件由 `src/components/docs/custom-components.tsx` 统一导出；包含独立文案或检测逻辑的组件放在同名子目录中，例如 `src/components/docs/system-compatibility/`。两类组件都通过 `src/components/docs/mdx-components.tsx` 注册，无需在每篇文档中导入。正文样式集中在 `src/styles/docs-content.css`，页面导航和布局位于 `src/styles/docs.css`。
+
+- Frontmatter 的 `title` 和可选 `description` 显示于正文上方；动态页面可在 frontmatter 的 `staticParams` 中列出参数，并通过 `props` 在正文、`<show when={...}>` 和导出的 frontmatter 中使用。
+- 标题自动生成锚点，支持 `[#custom-id]`、`[!toc]` 和 `[toc]`。
+- 代码块使用 Shiki 高亮，支持 `title="config.ts"`、`lineNumbers`、`lineNumbers=4`、`noCopy`，以及 `[!code highlight]`、`[!code word:文本]`、`[!code ++]`、`[!code --]`、`[!code focus]` 注释。
+- 相邻代码块的 `tab="Windows"`、`tab="macOS"` 会自动组成页签。第一块代码添加 `tab-group="platform"`，即可让同组页签同步切换并记住选择；`npm` 语言代码块自动生成 npm、pnpm、yarn、bun 安装命令。
+- `Callout` 支持 `info`、`warn`、`error`、`success`、`idea`；`Card` 支持 `title`、`href` 和 JSX `icon`，不填 `href` 则作为普通内容卡片。
+- `<include>./shared/requirements.mdx</include>` 可嵌入相对路径文件，也支持官方 include 的代码区域和章节选择。
+- 页签标题使用 Fumadocs 的 MDX 标题语法（已启用 `parseMdx: true`）。引用 `public` 下的 SVG 可写 `tab="<img src='/images/design/install-guide/windows.svg' alt='' /> Windows"`，无需导入组件；图标统一适配为 16×16。React 图标写 `tab="<Monitor /> Windows"` 时，必须先在 MDX 顶部添加 `import { Monitor } from 'lucide-react';`。普通文字页签继续写 `tab="Windows"`。
+
+普通内容页签使用 `<Tabs items={[...]}>` 和对应顺序的 `<Tab>`，已统一注册，无需 import。`<Tab>` 标签与 Markdown 正文之间留一个空行，段落、加粗、列表、图片和链接均按正文渲染；仅代码示例才使用带 `tab` 的代码块。标题数组支持 JSX 图标，例如 `items={[<><img src="/images/design/install-guide/windows.svg" alt="" /> Windows</>, 'macOS']}`。可通过 `defaultIndex={1}` 设置默认页签，`groupId="platform" persist` 同步并记住同组选择。
+
+```mdx
+<Tabs items={['Windows', 'macOS']}>
+<Tab>
+
+**系统要求**
+
+- Windows 10（1809 及以上）
+- Windows 11
+
+</Tab>
+<Tab>
+
+macOS 13（Ventura）及更高版本。
+
+</Tab>
+</Tabs>
+```
+
+代码页签示例：
+
+````mdx
+```bash tab="Windows" tab-group="platform"
+winget install Example.App
+```
+
+```bash tab="macOS"
+brew install example
+```
+````
 
 ### 图片资源
 

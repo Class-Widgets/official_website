@@ -1,0 +1,100 @@
+---
+title: 打包与发布
+---
+
+## 打包
+
+```bash
+cw-plugin-pack
+```
+
+输出：
+
+- `<plugin id>.cwplugin`
+- 或 `--format zip`
+
+打包流程：
+
+1. 校验 `cwplugin.json` 和入口文件。
+2. 复制源码。
+3. 安装 `pyproject.toml` 或 `requirements.txt` 中的依赖到 `libs/`。
+4. 生成压缩包。
+
+## 发布前检查
+
+```bash
+cw-plugin-publish --dry-run
+```
+
+发布要求：
+
+- `cwplugin.json` 包含 `url`。
+- 插件 ID 已在插件广场控制台注册。
+- 使用该插件 ID 对应的发布令牌。
+
+## 发布
+
+```bash
+cw-plugin-publish --token <token>
+```
+
+或设置环境变量：
+
+```bash
+export CWPT_TOKEN=<token>
+cw-plugin-publish
+```
+
+Windows PowerShell：
+
+```powershell
+$env:CWPT_TOKEN = "<token>"
+cw-plugin-publish
+```
+
+## 自动发布
+
+模板仓库的 GitHub Actions 在推送 `v*.*.*` 标签时：
+
+1. 打包 `.cwplugin` 和 `.zip`。
+2. 调用 `cw-plugin-publish`。
+3. 创建 GitHub Release。
+
+需要在仓库 Secrets 中配置 `CWPT_TOKEN`。
+
+## 插件广场接口
+
+发布端点：
+
+```text
+POST /api/plugins/{pluginId}/publish
+X-CWPT-Token: <token>
+```
+
+请求体：
+
+```json
+{
+  "name": "My Plugin",
+  "version": "1.0.0",
+  "api_version": "0.7.0",
+  "repo_url": "https://github.com/owner/repo",
+  "description": "A Class Widgets plugin.",
+  "branch": "main",
+  "readme": "README.md",
+  "icon": "icon.png"
+}
+```
+
+返回：
+
+```json
+{ "ok": true, "plugin": { "id": "com.example.myplugin" } }
+```
+
+## 安装来源
+
+- 本地导入：`.cwplugin` / `.zip`
+- 插件广场：下载后安装，重启生效
+
+安装时会校验插件 ID、版本、路径和压缩包限制。
