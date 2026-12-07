@@ -16,5 +16,8 @@ export default [
   ...appRoutes("zh"),
   ...withPrefix("en", appRoutes("en")),
   ...withPrefix("ja", appRoutes("ja")),
+  route("downloadbadge/:variant?", "routes/downloadbadge.ts", {
+    id: "downloadbadge",
+  }),
   route("*", "routes/not-found.tsx", { id: "not-found" }),
 ] satisfies RouteConfig;

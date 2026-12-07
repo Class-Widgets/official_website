@@ -233,6 +233,100 @@
   }
   .docs-edit-link:hover { text-decoration: underline; text-underline-offset: 4px; }
   .docs-updated { @apply m-0 text-xs leading-5; color: var(--text-muted); }
+
+  .badge-builder {
+    @apply my-6 overflow-hidden rounded-[24px] text-sm;
+    background: #fbfbfc;
+  }
+  .badge-builder__header {
+    @apply border-b px-5 py-4;
+    border-color: var(--border-strong);
+    background: #fff;
+  }
+  .badge-builder__header strong { @apply block text-base font-semibold; color: var(--text-strong); }
+  .docs-prose .badge-builder__header p { @apply m-0 mt-1 text-xs leading-5; color: var(--text-muted); }
+  .badge-builder__body { @apply grid gap-5 px-5 py-5; }
+  .badge-builder__controls { @apply grid gap-4; }
+  .badge-builder__field { @apply grid gap-2; }
+  .badge-builder__label { @apply text-xs font-semibold; color: var(--text-strong); }
+  .badge-builder__segmented {
+    @apply inline-flex w-fit gap-1 rounded-full p-1;
+    background: rgb(0 0 0 / 4%);
+  }
+  .badge-builder__segmented button {
+    @apply rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors;
+    color: var(--text-muted);
+  }
+  .badge-builder__segmented button:hover { color: var(--text-strong); }
+  .badge-builder__segmented button.is-active {
+    @apply bg-white font-semibold;
+    color: var(--text-strong);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+  }
+  .badge-builder__meta {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 text-xs;
+    color: var(--text-muted);
+  }
+  .badge-builder__meta code {
+    @apply rounded-md px-1.5 py-0.5 text-[11px];
+    background: rgb(0 0 0 / 5%);
+    color: var(--text-strong);
+  }
+  .badge-builder__preview {
+    @apply flex min-h-[132px] flex-wrap content-center items-center justify-center gap-3 rounded-2xl p-5;
+  }
+  .badge-builder__preview--light { background: #f2f2f3; }
+  .badge-builder__preview--dark { background: #1d1e21; }
+  .badge-builder__preview-label {
+    @apply w-full text-center text-[11px] font-medium uppercase tracking-wider;
+    color: var(--text-muted);
+  }
+  .badge-builder__preview--dark .badge-builder__preview-label { color: rgb(255 255 255 / 55%); }
+  .badge-builder__preview img { @apply block h-auto max-w-full; }
+  .badge-builder__code { @apply border-t; border-color: var(--border-strong); }
+  .badge-builder__code-head {
+    @apply flex items-center justify-between gap-3 px-5 pb-3 pt-4;
+  }
+  .badge-builder__tabs { @apply flex gap-1; }
+  .badge-builder__tabs button {
+    @apply rounded-full px-3 py-1 text-xs font-medium;
+    color: var(--text-muted);
+  }
+  .badge-builder__tabs button.is-active {
+    background: rgb(0 0 0 / 5%);
+    color: var(--text-strong);
+    font-weight: 600;
+  }
+  .badge-builder__copy {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors;
+    border-color: var(--border-strong);
+    background: #fff;
+    color: var(--text-strong);
+  }
+  .badge-builder__copy:hover { background: #f4f5f6; }
+  .badge-builder__copy.is-copied { color: #258b68; border-color: rgb(37 139 104 / 35%); }
+  .docs-prose .badge-builder__pre {
+    @apply m-0 overflow-x-auto rounded-none border-0 bg-transparent px-5 pb-4 pt-0 text-[12.5px] leading-6;
+  }
+  .badge-builder__pre code {
+    @apply whitespace-pre p-0 text-inherit;
+    background: none;
+  }
+  .badge-builder__url {
+    @apply flex flex-wrap items-center gap-x-3 gap-y-1 border-t px-5 py-3 text-xs;
+    border-color: var(--border-strong);
+    color: var(--text-muted);
+  }
+  .badge-builder__url code {
+    @apply min-w-0 break-all rounded-md px-1.5 py-0.5 text-[11px];
+    background: rgb(0 0 0 / 5%);
+    color: var(--text-strong);
+  }
+  .badge-builder__url .badge-builder__copy { @apply ml-auto; }
+
+  @media (min-width: 720px) {
+    .badge-builder__body { @apply grid-cols-[minmax(0,260px)_minmax(0,1fr)] items-start; }
+  }
 }
 
 @keyframes docs-compatibility-spin { to { transform: rotate(360deg); } }

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>Class Widgets 2 Download Badge</title>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var lang = ["zh", "en", "ja"].indexOf(params.get("lang")) >= 0 ? params.get("lang") : "zh";
+      var theme = params.get("theme") === "dark" ? "dark" : "light";
+      window.location.replace("/downloadbadge/" + theme + "-" + lang + ".svg");
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="/downloadbadge/light-zh.svg">/downloadbadge/light-zh.svg</a>…</p>
+</body>
+</html>
