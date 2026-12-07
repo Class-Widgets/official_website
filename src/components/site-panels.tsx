@@ -30,7 +30,7 @@ interface GitHubRelease {
   assets: { name: string; browser_download_url: string }[];
 }
 
-type DownloadPlatform = "windows" | "macos" | "linux";
+type DownloadPlatform = "windows" | "macos";
 type MacArchitecture = "arm64" | "x64";
 type ReleaseChannel = "release" | "alpha";
 
@@ -121,7 +121,6 @@ function DownloadRouteDropdown({
 function detectPlatform(): DownloadPlatform {
   const agent = navigator.userAgent.toLowerCase();
   if (agent.includes("macintosh") || agent.includes("mac os")) return "macos";
-  if (agent.includes("linux") && !agent.includes("android")) return "linux";
   return "windows";
 }
 
@@ -146,7 +145,6 @@ function readReleases(data: unknown): Releases {
       windowsPortable,
       macosArm64: assets["classwidgets-2-macos-arm64.dmg"],
       macosX64: assets["classwidgets-2-macos-x64.dmg"],
-      linux: Object.entries(assets).find(([name]) => /linux.*\.(zip|appimage)$/i.test(name))?.[1],
     };
     if (!entry.tag_name || !url.windows) throw new Error("Windows release package is unavailable");
     if (Object.values(url).some((assetUrl) => assetUrl && !/^https:\/\//.test(assetUrl))) {
@@ -219,7 +217,6 @@ export function DownloadContent({
       release?.url[macArchitecture === "arm64" ? "macosArm64" : "macosX64"] ??
         release?.url.macos,
     ),
-    linux: downloadUrl(release?.url.linux),
   };
   const windowsPortableUrl = downloadUrl(release?.url.windowsPortable);
   const otherMacUrl = downloadUrl(
@@ -233,11 +230,7 @@ export function DownloadContent({
       ? macArchitecture === "arm64"
         ? copy.downloadMacAppleSilicon
         : copy.downloadMacIntel
-      : platform === "windows"
-        ? copy.downloadWindows
-        : platform === "linux"
-          ? copy.downloadLinux
-          : copy.loading;
+      : copy.downloadWindows;
   const otherMacLabel =
     otherMacArchitecture === "arm64"
       ? copy.downloadMacAppleSilicon

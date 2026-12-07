@@ -66,14 +66,14 @@ export const SEO_COPY: Record<Locale, LocaleSeoCopy> = {
     home: {
       title: "Class Widgets 2 · 课程表的终极形态",
       description:
-        "Class Widgets 2 是一款美观易用、可高度自定义的开源桌面课程表小组件，支持 Windows、macOS 与 Linux，内置课程表编辑器、灵动通知、主题与插件广场。",
+        "Class Widgets 2 是一款美观易用、可高度自定义的开源桌面课程表小组件，支持 Windows 与 macOS，内置课程表编辑器、灵动通知、主题与插件广场。",
       ogDescription:
         "重新认识课程表。美观易用的桌面课程表小组件，支持时间线编辑、灵活调休换课、灵动通知、主题美化与插件扩展。",
     },
     download: {
       title: "下载 Class Widgets 2 · 获取桌面课程表应用",
       description:
-        "免费下载 Class Widgets 2 桌面课表应用，支持 Windows、macOS（Apple 芯片 / Intel）与 Linux，提供正式版、预览版及便携版。",
+        "免费下载 Class Widgets 2 桌面课表应用，支持 Windows、macOS（Apple 芯片 / Intel），提供正式版、预览版及便携版。",
     },
     community: {
       title: "交流社区 · Class Widgets 2",
@@ -99,14 +99,14 @@ export const SEO_COPY: Record<Locale, LocaleSeoCopy> = {
     home: {
       title: "Class Widgets 2 · The Ultimate Timetable",
       description:
-        "Free, open-source desktop timetable widgets for Windows, macOS, and Linux, with a redesigned editor, dynamic notifications, built-in themes, and plugins.",
+        "Free, open-source desktop timetable widgets for Windows and macOS, with a redesigned editor, dynamic notifications, built-in themes, and plugins.",
       ogDescription:
         "Evolved desktop timetable. Real-time lesson widgets, Schedule Editor, flexible class swaps, dynamic notifications, themes, and plugins.",
     },
     download: {
       title: "Download Class Widgets 2 · Desktop Timetable App",
       description:
-        "Download Class Widgets 2 for Windows, macOS (Apple silicon / Intel), and Linux. Free stable and preview releases, plus a portable build.",
+        "Download Class Widgets 2 for Windows and macOS (Apple silicon / Intel). Free stable and preview releases, plus a portable build.",
     },
     community: {
       title: "Community · Class Widgets 2",
@@ -132,14 +132,14 @@ export const SEO_COPY: Record<Locale, LocaleSeoCopy> = {
     home: {
       title: "Class Widgets 2 · 時間割、その究極形。",
       description:
-        "Class Widgets 2 は Windows・macOS・Linux 対応のオープンソース時間割ウィジェット。時間割エディター、ダイナミック通知、テーマ、プラグインプラザを備えています。",
+        "Class Widgets 2 は Windows・macOS 対応のオープンソース時間割ウィジェット。時間割エディター、ダイナミック通知、テーマ、プラグインプラザを備えています。",
       ogDescription:
         "進化した時間割。リアルタイムの授業ウィジェット、時間割エディター、振替日や授業の振替、ダイナミック通知、テーマとプラグインに対応。",
     },
     download: {
       title: "Class Widgets 2 をダウンロード · デスクトップ時間割",
       description:
-        "Windows・macOS（Apple シリコン / Intel）・Linux 向け Class Widgets 2 を無料ダウンロード。安定版とプレビュー版を用意しています。",
+        "Windows・macOS（Apple シリコン / Intel）向け Class Widgets 2 を無料ダウンロード。安定版とプレビュー版を用意しています。",
     },
     community: {
       title: "コミュニティ · Class Widgets 2",
@@ -298,7 +298,7 @@ export function buildSoftwareJsonLd(locale: Locale, pageUrl: string): Record<str
         url: pageUrl,
         downloadUrl: absoluteUrl(localePath(locale, "/download")),
         applicationCategory: "UtilitiesApplication",
-        operatingSystem: "Windows 10, Windows 11, macOS, Linux",
+        operatingSystem: "Windows 10, Windows 11, macOS",
         softwareVersion: "2.0",
         inLanguage: HREFLANG_MAP[locale],
         description: copy.home.description,
