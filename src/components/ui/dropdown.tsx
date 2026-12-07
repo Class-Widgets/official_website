@@ -58,6 +58,8 @@ export function Dropdown<T extends string = string>({
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeTimer = useRef<number | null>(null);
+  const keepOpenWhileNavigating = useRef(false);
+  const keepOpenTimer = useRef<number | null>(null);
   const initialFocus = useRef<"selected" | "first" | "last">("selected");
   const menuId = useId();
   const expanded = state === "opening" || state === "open";
@@ -69,6 +71,11 @@ export function Dropdown<T extends string = string>({
 
   const close = useCallback((restoreFocus = false) => {
     if (state === "closed" || state === "closing") return;
+    keepOpenWhileNavigating.current = false;
+    if (keepOpenTimer.current !== null) {
+      window.clearTimeout(keepOpenTimer.current);
+      keepOpenTimer.current = null;
+    }
     const trigger = rootRef.current?.querySelector<HTMLElement>(".dropdown-trigger");
     trigger?.classList.remove("is-trigger-hidden");
     if (restoreFocus) trigger?.querySelector("button")?.focus({ preventScroll: true });
@@ -83,6 +90,17 @@ export function Dropdown<T extends string = string>({
       setState("closed");
     }, 180);
   }, [state]);
+
+  const keepOpenForNavigation = useCallback((link: Element) => {
+    if (!link.closest("[data-menu-keep-open]")) return false;
+    keepOpenWhileNavigating.current = true;
+    if (keepOpenTimer.current !== null) window.clearTimeout(keepOpenTimer.current);
+    keepOpenTimer.current = window.setTimeout(() => {
+      keepOpenWhileNavigating.current = false;
+      keepOpenTimer.current = null;
+    }, 1000);
+    return true;
+  }, []);
 
   useLayoutEffect(() => {
     if (state !== "opening" && state !== "open") return;
@@ -172,6 +190,7 @@ export function Dropdown<T extends string = string>({
     const onViewportChange = () => close();
     const onScroll = (event: Event) => {
       if (event.target instanceof Node && menuRef.current?.contains(event.target)) return;
+      if (keepOpenWhileNavigating.current) return;
       close();
     };
     document.addEventListener("pointerdown", onOutside);
@@ -190,6 +209,7 @@ export function Dropdown<T extends string = string>({
 
   useEffect(() => () => {
     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    if (keepOpenTimer.current !== null) window.clearTimeout(keepOpenTimer.current);
   }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -234,9 +254,17 @@ export function Dropdown<T extends string = string>({
       <Pill panel>
         <div className="menu-content">
           {menuContent ? (
-            <div onClick={(event) => {
-              if ((event.target as HTMLElement).closest("a")) close(true);
-            }}>
+            <div
+              onPointerDown={(event) => {
+                const link = (event.target as HTMLElement).closest("a");
+                if (link) keepOpenForNavigation(link);
+              }}
+              onClick={(event) => {
+                const link = (event.target as HTMLElement).closest("a");
+                if (link && keepOpenForNavigation(link)) return;
+                if (link) close(true);
+              }}
+            >
               {menuContent}
             </div>
           ) : <div className="menu-list">
@@ -280,6 +308,7 @@ export function Dropdown<T extends string = string>({
       onKeyDown={onKeyDown}
       onBlur={(event) => {
         const target = event.relatedTarget;
+        if (keepOpenWhileNavigating.current) return;
         if (!event.currentTarget.contains(target) && !menuRef.current?.contains(target)) close();
       }}
     >

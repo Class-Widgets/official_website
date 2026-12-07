@@ -295,20 +295,15 @@ function NavigationItems({
         <li role={menu ? "presentation" : undefined} className="docs-nav-folder" key={`${node.name}-${depth}`}>
           <div className="docs-nav-folder__row">
             {indexPage ? (
-              menu ? (
-                <button type="button" className="docs-nav-folder__label"
-                  aria-expanded={isExpanded}
-                  onClick={() => setExpandedFolder(isExpanded ? null : folderName)}>
-                  {node.name}
-                </button>
-              ) : (
-                <Link
-                  className={indexPage.url === currentPath ? "is-current" : undefined}
-                  to={withLocale(indexPage.url, locale)}
-                  onClick={() => setExpandedFolder(folderName)}
-                  aria-current={indexPage.url === currentPath ? "page" : undefined}
-                >{node.name}</Link>
-              )
+              <Link
+                className={indexPage.url === currentPath ? "is-current" : undefined}
+                to={withLocale(indexPage.url, locale)}
+                onClick={() => setExpandedFolder(folderName)}
+                aria-current={indexPage.url === currentPath ? "page" : undefined}
+                role={menu ? "menuitem" : undefined}
+                tabIndex={menu ? -1 : undefined}
+                data-menu-keep-open={menu ? "" : undefined}
+              >{node.name}</Link>
             ) : (
               <button type="button" className="docs-nav-folder__label" aria-expanded={isExpanded}
                 onClick={() => setExpandedFolder(isExpanded ? null : folderName)}>{node.name}</button>
