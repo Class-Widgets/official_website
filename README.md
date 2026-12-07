@@ -1,6 +1,9 @@
 # Class Widgets 2 官网
 
-基于 React、React Router、TypeScript 和 Tailwind CSS 构建，教程文档使用 Fumadocs MDX。按照 Figma `Home-PC`（300:262）、`Components`（289:215）和 `Assets`（1341:81）实现，使用单一浅色外观。
+基于 React、React Router、TypeScript 和 Tailwind CSS 构建，教程文档使用 Fumadocs MDX。
+
+使用单一浅色外观。预览如下
+![网页预览](./readme-img.png)
 
 ## 开发与检查
 
@@ -19,6 +22,10 @@ WebStorm 可直接在根目录 `package.json` 的 npm Scripts 中运行 `dev`。
 静态产物位于 `build/client`。首页、`/download`、`/community` 和 `/docs` 在构建时预渲染，不需要运行生产服务端。托管时可配置其他路径回退到首页。
 
 ## 文档撰写
+
+> [!TIP]
+>
+> 在参与贡献之前，你或许应该看看我们的 [教程编写规范](./DOCS_GUIDELINES.md)
 
 文档内容位于 `content/docs`，访问路径统一以 `/docs` 开头。`content/docs/index.mdx` 是文档首页，其他 `.md` 或 `.mdx` 文件会根据目录和文件名自动生成页面。
 
@@ -241,6 +248,8 @@ npm run build
 文档页脚会展示上一篇/下一篇导航、当前 MDX 文件在 GitHub 上的编辑入口，以及根据 Git 提交记录自动生成的最后更新日期。鸣谢名单位于 [`content/docs/acknowledgements.mdx`](./content/docs/acknowledgements.mdx)，并在导航中通过分隔符排在隐私政策之后。当前名单包括：
 
 - [RinLit](https://github.com/RinLit-233-shiroko)
+
+历届参与贡献：
 - [lidongxun967](https://github.com/lidongxun967)
 
 新增或修改文档后，如需加入鸣谢名单，请在鸣谢 MDX 的“文档编写”列表中按 `[名字](GitHub 主页)` 格式补充。提交改动前请运行 `npm run typecheck`、`npm run lint` 和 `npm run build`。
@@ -270,4 +279,4 @@ Vite 的 `publicDir` 指向根目录 `public`，该目录内容会原样进入�
 
 `public/images/design` 保存从 Figma 导出的原始图片与 SVG。六张高亮背景按照素材库的导出说明使用图片；课程表编辑器、主题预览和插件图标分别对应设计稿中的素材。
 
-素材来源：Figma 文件 `bKhKtdylpTtEhxquE17aad`。没有使用页面截图作为实现，也没有运行时 Figma 临时链接。
+素材来源：Figma 设计文件（在开发者群公开，见 [交流社区](https://cw.rinlit.cn/?panel=community)）
