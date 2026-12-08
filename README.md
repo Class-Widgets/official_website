@@ -25,6 +25,17 @@ WebStorm 可直接在根目录 `package.json` 的 npm Scripts 中运行 `dev`。
 
 静态产物位于 `build/client`。首页、`/download`、`/community` 和 `/docs` 在构建时预渲染，不需要运行生产服务端。托管时可配置其他路径回退到首页。
 
+对了我们还有个不错的徽章（不仅支持深浅色还有多语言哦）！具体请参照 [开发文档-下载徽章](https://cw.rinlit.cn/docs/development/download-badge)
+
+<a href="https://cw.rinlit.cn/download">
+    <picture>
+        <source
+          media="(prefers-color-scheme: dark)"
+          srcset="src/assets/badge/dark-zh.svg">
+        <img src="src/assets/badge/light-zh.svg" height="54" alt="在官网下载 Class Widgets 2" />
+      </picture>
+</a>
+
 ## 文档撰写
 
 > [!TIP]
