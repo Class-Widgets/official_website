@@ -58,8 +58,7 @@ const zh = {
     "Class Widgets 是一款能够显示实时教学进度的桌面小组件应用。其提供了美观的桌面小组件和高度的自定义选项，助力于思考和探索未来中科技与教学的结合。",
   highlightsTitle: "看看属于新版本的新精彩",
   highlightDesign: "设计再进阶。全新的光效设计，也让各个小组件的观感更进一步。",
-  highlightEditor:
-    "稳定、易用，两手抓。得益于更好的程序设计，Class Widgets 2 变得更加易于使用。",
+  highlightEditor: "稳定、易用，两手抓。得益于更好的程序设计，Class Widgets 2 变得更加易于使用。",
   highlightEcosystem:
     "插件、主题，极致自定义。在“插件广场”中，各式插件任您挑选。更内置 5 款精致主题。",
   editorTitle: "以最快速度开始",
@@ -124,8 +123,7 @@ const zh = {
   installGuide: "安装与使用指南",
   communityTitle: "交流社区",
   communityHeading: "找到我们",
-  communityDescription:
-    "分享你的桌面、交流使用心得，和我们一起探索课程表的未来形态。",
+  communityDescription: "分享你的桌面、交流使用心得，和我们一起探索课程表的未来形态。",
   qq: "QQ 交流群",
   discord: "Discord 社区",
   discussions: "GitHub 讨论区",
@@ -165,8 +163,7 @@ const en: Copy = {
   browseDocs: "Browse tutorials",
   loading: "Fetching release information…",
   retry: "Retry",
-  downloadError:
-    "Release information is unavailable. Try again or visit GitHub.",
+  downloadError: "Release information is unavailable. Try again or visit GitHub.",
   download: "Download",
   downloadWindows: "Download for Windows",
   downloadMacAppleSilicon: "Download for macOS (Apple silicon)",
@@ -202,8 +199,7 @@ const en: Copy = {
   intro:
     "Class Widgets brings your teaching schedule to your desktop in real time. Beautiful widgets and flexible customization help explore new connections between technology and learning.",
   highlightsTitle: "A new version. New possibilities.",
-  highlightDesign:
-    "Design, refined. New lighting effects bring a fresh look to every widget.",
+  highlightDesign: "Design, refined. New lighting effects bring a fresh look to every widget.",
   highlightEditor:
     "Stable and easy to use. A thoughtfully redesigned foundation makes Class Widgets 2 more approachable.",
   highlightEcosystem:
@@ -256,8 +252,7 @@ const en: Copy = {
   reportIntro:
     "Try restarting. If a plugin or theme may be responsible, restart in safe mode to investigate.",
   smartDetection: "Smart detection",
-  reportBody:
-    "Class Widgets detected a problem with a plugin. Try disabling it and restarting.",
+  reportBody: "Class Widgets detected a problem with a plugin. Try disabling it and restarting.",
   problemPlugin: "Problem plugin",
   risk: "High risk · consider disabling",
   disable: "Disable",
@@ -266,8 +261,7 @@ const en: Copy = {
   restart: "Restart",
   downloadTitle: "Get Class Widgets 2",
   downloadDescription: "Choose a release and reimagine your desktop schedule.",
-  previewNotice:
-    "Preview releases include features in development and may be unstable.",
+  previewNotice: "Preview releases include features in development and may be unstable.",
   installGuide: "Installation and user guide",
   communityTitle: "Join the community",
   communityHeading: "Find us",
@@ -311,8 +305,7 @@ const ja: Copy = {
   browseDocs: "ガイドを見る",
   loading: "バージョン情報を取得中…",
   retry: "再試行",
-  downloadError:
-    "バージョン情報を取得できません。再試行するか GitHub をご覧ください。",
+  downloadError: "バージョン情報を取得できません。再試行するか GitHub をご覧ください。",
   download: "ダウンロード",
   downloadWindows: "Windows 版をダウンロード",
   downloadMacAppleSilicon: "macOS 版をダウンロード（Apple シリコン）",
@@ -323,7 +316,8 @@ const ja: Copy = {
   appleSilicon: "Apple シリコン",
   intel: "Intel",
   installWindows: "ダウンロード後に展開し、ClassWidgets.exe を実行してください。",
-  installWindowsInstaller: "ダウンロードしたインストーラーを開き、次の手順でインストールしてください。",
+  installWindowsInstaller:
+    "ダウンロードしたインストーラーを開き、次の手順でインストールしてください。",
   windowsInstallerGuide: "Windows インストール手順",
   otherDownloads: "その他のダウンロード方法",
   downloadRoute: "ダウンロード経路",
@@ -335,7 +329,8 @@ const ja: Copy = {
   installStepOpen: "このウィンドウの右上のダウンロード一覧からインストーラーを開きます",
   installStepAllow: "確認画面が表示されたら、システムのダイアログで「はい」を選択します",
   installStepFinish: "インストーラーの案内に従えば、\n完了です",
-  installMac: "ダウンロード後に DMG を開き、Class Widgets をアプリケーションへドラッグしてください。",
+  installMac:
+    "ダウンロード後に DMG を開き、Class Widgets をアプリケーションへドラッグしてください。",
   noPackage: "このプラットフォームの配布はまだありません",
   releaseNotes: "リリースノート",
   source: "GitHub",
@@ -348,8 +343,7 @@ const ja: Copy = {
   intro:
     "Class Widgets は、授業の進行をリアルタイムで表示するデスクトップウィジェットアプリです。美しいウィジェットと柔軟なカスタマイズで、テクノロジーと学びの新しいつながりを探ります。",
   highlightsTitle: "新しいバージョン、新しい可能性",
-  highlightDesign:
-    "デザインがさらに進化。新しい光の表現が、ウィジェットをより美しく。",
+  highlightDesign: "デザインがさらに進化。新しい光の表現が、ウィジェットをより美しく。",
   highlightEditor:
     "安定性と使いやすさを両立。設計を見直し、Class Widgets 2 はさらに使いやすくなりました。",
   highlightEcosystem:
@@ -402,8 +396,7 @@ const ja: Copy = {
   reportIntro:
     "再起動をお試しください。プラグインやテーマが原因と思われる場合は、セーフ モードでご確認ください。",
   smartDetection: "スマート検出",
-  reportBody:
-    "プラグインによる問題を検出しました。無効にして再起動をお試しください。",
+  reportBody: "プラグインによる問題を検出しました。無効にして再起動をお試しください。",
   problemPlugin: "問題のあるプラグイン",
   risk: "高リスク・無効化を推奨",
   disable: "無効化",
@@ -412,13 +405,11 @@ const ja: Copy = {
   restart: "再起動",
   downloadTitle: "Class Widgets 2 を入手",
   downloadDescription: "バージョンを選んで、新しいデスクトップ時間割を。",
-  previewNotice:
-    "プレビュー版には開発中の機能が含まれ、動作が不安定な場合があります。",
+  previewNotice: "プレビュー版には開発中の機能が含まれ、動作が不安定な場合があります。",
   installGuide: "インストール・ユーザーガイド",
   communityTitle: "コミュニティ",
   communityHeading: "つながりましょう",
-  communityDescription:
-    "デスクトップや使い方を共有し、時間割の未来を一緒に探りましょう。",
+  communityDescription: "デスクトップや使い方を共有し、時間割の未来を一緒に探りましょう。",
   qq: "QQ グループ",
   discord: "Discord",
   discussions: "GitHub Discussions",
@@ -456,24 +447,16 @@ export function stripLocalePrefix(pathname: string): string {
 
 export function localePath(locale: Locale, path: string): string {
   const suffixIndex = path.search(/[?#]/);
-  const pathname =
-    suffixIndex === -1 ? path : path.slice(0, suffixIndex);
+  const pathname = suffixIndex === -1 ? path : path.slice(0, suffixIndex);
   const suffix = suffixIndex === -1 ? "" : path.slice(suffixIndex);
-  const unprefixed = stripLocalePrefix(
-    pathname.startsWith("/") ? pathname : `/${pathname}`,
-  );
+  const unprefixed = stripLocalePrefix(pathname.startsWith("/") ? pathname : `/${pathname}`);
   if (locale === "zh") return `${unprefixed}${suffix}`;
-  const localized =
-    unprefixed === "/" ? `/${locale}` : `/${locale}${unprefixed}`;
+  const localized = unprefixed === "/" ? `/${locale}` : `/${locale}${unprefixed}`;
   return `${localized}${suffix}`;
 }
 
 export function useCopy() {
-  const hydrated = useSyncExternalStore(
-    subscribeToHydration,
-    clientSnapshot,
-    serverSnapshot,
-  );
+  const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const location = useLocation();
   const navigate = useNavigate();
   const locale = getLocaleFromPathname(location.pathname);

@@ -59,10 +59,18 @@ export function WindowsInstallGuide({ copy }: { copy: Copy }) {
   }, [steps.length]);
 
   return (
-    <section className="windows-install-guide" aria-label={copy.windowsInstallerGuide} data-node-id="1418:3274">
+    <section
+      className="windows-install-guide"
+      aria-label={copy.windowsInstallerGuide}
+      data-node-id="1418:3274"
+    >
       <ol ref={gridRef} className="install-guide-grid">
         {steps.map((step) => (
-          <li key={step.variant} className={`install-guide-card install-guide-card--${step.variant}`} data-node-id={step.node}>
+          <li
+            key={step.variant}
+            className={`install-guide-card install-guide-card--${step.variant}`}
+            data-node-id={step.node}
+          >
             <Art name={`install-guide/${step.image}`} width={392} height={300} />
             <p className="install-guide-caption">{step.caption}</p>
           </li>

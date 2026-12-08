@@ -21,10 +21,6 @@ export default {
     if (fs.existsSync(spaFallback)) {
       fs.copyFileSync(spaFallback, path.join(clientDir, "404.html"));
     }
-    fs.writeFileSync(
-      path.join(clientDir, "sitemap.xml"),
-      buildSitemapXml(),
-      "utf8",
-    );
+    fs.writeFileSync(path.join(clientDir, "sitemap.xml"), buildSitemapXml(), "utf8");
   },
 } satisfies Config;

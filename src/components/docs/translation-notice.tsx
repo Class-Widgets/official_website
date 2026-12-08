@@ -31,7 +31,13 @@ export function TranslationNotice({ href }: { href?: string }) {
 
   return (
     <Callout type="warn" title={copy.title}>
-      <p>{copy.before}<Link to={stripLocalePrefix(href ?? pathname)} hrefLang="zh-CN">{copy.link}</Link>{copy.after}</p>
+      <p>
+        {copy.before}
+        <Link to={stripLocalePrefix(href ?? pathname)} hrefLang="zh-CN">
+          {copy.link}
+        </Link>
+        {copy.after}
+      </p>
     </Callout>
   );
 }

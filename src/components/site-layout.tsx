@@ -1,23 +1,11 @@
 import type { MouseEvent, ReactNode } from "react";
 import { ArrowDownToLine, Globe2 } from "lucide-react";
-import {
-  Art,
-  Button,
-  NavButton,
-  Pill,
-  Window,
-} from "./ui/controls";
+import { Art, Button, NavButton, Pill, Window } from "./ui/controls";
 import { Dropdown } from "./ui/dropdown";
 import { DownloadContent, CommunityContent } from "./site-panels";
 import { useLenis } from "./smooth-scroll";
-import { useSearchParams } from "react-router";
-import {
-  localePath,
-  locales,
-  useCopy,
-  type Copy,
-  type Locale,
-} from "../lib/copy";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
+import { localePath, locales, useCopy, type Copy, type Locale } from "../lib/copy";
 
 const REPOSITORY = "https://github.com/RinLit-233-shiroko/Class-Widgets-2";
 const DOCS = "/docs";
@@ -94,51 +82,51 @@ export function Header({
         <div className="header-navigation">
           <Pill className="navigation-pill">
             <nav aria-label="Class Widgets">
-            <NavButton
-              active={activePage === "home"}
-              href={localePath(locale, "/")}
-              onClick={(event: MouseEvent<HTMLAnchorElement>) => {
-                if (activePage !== "home") return;
-                event.preventDefault();
-                openPanel(null);
-                if (lenis) lenis.scrollTo(0);
-                else window.scrollTo({ top: 0 });
-              }}
-            >
-              {copy.home}
-            </NavButton>
-            <NavButton
-              active={activePage === "docs"}
-              aria-current={activePage === "docs" ? "page" : undefined}
-              href={localePath(locale, DOCS)}
-              aria-label={copy.docs}
-            >
-              <span className="nav-label-full">{copy.docs}</span>
-              <span className="nav-label-compact">{copy.docsShort}</span>
-            </NavButton>
-            <NavButton
-              aria-label={copy.community}
-              {...(panelLinks
-                ? {
-                    href: localePath(locale, "/community"),
-                    onClick: openPanelLink("community"),
-                  }
-                : { onClick: () => openPanel("community") })}
-            >
-              <span className="nav-label-full">{copy.community}</span>
-              <span className="nav-label-compact">{copy.communityShort}</span>
-            </NavButton>
-            <NavButton
-              href={PLAZA}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={copy.ecosystem}
-              data-external-title={copy.plaza}
-              data-external-description={copy.plazaNotice}
-            >
-              <span className="nav-label-full">{copy.ecosystem}</span>
-              <span className="nav-label-compact">{copy.ecosystemShort}</span>
-            </NavButton>
+              <NavButton
+                active={activePage === "home"}
+                href={localePath(locale, "/")}
+                onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                  if (activePage !== "home") return;
+                  event.preventDefault();
+                  openPanel(null);
+                  if (lenis) lenis.scrollTo(0);
+                  else window.scrollTo({ top: 0 });
+                }}
+              >
+                {copy.home}
+              </NavButton>
+              <NavButton
+                active={activePage === "docs"}
+                aria-current={activePage === "docs" ? "page" : undefined}
+                href={localePath(locale, DOCS)}
+                aria-label={copy.docs}
+              >
+                <span className="nav-label-full">{copy.docs}</span>
+                <span className="nav-label-compact">{copy.docsShort}</span>
+              </NavButton>
+              <NavButton
+                aria-label={copy.community}
+                {...(panelLinks
+                  ? {
+                      href: localePath(locale, "/community"),
+                      onClick: openPanelLink("community"),
+                    }
+                  : { onClick: () => openPanel("community") })}
+              >
+                <span className="nav-label-full">{copy.community}</span>
+                <span className="nav-label-compact">{copy.communityShort}</span>
+              </NavButton>
+              <NavButton
+                href={PLAZA}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={copy.ecosystem}
+                data-external-title={copy.plaza}
+                data-external-description={copy.plazaNotice}
+              >
+                <span className="nav-label-full">{copy.ecosystem}</span>
+                <span className="nav-label-compact">{copy.ecosystemShort}</span>
+              </NavButton>
             </nav>
           </Pill>
         </div>
@@ -241,15 +229,33 @@ export function SiteLayout({
   activePage = "docs",
   panelLinks = false,
   contentClassName = "homepage docs-page",
+  localeHrefs,
 }: {
   children: ReactNode;
   leadingControls?: ReactNode;
   activePage?: "home" | "docs" | null;
   panelLinks?: boolean;
   contentClassName?: string;
+  localeHrefs?: Record<Locale, string>;
 }) {
   const { copy, locale, changeLocale, hydrated } = useCopy();
+  const navigate = useNavigate();
+  const location = useLocation();
   const [params, setParams] = useSearchParams();
+  const switchLocale = (next: Locale) => {
+    if (!localeHrefs) {
+      changeLocale(next);
+      return;
+    }
+    navigate(
+      {
+        pathname: localeHrefs[next],
+        search: location.search,
+        hash: location.hash,
+      },
+      { preventScrollReset: true },
+    );
+  };
   const panel = hydrated ? params.get("panel") : null;
   const openPanel = (next: Panel) => {
     const search = new URLSearchParams(params);
@@ -259,14 +265,29 @@ export function SiteLayout({
   };
   return (
     <>
-      <a href="#main" className="skip-link">{copy.skip}</a>
-      <Header copy={copy} locale={locale} changeLocale={changeLocale} openPanel={openPanel} activePage={activePage} leadingControls={leadingControls} panelLinks={panelLinks} showHeaderFade />
+      <a href="#main" className="skip-link">
+        {copy.skip}
+      </a>
+      <Header
+        copy={copy}
+        locale={locale}
+        changeLocale={switchLocale}
+        openPanel={openPanel}
+        activePage={activePage}
+        leadingControls={leadingControls}
+        panelLinks={panelLinks}
+        showHeaderFade
+      />
       <div className={contentClassName}>
         {children}
         <Footer copy={copy} locale={locale} openPanel={openPanel} />
       </div>
       {(panel === "download" || panel === "community") && (
-        <Window title={panel === "download" ? copy.downloadTitle : copy.communityTitle} closeLabel={copy.close} onClose={() => openPanel(null)}>
+        <Window
+          title={panel === "download" ? copy.downloadTitle : copy.communityTitle}
+          closeLabel={copy.close}
+          onClose={() => openPanel(null)}
+        >
           {panel === "download" ? (
             <DownloadContent copy={copy} locale={locale} />
           ) : (

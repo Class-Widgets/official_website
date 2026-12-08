@@ -1,9 +1,6 @@
 import type { Route } from "./+types/not-found";
 import { NotFoundPage } from "../components/not-found-page";
-import {
-  getLocaleFromPathname,
-  stripLocalePrefix,
-} from "../lib/copy";
+import { getLocaleFromPathname, stripLocalePrefix } from "../lib/copy";
 import { SEO_COPY, buildPageMeta } from "../lib/seo";
 
 export function meta({ location }: Route.MetaArgs) {

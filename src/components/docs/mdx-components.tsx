@@ -3,7 +3,19 @@ import { DownloadBadgeBuilder, SystemCompatibility, TranslationNotice } from "./
 import { fumadocsDefaultComponents } from "./fumadocs-components";
 import { PageCards } from "./page-cards";
 
-export { Card, Cards, CodeBlock, CodeBlockTab, CodeBlockTabs, CodeBlockTabsList, CodeBlockTabsTrigger, Callout, InlineIcon, Tab, Tabs } from "./fumadocs-components";
+export {
+  Card,
+  Cards,
+  CodeBlock,
+  CodeBlockTab,
+  CodeBlockTabs,
+  CodeBlockTabsList,
+  CodeBlockTabsTrigger,
+  Callout,
+  InlineIcon,
+  Tab,
+  Tabs,
+} from "./fumadocs-components";
 export { DownloadBadgeBuilder, SystemCompatibility, TranslationNotice } from "./custom-components";
 export { PageCards } from "./page-cards";
 

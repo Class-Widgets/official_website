@@ -1,17 +1,8 @@
-import {
-  useEffect,
-  useId,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { ArrowDownToLine, X } from "lucide-react";
 import { useLocation, useNavigate, useSearchParams } from "react-router";
 import type { Route } from "./+types/home";
-import {
-  Art,
-  Button,
-  Window,
-} from "../components/ui/controls";
+import { Art, Button, Window } from "../components/ui/controls";
 import { Header, Footer, type Panel } from "../components/site-layout";
 import { DownloadContent, CommunityContent } from "../components/site-panels";
 import {
@@ -49,9 +40,7 @@ function formatCountdown(totalSeconds: number) {
 
 function formatPreviewDate(date: Date, locale: Locale) {
   if (locale === "zh") {
-    const month = new Intl.DateTimeFormat("zh-CN", { month: "long" }).format(
-      date,
-    );
+    const month = new Intl.DateTimeFormat("zh-CN", { month: "long" }).format(date);
     return `${month} ${date.getDate()} 日`;
   }
   return new Intl.DateTimeFormat(locale === "ja" ? "ja-JP" : "en-US", {
@@ -87,10 +76,7 @@ function usePreviewMotion(active: boolean) {
       const now = new Date();
       const nextClock = formatClock(now);
       const elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
-      const nextRemaining = Math.max(
-        PREVIEW_START_SECONDS - elapsedSeconds,
-        0,
-      );
+      const nextRemaining = Math.max(PREVIEW_START_SECONDS - elapsedSeconds, 0);
       const elapsedRatio = 1 - nextRemaining / PREVIEW_START_SECONDS;
 
       setMotion((current) => ({
@@ -99,9 +85,7 @@ function usePreviewMotion(active: boolean) {
         previousClock: current.clock,
         remaining: nextRemaining,
         previousRemaining: current.remaining,
-        progress:
-          PREVIEW_START_PROGRESS +
-          (100 - PREVIEW_START_PROGRESS) * elapsedRatio,
+        progress: PREVIEW_START_PROGRESS + (100 - PREVIEW_START_PROGRESS) * elapsedRatio,
       }));
     };
 
@@ -205,9 +189,7 @@ function Timer({
     <div className="timer">
       <AnimatedDigits value={time} previousValue={previousTime} />
       <span className="timer__track" aria-hidden="true">
-        <span
-          style={{ backgroundColor: color, width: `${boundedProgress}%` }}
-        />
+        <span style={{ backgroundColor: color, width: `${boundedProgress}%` }} />
       </span>
     </div>
   );
@@ -229,11 +211,7 @@ function Activity({
           <Art name={free ? "free-glow.svg" : "activity-glow.svg"} />
         </span>
       )}
-      <Art
-        name={white ? "activity-white.svg" : "activity.svg"}
-        width={32}
-        height={32}
-      />
+      <Art name={white ? "activity-white.svg" : "activity.svg"} width={32} height={32} />
       <span>{children}</span>
     </>
   );
@@ -310,10 +288,7 @@ function WidgetWall({
     );
   if (compact)
     return (
-      <div
-        className="widget-wall widget-wall--compact"
-        aria-label={copy.preview}
-      >
+      <div className="widget-wall widget-wall--compact" aria-label={copy.preview}>
         <div className="widget-wall__row">
           <Widget label={dateLabel}>
             <AnimatedDigits
@@ -399,21 +374,11 @@ function Hero({
   openPanel: (panel: Panel) => void;
 }) {
   return (
-    <section
-      className="hero"
-      data-node-id="300:217"
-      aria-labelledby="hero-title"
-    >
+    <section className="hero" data-node-id="300:217" aria-labelledby="hero-title">
       <div className="hero__sunlight" aria-hidden="true" />
       <div className="hero__body">
         <div className="hero__brand">
-          <img
-            src="/images/design/logo.png"
-            alt=""
-            width={40}
-            height={40}
-            fetchPriority="high"
-          />
+          <img src="/images/design/logo.png" alt="" width={40} height={40} fetchPriority="high" />
           <span>Class Widgets 2</span>
         </div>
         <h1 id="hero-title">{copy.tagline}</h1>
@@ -488,13 +453,7 @@ function Highlight({
     <article
       className={`highlight-card ${bottom ? "highlight-card--bottom" : ""} ${dark ? "highlight-card--dark" : ""}`}
     >
-      <Art
-        name={image}
-        width={400}
-        height={300}
-        className="highlight-card__art"
-        alt={alt}
-      />
+      <Art name={image} width={400} height={300} className="highlight-card__art" alt={alt} />
       <p>{children}</p>
     </article>
   );
@@ -514,12 +473,7 @@ function ShowcaseTabs({
   title: string;
 }) {
   return (
-    <div
-      className="showcase-tabs"
-      role="tablist"
-      aria-label={title}
-      aria-orientation="vertical"
-    >
+    <div className="showcase-tabs" role="tablist" aria-label={title} aria-orientation="vertical">
       {labels.map((label, index) => (
         <Button
           key={label}
@@ -533,14 +487,7 @@ function ShowcaseTabs({
           onClick={() => onSelect(index)}
           onKeyDown={(event) => {
             if (
-              [
-                "ArrowDown",
-                "ArrowUp",
-                "ArrowRight",
-                "ArrowLeft",
-                "Home",
-                "End",
-              ].includes(event.key)
+              ["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)
             ) {
               event.preventDefault();
               const next =
@@ -549,9 +496,7 @@ function ShowcaseTabs({
                   : event.key === "End"
                     ? labels.length - 1
                     : (selected +
-                        (["ArrowDown", "ArrowRight"].includes(event.key)
-                          ? 1
-                          : labels.length - 1)) %
+                        (["ArrowDown", "ArrowRight"].includes(event.key) ? 1 : labels.length - 1)) %
                       labels.length;
               onSelect(next);
               document.getElementById(`${id}-tab-${next}`)?.focus();
@@ -569,11 +514,7 @@ function Editor({ copy }: { copy: Copy }) {
   const [selected, setSelected] = useState(0);
   const tabId = useId();
   const options = [copy.timeline, copy.schedule, copy.subjects];
-  const assets = [
-    "editor-timeline.png",
-    "editor-schedule.png",
-    "editor-subjects.png",
-  ];
+  const assets = ["editor-timeline.png", "editor-schedule.png", "editor-subjects.png"];
   return (
     <div className="editor-showcase" data-node-id="1085:1931">
       <ShowcaseTabs
@@ -713,10 +654,7 @@ function More({ copy, locale }: { copy: Copy; locale: Locale }) {
           </div>
         </div>
       </article>
-      <a
-        className="more-card"
-        href={localePath(locale, DOCS)}
-      >
+      <a className="more-card" href={localePath(locale, DOCS)}>
         <p>{copy.developmentDescription}</p>
         <div className="more-card__content">
           <Art
@@ -752,15 +690,9 @@ export default function Home() {
   const basePath = stripLocalePrefix(location.pathname);
   const requestedPanel =
     (hydrated ? params.get("panel") : null) ??
-    (basePath === "/download"
-      ? "download"
-      : basePath === "/community"
-        ? "community"
-        : null);
+    (basePath === "/download" ? "download" : basePath === "/community" ? "community" : null);
   const panel: Panel =
-    requestedPanel === "download" || requestedPanel === "community"
-      ? requestedPanel
-      : null;
+    requestedPanel === "download" || requestedPanel === "community" ? requestedPanel : null;
   const openPanel = (next: Panel) => {
     const search = new URLSearchParams(params);
     if (next) search.set("panel", next);
@@ -864,9 +796,7 @@ export default function Home() {
       </main>
       {panel && (
         <Window
-          title={
-            panel === "download" ? copy.downloadTitle : copy.communityTitle
-          }
+          title={panel === "download" ? copy.downloadTitle : copy.communityTitle}
           closeLabel={copy.close}
           onClose={() => openPanel(null)}
         >

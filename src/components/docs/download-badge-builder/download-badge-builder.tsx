@@ -24,7 +24,12 @@ function useClipboard() {
   return { state, copy };
 }
 
-function CopyButton({ text, label, copied, error }: {
+function CopyButton({
+  text,
+  label,
+  copied,
+  error,
+}: {
   text: string;
   label: string;
   copied: string;
@@ -40,13 +45,22 @@ function CopyButton({ text, label, copied, error }: {
       title={current}
       onClick={() => copy(text)}
     >
-      {state === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+      {state === "copied" ? (
+        <Check size={15} aria-hidden="true" />
+      ) : (
+        <Copy size={15} aria-hidden="true" />
+      )}
       <span>{current}</span>
     </button>
   );
 }
 
-function OptionGroup<T extends string>({ label, value, options, onChange }: {
+function OptionGroup<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
   label: string;
   value: T;
   options: { value: T; label: string; hint?: string }[];
@@ -127,13 +141,12 @@ export function DownloadBadgeBuilder() {
           </div>
         </div>
 
-        <div className={`badge-builder__preview badge-builder__preview--${theme}`} aria-live="polite">
+        <div
+          className={`badge-builder__preview badge-builder__preview--${theme}`}
+          aria-live="polite"
+        >
           <span className="badge-builder__preview-label">{copy.preview}</span>
-          <img
-            src={path}
-            alt=""
-            style={{ height: BADGE_HEIGHT, width: "auto" }}
-          />
+          <img src={path} alt="" style={{ height: BADGE_HEIGHT, width: "auto" }} />
         </div>
       </div>
 
@@ -155,7 +168,9 @@ export function DownloadBadgeBuilder() {
           </div>
           <CopyButton text={code} label={copy.copy} copied={copy.copied} error={copy.copyError} />
         </div>
-        <pre className="badge-builder__pre"><code>{code}</code></pre>
+        <pre className="badge-builder__pre">
+          <code>{code}</code>
+        </pre>
         <div className="badge-builder__url">
           <span>{copy.url}</span>
           <code>{url}</code>

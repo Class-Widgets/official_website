@@ -89,8 +89,7 @@ function DownloadRouteDropdown({
       ? copy.routeAuto
       : value === "direct"
         ? copy.routeDirect
-        : GITHUB_MIRRORS.find((mirror) => mirror.id === value)?.label ??
-          copy.routeAuto;
+        : (GITHUB_MIRRORS.find((mirror) => mirror.id === value)?.label ?? copy.routeAuto);
   return (
     <Dropdown
       className="download-route"
@@ -156,13 +155,7 @@ function readReleases(data: unknown): Releases {
   return { release: toRelease(stableRelease), alpha: toRelease(previewRelease) };
 }
 
-export function DownloadContent({
-  copy,
-  locale,
-}: {
-  copy: Copy;
-  locale: Locale;
-}) {
+export function DownloadContent({ copy, locale }: { copy: Copy; locale: Locale }) {
   const [request, setRequest] = useState(0);
   const [result, setResult] = useState<{
     data: Releases | null;
@@ -170,8 +163,7 @@ export function DownloadContent({
   }>({ data: null, error: false });
   const [channel, setChannel] = useState<"release" | "alpha">("release");
   const [platform, setPlatform] = useState<DownloadPlatform | null>(null);
-  const [macArchitecture, setMacArchitecture] =
-    useState<MacArchitecture>("arm64");
+  const [macArchitecture, setMacArchitecture] = useState<MacArchitecture>("arm64");
   const route = useSyncExternalStore(
     subscribeDownloadRoute,
     readDownloadRoute,
@@ -186,14 +178,11 @@ export function DownloadContent({
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    fetch(
-      "https://api.github.com/repos/RinLit-233-shiroko/Class-Widgets-2/releases?per_page=30",
-      {
-        signal: controller.signal,
-        cache: "no-cache",
-        headers: { Accept: "application/vnd.github+json" },
-      },
-    )
+    fetch("https://api.github.com/repos/RinLit-233-shiroko/Class-Widgets-2/releases?per_page=30", {
+      signal: controller.signal,
+      cache: "no-cache",
+      headers: { Accept: "application/vnd.github+json" },
+    })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
@@ -207,22 +196,18 @@ export function DownloadContent({
     return () => controller.abort();
   }, [request]);
   const release = result.data?.[channel];
-  const downloadUrl = (url: string | undefined) =>
-    resolveDownloadUrl(url, route);
+  const downloadUrl = (url: string | undefined) => resolveDownloadUrl(url, route);
   const otherMacArchitecture = macArchitecture === "arm64" ? "x64" : "arm64";
   const windowsInstallerUrl = downloadUrl(release?.url.windowsInstaller);
   const platformUrls: Record<DownloadPlatform, string | undefined> = {
     windows: downloadUrl(release?.url.windows),
     macos: downloadUrl(
-      release?.url[macArchitecture === "arm64" ? "macosArm64" : "macosX64"] ??
-        release?.url.macos,
+      release?.url[macArchitecture === "arm64" ? "macosArm64" : "macosX64"] ?? release?.url.macos,
     ),
   };
   const windowsPortableUrl = downloadUrl(release?.url.windowsPortable);
   const otherMacUrl = downloadUrl(
-    release?.url[
-      otherMacArchitecture === "arm64" ? "macosArm64" : "macosX64"
-    ],
+    release?.url[otherMacArchitecture === "arm64" ? "macosArm64" : "macosX64"],
   );
   const platformUrl = platform ? platformUrls[platform] : undefined;
   const downloadLabel =
@@ -232,9 +217,7 @@ export function DownloadContent({
         : copy.downloadMacIntel
       : copy.downloadWindows;
   const otherMacLabel =
-    otherMacArchitecture === "arm64"
-      ? copy.downloadMacAppleSilicon
-      : copy.downloadMacIntel;
+    otherMacArchitecture === "arm64" ? copy.downloadMacAppleSilicon : copy.downloadMacIntel;
   return (
     <div className="download-content">
       {platform === "windows" && windowsInstallerUrl ? (
@@ -242,12 +225,8 @@ export function DownloadContent({
       ) : platform === "windows" ? (
         <p className="install-hint windows-portable-hint">{copy.installWindows}</p>
       ) : null}
-      {platform === "macos" && (
-        <p className="install-hint macos-install-hint">{copy.installMac}</p>
-      )}
-      {channel === "alpha" && (
-        <p className="preview-notice">{copy.previewNotice}</p>
-      )}
+      {platform === "macos" && <p className="install-hint macos-install-hint">{copy.installMac}</p>}
+      {channel === "alpha" && <p className="preview-notice">{copy.previewNotice}</p>}
       {(!release || result.error) && (
         <div className="download-action">
           <ReleaseChannelDropdown copy={copy} value={channel} onChange={setChannel} />
@@ -278,7 +257,14 @@ export function DownloadContent({
               <Button
                 href={platformUrl}
                 primary
-                icon={<Art name={`install-guide/${platform}.svg`} className="platform-icon" width={20} height={20} />}
+                icon={
+                  <Art
+                    name={`install-guide/${platform}.svg`}
+                    className="platform-icon"
+                    width={20}
+                    height={20}
+                  />
+                }
               >
                 {downloadLabel}
               </Button>
@@ -298,7 +284,9 @@ export function DownloadContent({
               )}
             </div>
           )}
-          {platformUrl && platform === "windows" && windowsPortableUrl &&
+          {platformUrl &&
+            platform === "windows" &&
+            windowsPortableUrl &&
             windowsPortableUrl !== platformUrl && (
               <div className="install-details">
                 <a className="alternate-download" href={windowsPortableUrl}>
@@ -346,11 +334,7 @@ export function DownloadContent({
             {copy.otherDownloads}
             <ChevronDown size={15} aria-hidden="true" />
           </Dropdown>
-          <DownloadRouteDropdown
-            copy={copy}
-            value={route}
-            onChange={setDownloadRoute}
-          />
+          <DownloadRouteDropdown copy={copy} value={route} onChange={setDownloadRoute} />
         </div>
       </div>
       <div className="download-footer">

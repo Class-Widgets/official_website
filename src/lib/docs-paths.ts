@@ -41,7 +41,10 @@ function collectMdxFiles(dir: string): string[] {
   return files;
 }
 
-function parseDocFile(contentRoot: string, filePath: string): { canonicalPath: string; locale: SiteLocale } {
+function parseDocFile(
+  contentRoot: string,
+  filePath: string,
+): { canonicalPath: string; locale: SiteLocale } {
   const rel = path.relative(contentRoot, filePath).split(path.sep).join("/");
   const localeMatch = rel.match(/\.(en|ja)\.mdx$/i);
   const locale: SiteLocale =
@@ -118,9 +121,7 @@ export function buildSitemapXml(contentRoot = path.resolve("content/docs")): str
   const urlNodes: string[] = [];
 
   for (const entry of entries) {
-    const defaultLocale = entry.availableLocales.includes("zh")
-      ? "zh"
-      : entry.availableLocales[0];
+    const defaultLocale = entry.availableLocales.includes("zh") ? "zh" : entry.availableLocales[0];
 
     for (const locale of entry.availableLocales) {
       const loc = toAbsoluteUrl(withLocalePrefix(locale, entry.canonicalPath));

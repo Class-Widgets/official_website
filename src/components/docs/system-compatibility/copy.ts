@@ -27,10 +27,12 @@ export const systemCompatibilityCopy = {
     meets: "This device's operating system version meets the requirements",
     below: "This device's operating system version does not meet the requirements",
     cannotVerify: "This browser did not provide enough system information",
-    systemArchitectureUnknown: "This browser cannot confirm the Windows architecture or compatibility with the 64-bit package.",
+    systemArchitectureUnknown:
+      "This browser cannot confirm the Windows architecture or compatibility with the 64-bit package.",
     architectureNotSupported: "Class Widgets 2 is only available as a 64-bit Windows package.",
     platformNotSupported: "Class Widgets 2 is currently available for Windows and macOS only.",
-    armWarning: "Windows on ARM has no native release; the current package may run through emulation.",
+    armWarning:
+      "Windows on ARM has no native release; the current package may run through emulation.",
     unknownVersion: "Version unknown",
     operatingSystem: "Operating system: ",
     architecture64: "64-bit",
@@ -45,10 +47,12 @@ export const systemCompatibilityCopy = {
     meets: "このデバイスのオペレーティングシステムは要件を満たしています",
     below: "このデバイスのオペレーティングシステムは要件を満たしていません",
     cannotVerify: "このブラウザーから十分なシステム情報を取得できませんでした",
-    systemArchitectureUnknown: "このブラウザーでは Windows のアーキテクチャと 64 ビット版パッケージの互換性を確認できません。",
+    systemArchitectureUnknown:
+      "このブラウザーでは Windows のアーキテクチャと 64 ビット版パッケージの互換性を確認できません。",
     architectureNotSupported: "Class Widgets 2 の Windows 版は 64 ビット版のみ提供されています。",
     platformNotSupported: "Class Widgets 2 は現在 Windows と macOS 向けにのみ提供されています。",
-    armWarning: "Windows on ARM 向けのネイティブ版はありません。現在のパッケージはエミュレーションで動作する可能性があります。",
+    armWarning:
+      "Windows on ARM 向けのネイティブ版はありません。現在のパッケージはエミュレーションで動作する可能性があります。",
     unknownVersion: "バージョン不明",
     operatingSystem: "オペレーティングシステム：",
     architecture64: "64 ビット",

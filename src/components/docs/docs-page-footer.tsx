@@ -70,11 +70,18 @@ function PageLink({
   );
 
   return page.external ? (
-    <a className={`docs-pagination__link docs-pagination__link--${direction}`}
-      href={page.href} target="_blank" rel="noreferrer">{content}</a>
+    <a
+      className={`docs-pagination__link docs-pagination__link--${direction}`}
+      href={page.href}
+      target="_blank"
+      rel="noreferrer"
+    >
+      {content}
+    </a>
   ) : (
-    <Link className={`docs-pagination__link docs-pagination__link--${direction}`}
-      to={page.href}>{content}</Link>
+    <Link className={`docs-pagination__link docs-pagination__link--${direction}`} to={page.href}>
+      {content}
+    </Link>
   );
 }
 
@@ -92,12 +99,14 @@ export function DocsPageFooter({
   next?: NeighbourPage;
 }) {
   const copy = footerCopy[locale];
-  const modifiedDate = lastModified && new Intl.DateTimeFormat(dateLocales[locale], {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "Asia/Shanghai",
-  }).format(lastModified);
+  const modifiedDate =
+    lastModified &&
+    new Intl.DateTimeFormat(dateLocales[locale], {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "Asia/Shanghai",
+    }).format(lastModified);
 
   return (
     <footer className="docs-page-footer">
@@ -111,8 +120,7 @@ export function DocsPageFooter({
       </nav>
 
       <div className="docs-footer-meta">
-        <a className="docs-edit-link" href={docsEditUrl(pagePath)}
-          target="_blank" rel="noreferrer">
+        <a className="docs-edit-link" href={docsEditUrl(pagePath)} target="_blank" rel="noreferrer">
           <PencilLine size={17} aria-hidden="true" />
           <span>{copy.edit}</span>
         </a>

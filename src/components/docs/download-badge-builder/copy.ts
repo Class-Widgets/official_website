@@ -54,7 +54,8 @@ export const badgeBuilderCopy: Record<Locale, BadgeBuilderCopy> = {
   },
   en: {
     title: "Build a badge",
-    description: "Pick a theme and language, then copy the snippet into a README, profile, or docs page.",
+    description:
+      "Pick a theme and language, then copy the snippet into a README, profile, or docs page.",
     theme: "Theme",
     themeLight: "Light page",
     themeDark: "Dark page",
@@ -79,7 +80,8 @@ export const badgeBuilderCopy: Record<Locale, BadgeBuilderCopy> = {
   },
   ja: {
     title: "バッジを生成",
-    description: "テーマと言語を選び、コードをコピーして README やプロフィール、ドキュメントに貼り付けます。",
+    description:
+      "テーマと言語を選び、コードをコピーして README やプロフィール、ドキュメントに貼り付けます。",
     theme: "テーマ",
     themeLight: "ライトページ",
     themeDark: "ダークページ",

@@ -1,8 +1,5 @@
 import type { Route } from "./+types/downloadbadge";
-import {
-  getBadgeSvg,
-  parseBadgeVariant,
-} from "../lib/download-badge";
+import { getBadgeSvg, parseBadgeVariant } from "../lib/download-badge";
 
 export function loader({ request, params }: Route.LoaderArgs) {
   const url = new URL(request.url);

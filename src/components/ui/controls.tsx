@@ -51,9 +51,7 @@ export function Pill({
       y: event.clientY,
       pointer: event.pointerId,
     };
-    const trigger = (event.target as HTMLElement).closest<HTMLElement>(
-      "button, a",
-    );
+    const trigger = (event.target as HTMLElement).closest<HTMLElement>("button, a");
     trigger?.setPointerCapture(event.pointerId);
     element.classList.add("is-pressed");
     const rect = element.getBoundingClientRect();
@@ -67,13 +65,9 @@ export function Pill({
     const deltaX = event.clientX - start.current.x;
     const deltaY = event.clientY - start.current.y;
     if (deltaX * deltaX + deltaY * deltaY > 64) dragged.current = true;
-    const offsetX =
-      Math.sign(deltaX) * 6 * (1 - 1 / (1 + Math.abs(deltaX) / 80));
-    const offsetY =
-      Math.sign(deltaY) * 6 * (1 - 1 / (1 + Math.abs(deltaY) / 80));
-    const scale =
-      Number(getComputedStyle(element).getPropertyValue("--pill-drag-scale")) ||
-      0.08;
+    const offsetX = Math.sign(deltaX) * 6 * (1 - 1 / (1 + Math.abs(deltaX) / 80));
+    const offsetY = Math.sign(deltaY) * 6 * (1 - 1 / (1 + Math.abs(deltaY) / 80));
+    const scale = Number(getComputedStyle(element).getPropertyValue("--pill-drag-scale")) || 0.08;
     element.classList.add("pill--dragging");
     element.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${1 + scale / (1 + Math.abs(deltaY) / 120)}, ${1 + scale / (1 + Math.abs(deltaX) / 120)})`;
     const rect = element.getBoundingClientRect();
@@ -125,14 +119,7 @@ type ButtonProps = SharedButtonProps &
     | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
   );
 
-export function Button({
-  primary,
-  flat,
-  icon,
-  children,
-  className = "",
-  ...props
-}: ButtonProps) {
+export function Button({ primary, flat, icon, children, className = "", ...props }: ButtonProps) {
   const content = (
     <>
       {icon && (
@@ -171,12 +158,7 @@ type NavButtonProps = (
   | (AnchorHTMLAttributes<HTMLAnchorElement> & { href: string })
 ) & { active?: boolean };
 
-export function NavButton({
-  active = false,
-  children,
-  className = "",
-  ...props
-}: NavButtonProps) {
+export function NavButton({ active = false, children, className = "", ...props }: NavButtonProps) {
   const classes = `nav-btn ${active ? "nav-btn--active" : ""} ${className}`;
   if ("href" in props && props.href) {
     return (
@@ -256,19 +238,15 @@ export function Modal({
         if (event.target === event.currentTarget) requestClose();
       }}
       onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget && event.animationName === "modal-out") finishClose();
+        if (event.target === event.currentTarget && event.animationName === "modal-out")
+          finishClose();
       }}
     >
       <div className="modal__card">
         <div className="modal__topbar">
           <span className="size-10" />
           <h2 id={titleId}>{title}</h2>
-          <Button
-            flat
-            icon={<X size={20} />}
-            aria-label={closeLabel}
-            onClick={requestClose}
-          />
+          <Button flat icon={<X size={20} />} aria-label={closeLabel} onClick={requestClose} />
         </div>
         <div className="modal__content">{children}</div>
       </div>
@@ -277,12 +255,7 @@ export function Modal({
 }
 
 export function Window(props: ModalProps) {
-  return (
-    <Modal
-      {...props}
-      className={`modal--panel ${props.className ?? ""}`.trim()}
-    />
-  );
+  return <Modal {...props} className={`modal--panel ${props.className ?? ""}`.trim()} />;
 }
 
 export function Art({

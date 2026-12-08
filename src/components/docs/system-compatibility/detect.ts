@@ -1,5 +1,6 @@
 export type CompatibilityStatus = "supported" | "unsupported" | "warning" | "unknown";
-export type CompatibilityIssue = "version" | "architecture" | "architecture-unknown" | "platform" | "unknown";
+export type CompatibilityIssue =
+  "version" | "architecture" | "architecture-unknown" | "platform" | "unknown";
 export type WindowsArchitecture = "x64" | "x86" | "ARM64" | "ARM32" | "unknown";
 
 export type CompatibilityResult = {
@@ -25,7 +26,9 @@ const windowsPlatformVersions: Record<number, string> = {
 type NavigatorWithUAData = Navigator & {
   userAgentData?: {
     platform: string;
-    getHighEntropyValues: (hints: string[]) => Promise<{ platformVersion?: string; architecture?: string; bitness?: string }>;
+    getHighEntropyValues: (
+      hints: string[],
+    ) => Promise<{ platformVersion?: string; architecture?: string; bitness?: string }>;
   };
 };
 
@@ -40,7 +43,8 @@ function getPlatform(navigatorData: NavigatorWithUAData) {
     if (normalizedHint.includes("chrome")) return "ChromeOS";
     if (normalizedHint.includes("linux")) return "Linux";
   }
-  const source = `${hintPlatform ?? ""} ${navigatorData.platform} ${navigatorData.userAgent}`.toLowerCase();
+  const source =
+    `${hintPlatform ?? ""} ${navigatorData.platform} ${navigatorData.userAgent}`.toLowerCase();
   if (/windows/.test(source)) return "Windows";
   if (/macintosh|mac os|macintel/.test(source)) return "macOS";
   if (/android/.test(source)) return "Android";
@@ -64,7 +68,9 @@ function mapArchitecture(architecture?: string, bitness?: string): WindowsArchit
   return undefined;
 }
 
-export async function detectSystemCompatibility(navigatorData: Navigator = window.navigator): Promise<CompatibilityResult> {
+export async function detectSystemCompatibility(
+  navigatorData: Navigator = window.navigator,
+): Promise<CompatibilityResult> {
   const nav = navigatorData as NavigatorWithUAData;
   const platform = getPlatform(nav);
   if (!platform) return { status: "unknown", issue: "unknown", platform: "" };
@@ -75,7 +81,11 @@ export async function detectSystemCompatibility(navigatorData: Navigator = windo
   let platformVersion: string | undefined;
   let architecture: WindowsArchitecture | undefined;
   try {
-    const values = await nav.userAgentData?.getHighEntropyValues(["platformVersion", "architecture", "bitness"]);
+    const values = await nav.userAgentData?.getHighEntropyValues([
+      "platformVersion",
+      "architecture",
+      "bitness",
+    ]);
     platformVersion = values?.platformVersion;
     architecture = mapArchitecture(values?.architecture, values?.bitness);
   } catch {
@@ -91,16 +101,33 @@ export async function detectSystemCompatibility(navigatorData: Navigator = windo
         : { status: "unknown", issue: "unknown", platform: "Windows", architecture };
     }
 
-    const version = major >= 13 ? "11 (21H2+)" : major > 0 ? `10 (${windowsPlatformVersions[major]})` : platformVersion;
+    const version =
+      major >= 13
+        ? "11 (21H2+)"
+        : major > 0
+          ? `10 (${windowsPlatformVersions[major]})`
+          : platformVersion;
     const versionSupported = major >= 7;
     if (!versionSupported) {
-      return { status: "unsupported", issue: "version", platform: "Windows", version, architecture };
+      return {
+        status: "unsupported",
+        issue: "version",
+        platform: "Windows",
+        version,
+        architecture,
+      };
     }
     if (!architecture) {
       return { status: "unknown", issue: "architecture-unknown", platform: "Windows", version };
     }
     if (architecture !== "x64" && architecture !== "ARM64") {
-      return { status: "unsupported", issue: "architecture", platform: "Windows", version, architecture };
+      return {
+        status: "unsupported",
+        issue: "architecture",
+        platform: "Windows",
+        version,
+        architecture,
+      };
     }
     return {
       status: architecture === "ARM64" ? "warning" : "supported",

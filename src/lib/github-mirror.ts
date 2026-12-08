@@ -32,9 +32,7 @@ const RELEASE_DOWNLOAD_PATH = /^\/[^/]+\/[^/]+\/releases\/download\//i;
 
 function isDownloadRoute(value: string | null): value is DownloadRoute {
   return (
-    value === "auto" ||
-    value === "direct" ||
-    GITHUB_MIRRORS.some((mirror) => mirror.id === value)
+    value === "auto" || value === "direct" || GITHUB_MIRRORS.some((mirror) => mirror.id === value)
   );
 }
 
@@ -45,10 +43,7 @@ export function readDownloadRoute(): DownloadRoute {
   if (currentRoute) return currentRoute;
   let saved: string | null = null;
   try {
-    saved =
-      typeof window === "undefined"
-        ? null
-        : window.localStorage.getItem(ROUTE_STORAGE_KEY);
+    saved = typeof window === "undefined" ? null : window.localStorage.getItem(ROUTE_STORAGE_KEY);
   } catch {
     // Storage may be unavailable in private or restricted contexts.
   }
@@ -81,9 +76,7 @@ export function getMirrorPrefix(id: GitHubMirrorId): string {
 
 export function getMirrorLabel(prefix: string | null): string | null {
   if (!prefix) return null;
-  return (
-    GITHUB_MIRRORS.find((mirror) => mirror.prefix === prefix)?.label ?? null
-  );
+  return GITHUB_MIRRORS.find((mirror) => mirror.prefix === prefix)?.label ?? null;
 }
 
 function isGitHubReleaseAsset(url: string): boolean {

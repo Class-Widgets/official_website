@@ -1,9 +1,4 @@
-import {
-  type RouteConfig,
-  index,
-  prefix as withPrefix,
-  route,
-} from "@react-router/dev/routes";
+import { type RouteConfig, index, prefix as withPrefix, route } from "@react-router/dev/routes";
 
 const appRoutes = (locale: string) => [
   index("routes/home.tsx", { id: `${locale}/home` }),

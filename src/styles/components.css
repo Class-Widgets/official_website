@@ -64,7 +64,7 @@
     transition: opacity 200ms ease;
   }
   .btn {
-    @apply relative inline-flex h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap border-0 bg-transparent px-6 text-[15px] font-bold no-underline select-none;
+    @apply relative inline-flex h-[44px] w-full items-center justify-center gap-2 border-0 bg-transparent px-6 text-[15px] font-bold whitespace-nowrap no-underline select-none;
     color: var(--text-strong);
   }
   .btn__icon {
@@ -74,7 +74,7 @@
     @apply min-w-0;
   }
   .btn--icon-only {
-    @apply size-[44px] min-w-[44px] max-w-[44px] shrink-0 px-0;
+    @apply size-[44px] max-w-[44px] min-w-[44px] shrink-0 px-0;
     aspect-ratio: 1;
   }
   .pill--primary .btn {
@@ -140,7 +140,7 @@
     pointer-events: auto;
   }
   .dropdown-menu {
-    @apply fixed inset-auto z-[100] m-0 w-max min-w-0 max-w-[calc(100vw-16px)] overflow-visible border-0 bg-transparent p-0;
+    @apply fixed inset-auto z-[100] m-0 w-max max-w-[calc(100vw-16px)] min-w-0 overflow-visible border-0 bg-transparent p-0;
     color: var(--text);
     opacity: 0;
     pointer-events: none;
@@ -159,7 +159,9 @@
     opacity: 0;
     pointer-events: none;
     transform: scale(0.85);
-    transition: opacity 140ms ease, transform 160ms ease;
+    transition:
+      opacity 140ms ease,
+      transform 160ms ease;
   }
   .dropdown-menu > .pill {
     @apply w-full;
@@ -178,9 +180,12 @@
   }
   .dropdown-trigger.is-trigger-hidden {
     opacity: 0;
-    transform: translate(var(--move-x, 0px), var(--move-y, 0px)) scale(var(--scale-x, 1), var(--scale-y, 1));
+    transform: translate(var(--move-x, 0px), var(--move-y, 0px))
+      scale(var(--scale-x, 1), var(--scale-y, 1));
     pointer-events: none;
-    transition: transform 280ms var(--spring), opacity 180ms ease;
+    transition:
+      transform 280ms var(--spring),
+      opacity 180ms ease;
   }
   .menu-list {
     @apply flex w-full flex-col gap-0.5 p-1.5;
@@ -218,11 +223,7 @@
   .hero__sunlight {
     @apply pointer-events-none absolute inset-0;
     z-index: -1;
-    background: radial-gradient(
-      ellipse 53% 113% at 34% 0%,
-      #fbfbf7,
-      transparent 78%
-    );
+    background: radial-gradient(ellipse 53% 113% at 34% 0%, #fbfbf7, transparent 78%);
   }
   .hero__body {
     @apply flex flex-col items-center gap-[18px];
@@ -332,18 +333,10 @@
   .widget--weather::before {
     @apply pointer-events-none absolute inset-x-0 top-0 h-[50px] rounded-[24px];
     content: "";
-    background: radial-gradient(
-      ellipse at top,
-      rgb(248 175 24 / 15%),
-      transparent 76%
-    );
+    background: radial-gradient(ellipse at top, rgb(248 175 24 / 15%), transparent 76%);
   }
   .widget--weather:has(.rain-icon)::before {
-    background: radial-gradient(
-      ellipse at top,
-      rgb(10 90 212 / 15%),
-      transparent 76%
-    );
+    background: radial-gradient(ellipse at top, rgb(10 90 212 / 15%), transparent 76%);
   }
   .widget--notification {
     @apply border-2 text-white;
@@ -397,7 +390,7 @@
     @apply flex flex-col items-start gap-3;
   }
   .section-heading h2 {
-    @apply m-0 w-full text-[48px] leading-[58px] font-bold whitespace-pre-line tracking-tight;
+    @apply m-0 w-full text-[48px] leading-[58px] font-bold tracking-tight whitespace-pre-line;
   }
   .section-heading > p {
     @apply m-0 max-w-[720px] text-[24px] leading-[29px] font-semibold;

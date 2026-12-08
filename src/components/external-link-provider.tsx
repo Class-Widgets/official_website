@@ -25,11 +25,7 @@ export function ExternalLinkProvider({ children }: { children: ReactNode }) {
       const target = event.target;
       if (!(target instanceof Element)) return;
       const anchor = target.closest<HTMLAnchorElement>("a[href]");
-      if (
-        !anchor ||
-        anchor.target !== "_blank" ||
-        anchor.dataset.externalDialog === "false"
-      ) {
+      if (!anchor || anchor.target !== "_blank" || anchor.dataset.externalDialog === "false") {
         return;
       }
       const url = new URL(anchor.href);

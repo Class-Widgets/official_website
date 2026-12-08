@@ -27,18 +27,14 @@ export function normalizeBadgeTheme(value: string | null | undefined): BadgeThem
 export type BadgeOptions = { theme: BadgeTheme; locale: BadgeLocale };
 
 export function getBadgeVariants(): string[] {
-  return BADGE_THEMES.flatMap((theme) =>
-    BADGE_LOCALES.map((locale) => `${theme}-${locale}`),
-  );
+  return BADGE_THEMES.flatMap((theme) => BADGE_LOCALES.map((locale) => `${theme}-${locale}`));
 }
 
 export function parseBadgeVariant(
   variant: string | undefined,
   searchParams: URLSearchParams,
 ): BadgeOptions {
-  const match = variant
-    ?.replace(/\.svg$/i, "")
-    .match(/^(light|dark)-(zh|en|ja)$/i);
+  const match = variant?.replace(/\.svg$/i, "").match(/^(light|dark)-(zh|en|ja)$/i);
   if (match) {
     return {
       theme: normalizeBadgeTheme(match[1].toLowerCase()),

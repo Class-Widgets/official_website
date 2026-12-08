@@ -15,8 +15,13 @@ export function PageCardsProvider({ cards, children }: { cards: PageCard[]; chil
 }
 
 function folderIndex(folder: Folder) {
-  return folder.index ?? folder.children.find((node): node is Extract<Node, { type: "page" }> =>
-    node.type === "page" && /(^|\/)index(?:\.(?:en|ja))?\.mdx?$/.test(node.$ref ?? ""));
+  return (
+    folder.index ??
+    folder.children.find(
+      (node): node is Extract<Node, { type: "page" }> =>
+        node.type === "page" && /(^|\/)index(?:\.(?:en|ja))?\.mdx?$/.test(node.$ref ?? ""),
+    )
+  );
 }
 
 function toPageCard(node: Node): PageCard | null {

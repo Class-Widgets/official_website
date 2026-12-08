@@ -6,14 +6,18 @@ import { remarkInclude } from "fumadocs-core/mdx-plugins/remark-include";
 
 export default defineConfig({
   publicDir: "public",
-  plugins: [fumadocsMdx({
-    globalOptions: {
-      mdxOptions: {
-        remarkCodeTabOptions: { parseMdx: true },
-        remarkPlugins: (plugins) => [remarkInclude, ...plugins],
+  plugins: [
+    fumadocsMdx({
+      globalOptions: {
+        mdxOptions: {
+          remarkCodeTabOptions: { parseMdx: true },
+          remarkPlugins: (plugins) => [remarkInclude, ...plugins],
+        },
       },
-    },
-  }), tailwindcss(), reactRouter()],
+    }),
+    tailwindcss(),
+    reactRouter(),
+  ],
   server: {
     host: true,
   },

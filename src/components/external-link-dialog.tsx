@@ -38,11 +38,7 @@ export function ExternalLinkDialog({
         </p>
       </div>
       <div className="external-link-dialog__actions">
-        <Button
-          flat
-          className="external-link-dialog__action"
-          onClick={onClose}
-        >
+        <Button flat className="external-link-dialog__action" onClick={onClose}>
           {cancelLabel ?? copy.cancel}
         </Button>
         <Button
