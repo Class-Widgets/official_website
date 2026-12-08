@@ -9,9 +9,14 @@
   "scripts": {
     "build": "react-router build --config vite.config.ts",
     "dev": "react-router dev --config vite.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint": "eslint .",
     "typecheck": "react-router typegen && tsc",
     "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,tsx,json,css}": "prettier --write --ignore-unknown"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -39,6 +44,9 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.11.0",
     "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.67.0",
