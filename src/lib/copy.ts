@@ -57,8 +57,8 @@ const zh = {
   intro:
     "Class Widgets 是一款能够显示实时教学进度的桌面小组件应用。其提供了美观的桌面小组件和高度的自定义选项，助力于思考和探索未来中科技与教学的结合。",
   highlightsTitle: "看看属于新版本的新精彩",
-  highlightDesign: "设计再进阶。全新的光效设计，也让各个小组件的观感更进一步。",
-  highlightEditor: "稳定、易用，两手抓。得益于更好的程序设计，Class Widgets 2 变得更加易于使用。",
+  highlightDesign: "设计再进阶。全新的光效设计，也让各个小组件的观感变得更进一步。",
+  highlightEditor: "稳定、易用，两手抓。得益于更好的程序设计，Class Widgets 2 变得更加易用。",
   highlightEcosystem:
     "插件、主题，极致自定义。在“插件广场”中，各式插件任您挑选。更内置 5 款精致主题。",
   editorTitle: "以最快速度开始",
@@ -80,14 +80,14 @@ const zh = {
   fluent: "流畅",
   themeAlt: "小组件主题预览",
   convenienceTitle: "各种情况，\n总能从容应对。",
-  miniDescription: "浮窗、迷你模式等特色功能。",
-  calendarDescription: "用调休轻松应对假期与临时调整。",
-  swapDescription: "随时换课，安排更灵活。",
+  miniDescription: "浮窗与迷你模式不仅能在课堂中\n减少打扰，重要信息也能一目了然。",
+  calendarDescription: "假期调休，临时调整？使用“调休”\n功能，即可从容保持教学节奏。",
+  swapDescription: "交换、替换任意课程，临时调整不必将就。",
   moreTitle: "更多精彩看这里",
-  notificationDescription: "灵动通知与全新的通知系统。",
-  reportDescription: "崩溃时，\n也能智能检测。",
-  developmentDescription: "开发插件，并在插件广场一站式分发。",
-  documentationDescription: "使用文档，\n随时查阅。",
+  notificationDescription: "灵动通知以更具创新的形式，\n让提醒以更加优雅的方式呈现。",
+  reportDescription: "出问题时\n也能智能定位原因，使用插件不再“烧心”。",
+  developmentDescription: "完善的开发套件与一站式\n插件广场，让开发和分发插件更加便捷。",
+  documentationDescription: "高质量的教程文档，\n带你一览 Class Widgets 实用功能。",
   current: "当前活动",
   next: "接下来",
   remaining: "距结束还有",
@@ -144,7 +144,7 @@ type Copy = { [Key in keyof typeof zh]: string };
 
 const en: Copy = {
   docsShort: "Guides",
-  communityShort: "Chat",
+  communityShort: "Hub",
   ecosystemShort: "Plaza",
   home: "Home",
   docs: "Tutorials",
@@ -199,11 +199,10 @@ const en: Copy = {
   intro:
     "Class Widgets brings your teaching schedule to your desktop in real time. Beautiful widgets and flexible customization help explore new connections between technology and learning.",
   highlightsTitle: "A new version. New possibilities.",
-  highlightDesign: "Design, refined. New lighting effects bring a fresh look to every widget.",
-  highlightEditor:
-    "Stable and easy to use. A thoughtfully redesigned foundation makes Class Widgets 2 more approachable.",
+  highlightDesign: "Design, refined.\nNew light effects give every\nwidget a fresher look.",
+  highlightEditor: "Stable and easy to use.\nA better-built core makes\nthe app more approachable.",
   highlightEcosystem:
-    "Plugins and themes, made for you. Discover plugins in Plugin Plaza and five carefully crafted built-in themes.",
+    "Plugins and themes, all yours.\nFive built-in themes to start,\nmore in Plugin Plaza.",
   editorTitle: "Get started in no time",
   editorDescription:
     "Meet the new Schedule Editor. A redesigned interface makes scheduling faster, with support for importing different formats—even your calendar files.",
@@ -223,14 +222,18 @@ const en: Copy = {
   fluent: "Fluent",
   themeAlt: "Widget theme preview",
   convenienceTitle: "Whatever the day brings,\nyou’re ready.",
-  miniDescription: "Floating widgets and Mini Mode.",
-  calendarDescription: "Reschedule days for holidays.",
-  swapDescription: "Swap classes with ease.",
+  miniDescription:
+    "Floating widgets, Mini Mode\nstay quiet during class,\nkey info stays in sight.",
+  calendarDescription: "Holiday shifts or changes?\nReschedule Day keeps your\npace with ease.",
+  swapDescription:
+    "Last-minute swaps? Exchange\nor replace a subject—your\nschedule stays flexible.",
   moreTitle: "And there’s more",
-  notificationDescription: "Meet the new notification system.",
-  reportDescription: "Smart detection,\nwhen things go wrong.",
-  developmentDescription: "Build plugins and share them in Plugin Plaza.",
-  documentationDescription: "Documentation,\nwhenever you need it.",
+  notificationDescription:
+    "Dynamic Notifications — a new way \nto present every reminder, gracefully.",
+  reportDescription: "Something broke?\nSmart detection\nfinds the cause.",
+  developmentDescription:
+    "A full SDK and a one-stop Plugin Plaza \nmake plugins easy to build and share.",
+  documentationDescription: "Well-crafted tutorials, \nwhenever you need them.",
   current: "Current Activity",
   next: "Upcoming",
   remaining: "Remaining",
@@ -343,11 +346,9 @@ const ja: Copy = {
   intro:
     "Class Widgets は、授業の進行をリアルタイムで表示するデスクトップウィジェットアプリです。美しいウィジェットと柔軟なカスタマイズで、テクノロジーと学びの新しいつながりを探ります。",
   highlightsTitle: "新しいバージョン、新しい可能性",
-  highlightDesign: "デザインがさらに進化。新しい光の表現が、ウィジェットをより美しく。",
-  highlightEditor:
-    "安定性と使いやすさを両立。設計を見直し、Class Widgets 2 はさらに使いやすくなりました。",
-  highlightEcosystem:
-    "プラグインとテーマで自由自在。プラグインプラザと、5 つの内蔵テーマをお楽しみください。",
+  highlightDesign: "デザインがさらに進化。\n新しい光の表現で、\nウィジェットがより美しく。",
+  highlightEditor: "安定性と使いやすさを両立。\n設計を見直し、\nさらに使いやすくなりました。",
+  highlightEcosystem: "プラグインとテーマを自由に。\n内蔵テーマは 5 つ、\nプラザにはさらに多彩に。",
   editorTitle: "すぐに、はじめよう",
   editorDescription:
     "新しい時間割エディターを搭載。使いやすいデザインで時間割作成がスムーズに。さまざまな形式や、カレンダーファイルのインポートにも対応します。",
@@ -367,14 +368,15 @@ const ja: Copy = {
   fluent: "Fluent",
   themeAlt: "ウィジェットテーマのプレビュー",
   convenienceTitle: "どんな一日にも、\n余裕をもって。",
-  miniDescription: "フローティングウィジェットとミニモード。",
-  calendarDescription: "振替日にも柔軟に対応。",
-  swapDescription: "授業の振替も簡単。",
+  miniDescription: "フローティングとミニモード\n授業中の邪魔を減らし、\n大事な情報はひと目で。",
+  calendarDescription: "祝日や急な変更も、\n「振替日」で別の曜日の\n時間割に切り替え。",
+  swapDescription: "急な授業変更も、\n交換や科目の差し替えで\n柔軟に対応できます。",
   moreTitle: "ほかにも、たくさん",
-  notificationDescription: "ダイナミック通知と、新しい通知システム。",
-  reportDescription: "問題発生時も、\nスマートに検出。",
-  developmentDescription: "プラグインを作って、プラグインプラザで公開。",
-  documentationDescription: "必要なときに、\nドキュメントで。",
+  notificationDescription: "ダイナミック通知——新しい通知の形。どのお知らせも、上品に届きます。",
+  reportDescription: "問題が起きても、\nスマート検出が\n原因を特定。",
+  developmentDescription: "充実の SDK とプラグインプラザで、プラグインの開発も配布もかんたんに。",
+  documentationDescription:
+    "質の高いチュートリアルとドキュメントで、Class Widgets の機能をすぐに把握。",
   current: "現在のアクティビティ",
   next: "今後の",
   remaining: "終了まであと",

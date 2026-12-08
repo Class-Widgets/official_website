@@ -267,7 +267,7 @@
   .highlight-card {
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 392 / 300;
     max-width: 520px;
     margin-inline: auto;
     padding-inline: 42px;
@@ -372,7 +372,7 @@
     left: 0;
     display: flex;
     align-items: stretch;
-    gap: 24px;
+    gap: 0;
     width: auto;
     height: auto;
   }
@@ -398,7 +398,7 @@
     top: auto;
     right: auto;
     bottom: 0;
-    left: 35%;
+    left: 30%;
     display: block;
     width: auto;
     height: 100%;

@@ -390,10 +390,10 @@
     @apply flex flex-col items-start gap-3;
   }
   .section-heading h2 {
-    @apply m-0 w-full text-[48px] leading-[58px] font-bold tracking-tight whitespace-pre-line;
+    @apply m-0 w-full text-[42px] leading-[58px] font-bold tracking-tight whitespace-pre-line;
   }
   .section-heading > p {
-    @apply m-0 max-w-[720px] text-[24px] leading-[29px] font-semibold;
+    @apply m-0 max-w-[720px] text-[20px] leading-[29px] font-medium;
     color: var(--text-muted);
   }
   .home-section--centered .section-heading {
@@ -430,8 +430,9 @@
     z-index: -1;
   }
   .highlight-card p {
-    @apply m-0 text-center text-[20px] leading-6 font-semibold;
+    @apply m-0 text-center text-[20px] leading-6 font-semibold whitespace-pre-line;
     font-size: clamp(18px, calc(16px + 1cqw), 22px);
+    text-wrap: balance;
     line-height: 1.4;
   }
   .highlight-card--bottom {
