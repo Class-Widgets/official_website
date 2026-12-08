@@ -282,7 +282,7 @@
     color: var(--text-muted);
   }
   .badge-builder__preview--dark .badge-builder__preview-label { color: rgb(255 255 255 / 55%); }
-  .badge-builder__preview img { @apply block h-auto max-w-full; }
+  .badge-builder__preview img { @apply block max-w-full; width: auto; }
   .badge-builder__code { @apply border-t; border-color: var(--border-strong); }
   .badge-builder__code-head {
     @apply flex items-center justify-between gap-3 px-5 pb-3 pt-4;

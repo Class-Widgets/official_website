@@ -20,15 +20,7 @@ https://cw.rinlit.cn/downloadbadge/{theme}-{lang}.svg
 
 `theme` 指徽章所在页面的底色：浅色页面用 `light`（深色徽章），深色页面用 `dark`（浅色徽章）。
 
-三种语言的宽度不同，高度统一为 `44`：
-
-| `lang` | 尺寸 |
-|:-------|:-----|
-| `zh` | `189 × 46` |
-| `en` | `186 × 46` |
-| `ja` | `159 × 46` |
-
-尺寸包含 1px 外描边，实际的 `img` 宽高请以表格为准，不要统一写死一个宽度。
+默认高度为 `54`。三种语言的宽度不同，所以只写 `height`、让宽度按原始比例自动缩放即可，不需要写 `width`。
 
 ## 生成
 
@@ -38,12 +30,12 @@ https://cw.rinlit.cn/downloadbadge/{theme}-{lang}.svg
 
 ## 嵌入
 ```markdown tab="Markdown"
-[![在官网下载 Class Widgets 2](https://cw.rinlit.cn/downloadbadge/light-zh.svg)](https://cw.rinlit.cn/download)
+<a href="https://cw.rinlit.cn/download"><img src="https://cw.rinlit.cn/downloadbadge/light-zh.svg" height="54" alt="在官网下载 Class Widgets 2" /></a>
 ```
 
 ```html tab="HTML"
 <a href="https://cw.rinlit.cn/download">
-  <img src="https://cw.rinlit.cn/downloadbadge/dark-en.svg" width="186" height="46" alt="Download Class Widgets 2" />
+  <img src="https://cw.rinlit.cn/downloadbadge/dark-en.svg" height="54" alt="Download Class Widgets 2" />
 </a>
 ```
 
@@ -57,5 +49,5 @@ https://cw.rinlit.cn/downloadbadge?theme=dark&lang=ja
 
 - 徽章是 SVG 外链，不支持 iframe；`img` 与 Markdown 图片语法均可。
 - 文字已转为矢量轮廓，图标也已内嵌，渲染结果不依赖用户设备字体。
-- 请按对应语言的尺寸设置 `width` / `height`，等比缩放即可，不要压扁。
+- 只设置 `height` 即可，宽度会按原始比例自动缩放；同时写死 `width` 反而可能压扁徽章。
 - 若需新增语言或改动文案，请修改 Figma 设计稿（节点 `1571:4886`），按 `Theme={Light|Dark}, Lang={zh|en|ja}` 逐个导出 SVG，覆盖 `src/assets/badge/{theme}-{lang}.svg`。

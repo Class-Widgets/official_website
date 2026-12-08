@@ -64,26 +64,26 @@ type LocaleSeoCopy = {
 export const SEO_COPY: Record<Locale, LocaleSeoCopy> = {
   zh: {
     home: {
-      title: "Class Widgets 2 · 课程表的终极形态",
+      title: "Class Widgets 2 | 课程表的终极形态",
       description:
         "Class Widgets 2 是一款美观易用、可高度自定义的开源桌面课程表小组件，支持 Windows 与 macOS，内置课程表编辑器、灵动通知、主题与插件广场。",
       ogDescription:
         "重新认识课程表。美观易用的桌面课程表小组件，支持时间线编辑、灵活调休换课、灵动通知、主题美化与插件扩展。",
     },
     download: {
-      title: "下载 Class Widgets 2 · 获取桌面课程表应用",
+      title: "下载 Class Widgets 2 | 获取桌面课程表应用",
       description:
         "免费下载 Class Widgets 2 桌面课表应用，支持 Windows、macOS（Apple 芯片 / Intel），提供正式版、预览版及便携版。",
     },
     community: {
-      title: "交流社区 · Class Widgets 2",
+      title: "交流社区 | Class Widgets 2",
       description:
         "加入 Class Widgets 2 官方 QQ 群、Discord 社区与 GitHub 讨论区，分享桌面搭配、交流使用心得与插件开发经验。",
     },
     docsSuffix: "Class Widgets 2 教程文档",
     docsFallbackDescription:
       "Class Widgets 2 官方教程与开发文档，涵盖安装指南、课程表配置、插件开发 SDK API 与主题制作。",
-    notFoundTitle: "页面未找到 · Class Widgets 2",
+    notFoundTitle: "页面未找到 | Class Widgets 2",
     notFoundDescription: "你访问的页面不存在或已被移动。",
     keywords:
       "Class Widgets,Class Widgets 2,桌面课程表,桌面课表,课程表软件,电子课表,教学进度,课表小组件,插件广场",
@@ -97,26 +97,26 @@ export const SEO_COPY: Record<Locale, LocaleSeoCopy> = {
   },
   en: {
     home: {
-      title: "Class Widgets 2 · The Ultimate Timetable",
+      title: "Class Widgets 2 | The Ultimate Timetable",
       description:
         "Free, open-source desktop timetable widgets for Windows and macOS, with a redesigned editor, dynamic notifications, built-in themes, and plugins.",
       ogDescription:
         "Evolved desktop timetable. Real-time lesson widgets, Schedule Editor, flexible class swaps, dynamic notifications, themes, and plugins.",
     },
     download: {
-      title: "Download Class Widgets 2 · Desktop Timetable App",
+      title: "Download Class Widgets 2 | Desktop Timetable App",
       description:
         "Download Class Widgets 2 for Windows and macOS (Apple silicon / Intel). Free stable and preview releases, plus a portable build.",
     },
     community: {
-      title: "Community · Class Widgets 2",
+      title: "Community | Class Widgets 2",
       description:
         "Join the Class Widgets 2 community on QQ, Discord, and GitHub Discussions to share desktop setups, tips, and plugin development.",
     },
     docsSuffix: "Class Widgets 2 Docs",
     docsFallbackDescription:
       "Official Class Widgets 2 user guides and developer documentation covering installation, timetable setup, plugins, and themes.",
-    notFoundTitle: "Page Not Found · Class Widgets 2",
+    notFoundTitle: "Page Not Found | Class Widgets 2",
     notFoundDescription: "The page you requested could not be found.",
     keywords:
       "Class Widgets,Class Widgets 2,desktop timetable,class schedule widget,timetable app,student schedule,open source",
@@ -130,26 +130,26 @@ export const SEO_COPY: Record<Locale, LocaleSeoCopy> = {
   },
   ja: {
     home: {
-      title: "Class Widgets 2 · 時間割、その究極形。",
+      title: "Class Widgets 2 | 時間割、その究極形。",
       description:
         "Class Widgets 2 は Windows・macOS 対応のオープンソース時間割ウィジェット。時間割エディター、ダイナミック通知、テーマ、プラグインプラザを備えています。",
       ogDescription:
         "進化した時間割。リアルタイムの授業ウィジェット、時間割エディター、振替日や授業の振替、ダイナミック通知、テーマとプラグインに対応。",
     },
     download: {
-      title: "Class Widgets 2 をダウンロード · デスクトップ時間割",
+      title: "Class Widgets 2 をダウンロード | デスクトップ時間割",
       description:
         "Windows・macOS（Apple シリコン / Intel）向け Class Widgets 2 を無料ダウンロード。安定版とプレビュー版を用意しています。",
     },
     community: {
-      title: "コミュニティ · Class Widgets 2",
+      title: "コミュニティ | Class Widgets 2",
       description:
         "Class Widgets 2 の QQ グループ、Discord、GitHub Discussions に参加して、デスクトップ設定やプラグイン開発の情報を共有しましょう。",
     },
     docsSuffix: "Class Widgets 2 ドキュメント",
     docsFallbackDescription:
       "Class Widgets 2 公式ユーザーガイドおよびプラグイン・テーマ開発者向けドキュメント。",
-    notFoundTitle: "ページが見つかりません · Class Widgets 2",
+    notFoundTitle: "ページが見つかりません | Class Widgets 2",
     notFoundDescription: "お探しのページは見つかりませんでした。",
     keywords:
       "Class Widgets,Class Widgets 2,デスクトップ時間割,時間割アプリ,授業スケジュール,ウィジェット",

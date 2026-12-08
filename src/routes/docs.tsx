@@ -148,10 +148,7 @@ export function meta({ loaderData, location }: Route.MetaArgs) {
   const canonicalPath = stripLocalePrefix(loaderData.url);
   const suffix =
     locale === "zh" ? "Class Widgets 2 教程文档" : seo.docsSuffix;
-  const pageTitle =
-    canonicalPath === "/docs"
-      ? `${loaderData.title} · ${suffix}`
-      : `${loaderData.title} - ${suffix}`;
+  const pageTitle = `${loaderData.title} | ${suffix}`;
   const description = loaderData.description?.trim() || seo.docsFallbackDescription;
   const pageUrl = absoluteUrl(localePath(locale, canonicalPath));
 

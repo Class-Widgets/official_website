@@ -7,11 +7,7 @@ import { badgeBuilderCopy } from "./copy";
 
 const SITE = "https://cw.rinlit.cn";
 
-const SIZES: Record<BadgeLocale, { width: number; height: number }> = {
-  zh: { width: 189, height: 46 },
-  en: { width: 186, height: 46 },
-  ja: { width: 159, height: 46 },
-};
+const BADGE_HEIGHT = 54;
 
 function useClipboard() {
   const [state, setState] = useState<"idle" | "copied" | "error">("idle");
@@ -86,9 +82,14 @@ export function DownloadBadgeBuilder() {
 
   const path = `/downloadbadge/${theme}-${locale}.svg`;
   const url = `${SITE}${path}`;
-  const size = SIZES[locale];
-  const markdown = `[![${locale === "zh" ? "在官网下载 Class Widgets 2" : locale === "ja" ? "公式サイトからダウンロード" : "Download from the Official Website"}](${url})](${SITE}/download)`;
-  const html = `<a href="${SITE}/download">\n  <img src="${url}" width="${size.width}" height="${size.height}" alt="${locale === "zh" ? "在官网下载 Class Widgets 2" : locale === "ja" ? "公式サイトからダウンロード" : "Download from the Official Website"}" />\n</a>`;
+  const alt =
+    locale === "zh"
+      ? "在官网下载 Class Widgets 2"
+      : locale === "ja"
+        ? "公式サイトからダウンロード"
+        : "Download from the Official Website";
+  const markdown = `<a href="${SITE}/download"><img src="${url}" height="${BADGE_HEIGHT}" alt="${alt}" /></a>`;
+  const html = `<a href="${SITE}/download">\n  <img src="${url}" height="${BADGE_HEIGHT}" alt="${alt}" />\n</a>`;
   const code = snippet === "markdown" ? markdown : html;
 
   return (
@@ -121,14 +122,18 @@ export function DownloadBadgeBuilder() {
           />
           <div className="badge-builder__meta">
             <span>
-              {copy.sizeLabel} <code>{size.width} × {size.height}</code>
+              {copy.sizeLabel} <code>{BADGE_HEIGHT}</code>
             </span>
           </div>
         </div>
 
         <div className={`badge-builder__preview badge-builder__preview--${theme}`} aria-live="polite">
           <span className="badge-builder__preview-label">{copy.preview}</span>
-          <img src={path} width={size.width} height={size.height} alt="" />
+          <img
+            src={path}
+            alt=""
+            style={{ height: BADGE_HEIGHT, width: "auto" }}
+          />
         </div>
       </div>
 

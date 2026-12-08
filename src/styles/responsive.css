@@ -122,7 +122,8 @@
 
 @media (max-width: 900px) {
   :root {
-    --page-gutter: 36px;
+    --page-gutter: 28px;
+    --hero-bleed: 20px;
   }
   .site-header {
     top: calc(16px + env(safe-area-inset-top, 0px));
@@ -157,8 +158,8 @@
     padding: calc(88px + env(safe-area-inset-top, 0px)) var(--page-gutter) calc(96px + env(safe-area-inset-bottom, 0px));
   }
   .hero {
-    width: calc(100% + 40px);
-    margin-inline: -20px;
+    width: calc(100% + var(--hero-bleed) * 2);
+    margin-inline: calc(-1 * var(--hero-bleed));
     height: auto;
     min-height: max(0px, min(620px, calc(100svh - 184px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))));
     gap: 16px;
@@ -459,6 +460,10 @@
 }
 
 @media (max-width: 440px) {
+  :root {
+    --page-gutter: 22px;
+    --hero-bleed: 12px;
+  }
   .nav-btn {
     padding-inline: 10px;
   }
