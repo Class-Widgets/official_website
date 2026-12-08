@@ -40,6 +40,9 @@
     scroll-behavior: smooth;
     scroll-padding-top: 100px;
   }
+  html.lenis {
+    scroll-behavior: auto;
+  }
   body {
     @apply m-0;
     background: #f6f6f6;

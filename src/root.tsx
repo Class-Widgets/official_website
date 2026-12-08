@@ -9,6 +9,7 @@ import {
 } from "react-router";
 import type { ReactNode } from "react";
 import { ExternalLinkProvider } from "./components/external-link-provider";
+import { SmoothScrollProvider } from "./components/smooth-scroll";
 import { getLocaleFromPathname } from "./lib/copy";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -43,7 +44,9 @@ export function Layout({ children }: { children: ReactNode }) {
 export default function App() {
   return (
     <ExternalLinkProvider>
-      <Outlet />
+      <SmoothScrollProvider>
+        <Outlet />
+      </SmoothScrollProvider>
     </ExternalLinkProvider>
   );
 }

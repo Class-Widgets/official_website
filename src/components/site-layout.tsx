@@ -9,6 +9,7 @@ import {
 } from "./ui/controls";
 import { Dropdown } from "./ui/dropdown";
 import { DownloadContent, CommunityContent } from "./site-panels";
+import { useLenis } from "./smooth-scroll";
 import { useSearchParams } from "react-router";
 import {
   localePath,
@@ -70,6 +71,21 @@ export function Header({
   showHeaderFade?: boolean;
   panelLinks?: boolean;
 }) {
+  const lenis = useLenis();
+  const openPanelLink = (panel: Panel) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    event.preventDefault();
+    openPanel(panel);
+  };
+
   return (
     <>
       {showHeaderFade && <div className="site-header-fade" aria-hidden="true" />}
@@ -85,7 +101,8 @@ export function Header({
                 if (activePage !== "home") return;
                 event.preventDefault();
                 openPanel(null);
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                if (lenis) lenis.scrollTo(0);
+                else window.scrollTo({ top: 0 });
               }}
             >
               {copy.home}
@@ -102,7 +119,10 @@ export function Header({
             <NavButton
               aria-label={copy.community}
               {...(panelLinks
-                ? { href: localePath(locale, "/community") }
+                ? {
+                    href: localePath(locale, "/community"),
+                    onClick: openPanelLink("community"),
+                  }
                 : { onClick: () => openPanel("community") })}
             >
               <span className="nav-label-full">{copy.community}</span>
@@ -128,7 +148,10 @@ export function Header({
             icon={<ArrowDownToLine size={20} />}
             aria-label={copy.get}
             {...(panelLinks
-              ? { href: localePath(locale, "/download") }
+              ? {
+                  href: localePath(locale, "/download"),
+                  onClick: openPanelLink("download"),
+                }
               : { onClick: () => openPanel("download") })}
           >
             {copy.get}

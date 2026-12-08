@@ -15,6 +15,7 @@ import {
 import type { Route } from "./+types/docs";
 import { NotFoundPage } from "../components/not-found-page";
 import { SiteLayout } from "../components/site-layout";
+import { useLenis } from "../components/smooth-scroll";
 import { Art } from "../components/ui/controls";
 import { Dropdown } from "../components/ui/dropdown";
 import { defaultDocsComponents } from "../components/docs/mdx-components";
@@ -225,6 +226,8 @@ function TOCList({
   toc: TOCItemType[];
   menu?: boolean;
 }) {
+  const lenis = useLenis();
+
   return (
     <ul className="docs-toc-list" role={menu ? "group" : undefined}>
       {toc.map((item) => (
@@ -240,9 +243,13 @@ function TOCList({
               const heading = document.getElementById(decodeURIComponent(item.url.slice(1)));
               if (!heading) return;
               event.preventDefault();
-              const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
               requestAnimationFrame(() => {
-                heading.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+                if (lenis) {
+                  lenis.scrollTo(heading);
+                } else {
+                  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  heading.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+                }
               });
               window.history.replaceState(window.history.state, "", item.url);
             }}
