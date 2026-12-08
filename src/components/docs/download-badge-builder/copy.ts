@@ -1,11 +1,13 @@
-import type { Locale } from "../../../lib/copy";
+import type { Locale } from "~/lib/copy";
 
 export type BadgeBuilderCopy = {
   title: string;
   description: string;
   theme: string;
+  themeAuto: string;
   themeLight: string;
   themeDark: string;
+  themeAutoHint: string;
   themeLightHint: string;
   themeDarkHint: string;
   lang: string;
@@ -31,8 +33,10 @@ export const badgeBuilderCopy: Record<Locale, BadgeBuilderCopy> = {
     title: "生成徽章",
     description: "选择主题和语言，复制下面的代码即可嵌入 README、个人主页或文档。",
     theme: "主题",
+    themeAuto: "自动",
     themeLight: "浅色",
     themeDark: "深色",
+    themeAutoHint: "跟随页面明暗自动切换徽章",
     themeLightHint: "用于浅色页面，徽章为深色底",
     themeDarkHint: "用于深色页面，徽章为浅色底",
     lang: "语言",
@@ -57,8 +61,10 @@ export const badgeBuilderCopy: Record<Locale, BadgeBuilderCopy> = {
     description:
       "Pick a theme and language, then copy the snippet into a README, profile, or docs page.",
     theme: "Theme",
+    themeAuto: "Auto",
     themeLight: "Light page",
     themeDark: "Dark page",
+    themeAutoHint: "Switch badges with the page color scheme",
     themeLightHint: "For light pages; the badge is dark",
     themeDarkHint: "For dark pages; the badge is light",
     lang: "Language",
@@ -83,8 +89,10 @@ export const badgeBuilderCopy: Record<Locale, BadgeBuilderCopy> = {
     description:
       "テーマと言語を選び、コードをコピーして README やプロフィール、ドキュメントに貼り付けます。",
     theme: "テーマ",
+    themeAuto: "自動",
     themeLight: "ライトページ",
     themeDark: "ダークページ",
+    themeAutoHint: "ページの明暗に合わせてバッジを切り替え",
     themeLightHint: "明るい背景向け。バッジは濃色",
     themeDarkHint: "暗い背景向け。バッジは淡色",
     lang: "言語",

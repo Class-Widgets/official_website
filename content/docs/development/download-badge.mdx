@@ -18,7 +18,7 @@ https://cw.rinlit.cn/downloadbadge/{theme}-{lang}.svg
 | `theme` | `light`、`dark` | `light` |
 | `lang` | `zh`、`en`、`ja` | `zh` |
 
-`theme` 指徽章所在页面的底色：浅色页面用 `light`（深色徽章），深色页面用 `dark`（浅色徽章）。
+`theme` 指徽章所在页面的底色：浅色页面用 `light`（深色徽章），深色页面用 `dark`（浅色徽章）。若想自动跟随页面明暗，请使用下面的 `<picture>` 写法。
 
 默认高度为 `54`。三种语言的宽度不同，所以只写 `height`、让宽度按原始比例自动缩放即可，不需要写 `width`。
 
@@ -35,11 +35,14 @@ https://cw.rinlit.cn/downloadbadge/{theme}-{lang}.svg
 
 ```html tab="HTML"
 <a href="https://cw.rinlit.cn/download">
-  <img src="https://cw.rinlit.cn/downloadbadge/dark-en.svg" height="54" alt="Download Class Widgets 2" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cw.rinlit.cn/downloadbadge/dark-zh.svg" />
+    <img src="https://cw.rinlit.cn/downloadbadge/light-zh.svg" height="54" alt="在官网下载 Class Widgets 2" />
+  </picture>
 </a>
 ```
 
-也可以只写 `https://cw.rinlit.cn/downloadbadge`，并用查询参数指定，效果相同：
+自动模式下，徽章会随页面明暗切换；`<picture>` 只能用于 HTML，Markdown 无法表达。也可以只写 `https://cw.rinlit.cn/downloadbadge`，并用查询参数指定：
 
 ```text
 https://cw.rinlit.cn/downloadbadge?theme=dark&lang=ja
