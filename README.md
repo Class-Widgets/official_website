@@ -12,10 +12,14 @@
 ```sh
 npm ci
 npm run dev
+npm run format
+npm run format:check
 npm run lint
 npm run typecheck
 npm run build
 ```
+
+提交前 `lint-staged` 会自动格式化暂存的代码文件；完整检查可使用 `npm run format:check`。
 
 WebStorm 可直接在根目录 `package.json` 的 npm Scripts 中运行 `dev`。
 
