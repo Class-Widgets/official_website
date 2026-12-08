@@ -1,0 +1,60 @@
+---
+title: 插件结构与清单
+description: Class Widgets 2 插件目录结构与 cwplugin.json 清单字段说明。
+---
+
+## cwplugin.json
+
+```json
+{
+  "id": "com.example.myplugin",
+  "name": "My Plugin",
+  "version": "1.0.0",
+  "api_version": "~=0.7.0",
+  "entry": "main.py",
+  "author": "Developer",
+  "description": "A Class Widgets plugin.",
+  "url": "https://github.com/owner/repo",
+  "readme": "README.md",
+  "icon": "icon.png"
+}
+```
+
+## 字段
+
+| 字段 | 必填 | 说明 |
+|:-----|:-----|:-----|
+| `id` | 是 | 唯一标识；必须包含点号 |
+| `name` | 是 | 显示名称 |
+| `version` | 是 | 插件版本；PEP 440 |
+| `api_version` | 是 | 所需主程序插件 API 版本；PEP 440 范围 |
+| `entry` | 是 | 入口文件；相对插件根目录 |
+| `author` | 是 | 作者 |
+| `description` | 否 | 简短描述 |
+| `url` | 否 | 项目地址；发布到插件广场时必填 |
+| `readme` | 否 | README 路径；默认 `README.md` |
+| `icon` | 否 | 图标路径；默认 `icon.png` |
+
+## 目录
+
+```text
+my-plugin/
+  cwplugin.json
+  main.py
+  icon.png
+  README.md
+  qml/
+    widget.qml
+    settings.qml
+  assets/
+  libs/
+```
+
+## 约束
+
+- 入口文件必须定义类 `Plugin`。
+- `Plugin` 必须继承 `CW2Plugin`。
+- 插件 ID 用作插件目录名，不能包含 `/`、`\` 或 Windows 保留字符。
+- 压缩包根目录必须有且只有一个 `cwplugin.json`。
+- 压缩包内不允许符号链接、绝对路径和 `..` 路径。
+- 安装包上限：100 MB；解压后上限：500 MB；文件数上限：10000。

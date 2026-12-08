@@ -1,0 +1,56 @@
+---
+title: 下载徽章
+description: 在 README、个人主页或文档中嵌入 Class Widgets 2 官方下载徽章 SVG。
+---
+
+## 地址
+
+徽章由官网以 SVG 静态资源提供，文字已转为轮廓路径，不依赖本地字体，可直接用于 GitHub README 等不支持 iframe 的场景。
+
+```text
+https://cw.rinlit.cn/downloadbadge/{theme}-{lang}.svg
+```
+
+两个参数唯一决定产物：
+
+| 参数 | 可选值 | 默认值 |
+|:-----|:-------|:-------|
+| `theme` | `light`、`dark` | `light` |
+| `lang` | `zh`、`en`、`ja` | `zh` |
+
+`theme` 指徽章所在页面的底色：浅色页面用 `light`（深色徽章），深色页面用 `dark`（浅色徽章）。若想自动跟随页面明暗，请使用下面的 `<picture>` 写法。
+
+默认高度为 `54`。三种语言的宽度不同，所以只写 `height`、让宽度按原始比例自动缩放即可，不需要写 `width`。
+
+## 生成
+
+选择主题和语言，预览并复制嵌入代码：
+
+<DownloadBadgeBuilder />
+
+## 嵌入
+```markdown tab="Markdown"
+<a href="https://cw.rinlit.cn/download"><img src="https://cw.rinlit.cn/downloadbadge/light-zh.svg" height="54" alt="在官网下载 Class Widgets 2" /></a>
+```
+
+```html tab="HTML"
+<a href="https://cw.rinlit.cn/download">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cw.rinlit.cn/downloadbadge/dark-zh.svg" />
+    <img src="https://cw.rinlit.cn/downloadbadge/light-zh.svg" height="54" alt="在官网下载 Class Widgets 2" />
+  </picture>
+</a>
+```
+
+自动模式下，徽章会随页面明暗切换；`<picture>` 只能用于 HTML，Markdown 无法表达。也可以只写 `https://cw.rinlit.cn/downloadbadge`，并用查询参数指定：
+
+```text
+https://cw.rinlit.cn/downloadbadge?theme=dark&lang=ja
+```
+
+## 注意
+
+- 徽章是 SVG 外链，不支持 iframe；`img` 与 Markdown 图片语法均可。
+- 文字已转为矢量轮廓，图标也已内嵌，渲染结果不依赖用户设备字体。
+- 只设置 `height` 即可，宽度会按原始比例自动缩放；同时写死 `width` 反而可能压扁徽章。
+- 若需新增语言或改动文案，请修改 Figma 设计稿（节点 `1571:4886`），按 `Theme={Light|Dark}, Lang={zh|en|ja}` 逐个导出 SVG，覆盖 `src/assets/badge/{theme}-{lang}.svg`。

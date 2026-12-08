@@ -1,0 +1,72 @@
+---
+title: 通知扩展
+description: 为 Class Widgets 2 插件注册自定义通知提供者，接入灵动通知与系统通知。
+---
+
+## 注册提供者
+
+```python
+provider = self.api.notification.register_provider(
+    provider_id="com.example.notice",
+    name="Example Notice",
+    icon="assets/icon.png",
+    use_system_notify=True,
+)
+```
+
+每个提供者对应一个通知来源，会出现在“设置” > “通知” > “提供者”中，由用户单独开关。
+
+## 推送
+
+```python
+from ClassWidgets.SDK import NotificationLevel
+
+provider.push(
+    NotificationLevel.INFO,
+    "Hello",
+    "Plugin loaded",
+    4000,
+    True,
+)
+```
+
+| 参数 | 说明 |
+|:-----|:-----|
+| `level` | 通知级别 |
+| `title` | 标题 |
+| `message` | 内容；可为空 |
+| `duration` | 显示时长，毫秒；`0` 表示常驻 |
+| `closable` | 是否允许关闭 |
+
+## 级别
+
+| 值 | 名称 | 用途 |
+|:---|:-----|:-----|
+| `0` | `INFO` | 普通提示 |
+| `1` | `ANNOUNCEMENT` | 上下课、状态提醒 |
+| `2` | `WARNING` | 警告与风险 |
+| `3` | `SYSTEM` | 系统消息 |
+
+## 数据结构
+
+```python
+NotificationData(
+    provider_id="com.example.notice",
+    level=0,
+    title="Hello",
+    message="Plugin loaded",
+    icon=None,
+    duration=4000,
+    closable=True,
+    silent=False,
+    use_system=False,
+)
+```
+
+`notification.pushed` 信号返回同一结构的字典。
+
+## 约束
+
+- `provider_id` 必须唯一。
+- 用户关闭该提供者后，`push()` 不再派发。
+- `use_system_notify` 只声明支持系统通知，是否使用由用户配置决定。

@@ -1,0 +1,139 @@
+---
+title: 课程表数据与导入
+description: Class Widgets 2 课程表 JSON 文件结构与日历等格式的导入方式。
+---
+
+## 文件结构
+
+```json
+{
+  "meta": {
+    "id": "meta_uuid",
+    "version": 1,
+    "maxWeekCycle": 2,
+    "startDate": "2026-09-01"
+  },
+  "subjects": [],
+  "days": [],
+  "overrides": []
+}
+```
+
+| 字段 | 说明 |
+|:-----|:-----|
+| `meta.maxWeekCycle` | 轮换周期周数 |
+| `meta.startDate` | 学期开始日期；通常为周一 |
+| `subjects` | 学科列表 |
+| `days` | 时间线 |
+| `overrides` | 指定周或指定日期的课程覆盖 |
+
+## Subject
+
+```json
+{
+  "id": "subject_uuid",
+  "name": "Mathematics",
+  "simplifiedName": "Math",
+  "teacher": "Prof. Smith",
+  "icon": "ic_fluent_ruler_24_regular",
+  "color": "#0000FF",
+  "location": "Room 9101",
+  "isLocalClassroom": true
+}
+```
+
+## Timeline
+
+`days` 中的一项是一条时间线。
+
+```json
+{
+  "id": "day_uuid",
+  "dayOfWeek": [1],
+  "weeks": "all",
+  "entries": []
+}
+```
+
+| 字段 | 说明 |
+|:-----|:-----|
+| `dayOfWeek` | `1` 到 `7` |
+| `weeks` | 周规则 |
+| `date` | 指定日期；存在时优先按日期匹配 |
+| `entries` | 时间槽 |
+
+## Entry
+
+```json
+{
+  "id": "entry_uuid",
+  "type": "class",
+  "startTime": "08:00",
+  "endTime": "08:40",
+  "subjectId": "subject_uuid",
+  "title": null
+}
+```
+
+| `type` | 说明 |
+|:-------|:-----|
+| `class` | 课程 |
+| `break` | 课间 |
+| `activity` | 活动 |
+| `free` | 空闲 |
+| `preparation` | 预备 |
+
+## Override
+
+`overrides` 用 `entryId` 指向时间槽，替换指定周的课程。
+
+```json
+{
+  "id": "override_uuid",
+  "entryId": "entry_uuid",
+  "dayOfWeek": [1],
+  "weeks": "even",
+  "subjectId": "subject_uuid",
+  "title": null,
+  "startTime": null,
+  "endTime": null
+}
+```
+
+## weeks
+
+| 形式 | 示例 | 说明 |
+|:-----|:-----|:-----|
+| 字符串 | `"all"` / `"odd"` / `"even"` | 每周、单周、双周 |
+| 整数 | `2` | 周期内第 `2` 周 |
+| 整数列表 | `[2, 4, 6]` | 绝对教学周 |
+
+## 读取与更新
+
+```python
+schedule = self.api.schedule.get()
+self.api.schedule.update(schedule_dict)
+self.api.schedule.reload()
+```
+
+`schedule.get()` 返回 `ScheduleData`；`schedule.update()` 接受与文件同结构的字典。
+
+## 课程表管理
+
+```python
+self.api.schedulemanagement.list()
+self.api.schedulemanagement.switch("default")
+self.api.schedulemanagement.add("New Schedule")
+self.api.schedulemanagement.save("default")
+```
+
+## 导入格式
+
+| 格式 | 扩展名 |
+|:-----|:-------|
+| Class Widgets 2 | `.json` |
+| Class Widgets 1 | `.json` |
+| CSES | `.yml` / `.yaml` |
+| iCalendar | `.ics` / `.ical` |
+
+ICS 导入为 Beta。当前不处理全天事件、跨天事件、已取消事件、月度重复和年度重复。

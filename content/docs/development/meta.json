@@ -1,0 +1,20 @@
+{
+  "title": "开发文档",
+  "pages": [
+    "index",
+    "overview",
+    "quick-start",
+    "plugin-manifest",
+    "plugin-lifecycle",
+    "api-overview",
+    "widgets",
+    "settings-and-actions",
+    "notifications",
+    "schedule-data",
+    "themes",
+    "debugging",
+    "packaging",
+    "versioning",
+    "download-badge"
+  ]
+}

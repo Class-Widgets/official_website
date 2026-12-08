@@ -1,0 +1,63 @@
+---
+title: 生命周期与加载
+description: 了解 Class Widgets 2 插件的加载、初始化、启用与卸载生命周期。
+---
+
+## 生命周期
+
+```python
+from ClassWidgets.SDK import CW2Plugin, PluginAPI
+
+
+class Plugin(CW2Plugin):
+    def __init__(self, api: PluginAPI) -> None:
+        super().__init__(api)
+
+    def on_load(self) -> None:
+        super().on_load()
+        # 注册 Widget、设置页、通知提供者、Action、快捷方式
+
+    def on_unload(self) -> None:
+        # 清理自有资源
+        pass
+```
+
+| 阶段 | 说明 |
+|:-----|:-----|
+| `__init__(api)` | 初始化对象和本地状态 |
+| `on_load()` | 注册资源；必须调用 `super().on_load()` |
+| `on_unload()` | 清理资源 |
+
+## 可用属性
+
+| 属性 | 说明 |
+|:-----|:-----|
+| `self.api` | `PluginAPI` 实例 |
+| `self.pid` | 插件 ID；`on_load()` 中由 `meta.id` 赋值 |
+| `self.meta` | `cwplugin.json` 内容 |
+| `self.PATH` | 插件根目录 |
+
+## 加载顺序
+
+1. 扫描外部插件目录，读取 `cwplugin.json`。
+2. 校验必填字段和 `api_version`。
+3. 导入 `entry` 指定文件。
+4. 实例化 `Plugin`，注入 `PATH` 和 `meta`。
+5. 调用 `on_load()`。
+
+`api_version` 不兼容时，插件仍会出现在列表中，但会被标记为不兼容。
+
+## 失败阶段
+
+加载失败会记录 `stage`：
+
+- `scan`：清单缺失或字段不合法
+- `entry`：入口文件不存在
+- `import`：导入入口文件失败
+- `execute`：执行入口文件失败
+- `instantiate`：实例化 `Plugin` 失败
+- `on_load`：`on_load()` 抛出异常
+
+## 插件上下文
+
+`WidgetsAPI.register()`、`ConfigAPI.register_plugin_model()`、`UiAPI.register_settings_page()`、`UiAPI.register_shortcut()`、`NotificationAPI.register_provider()` 只能在 `on_load()` 期间调用，调用时依赖当前插件上下文。

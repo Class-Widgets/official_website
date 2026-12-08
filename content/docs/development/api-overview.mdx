@@ -1,0 +1,111 @@
+---
+title: API 总览
+description: Class Widgets 2 插件 API 总览：Widget、通知、课程表、配置与应用的统一入口。
+---
+
+## 入口
+
+所有能力从 `PluginAPI` 进入。
+
+```python
+self.api.widgets
+self.api.notification
+self.api.schedule
+self.api.schedulemanagement
+self.api.globalconfig
+self.api.application
+self.api.diagnostics
+self.api.theme
+self.api.runtime
+self.api.config
+self.api.automation
+self.api.actions
+self.api.ui
+```
+
+## 选择
+
+| 需求 | 接口 |
+|:-----|:-----|
+| 添加 Widget | `widgets.register()` |
+| 添加插件设置页 | `ui.register_settings_page()` |
+| 添加托盘快捷方式 | `ui.register_shortcut()` |
+| 定义全局 Action | `actions.register()` / `actions.get()` |
+| 保存插件配置 | `config.register_plugin_model()` |
+| 读取当前课程与时间 | `runtime` |
+| 读取或更新当前课程表 | `schedule` |
+| 切换、列出、新建课程表 | `schedulemanagement` |
+| 发送通知 | `notification.register_provider()` |
+| 读取应用信息或重启 | `application` |
+| 读取日志 | `diagnostics.get_logs()` |
+| 获取当前主题 | `theme.current()` |
+| 注册自动化任务 | `automation.register()` |
+| 读取或锁定全局配置 | `globalconfig` |
+
+## 返回结构
+
+`runtime.current_entry`：
+
+```json
+{
+  "id": "entry_uuid",
+  "type": "class",
+  "startTime": "08:00",
+  "endTime": "08:40",
+  "subjectId": "subject_uuid",
+  "title": null
+}
+```
+
+`runtime.current_subject`：
+
+```json
+{
+  "id": "subject_uuid",
+  "name": "Mathematics",
+  "simplifiedName": "Math",
+  "teacher": "Prof. Smith",
+  "icon": "ic_fluent_ruler_24_regular",
+  "color": "#0000FF",
+  "location": "Room 9101",
+  "isLocalClassroom": true
+}
+```
+
+`runtime.remaining_time`：
+
+```json
+{ "minute": 12, "second": 30 }
+```
+
+`application.get_info()`：
+
+```json
+{
+  "name": "ClassWidgets_2",
+  "version": "2.0.0",
+  "channel": "alpha",
+  "pluginApiVersion": "0.7.0",
+  "platform": "..."
+}
+```
+
+## Runtime 状态
+
+`runtime.current_status` 取值：
+
+- `class`
+- `break`
+- `activity`
+- `free`
+- `preparation`
+
+## 信号
+
+| 信号 | 说明 |
+|:-----|:-----|
+| `runtime.updated` | 时间或课程状态更新 |
+| `runtime.statusChanged` | 当前状态变化；参数为状态字符串 |
+| `runtime.entryChanged` | 当前条目变化；参数为条目字典，空字典表示无条目 |
+| `theme.changed` | 主题变化；参数为主题 ID |
+| `notification.pushed` | 有通知被推送；参数为通知字典 |

@@ -1,2 +1,13 @@
-pnpm-lock.yaml
-pnpm-workspace.yaml
+build/
+dist/
+node_modules/
+.astro/
+.cache/
+.react-router/
+package-lock.json
+public/2/releases.json
+public/version.json
+public/downloadbadge/index.html
+content/
+*.md
+*.mdx

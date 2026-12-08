@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --color-primary-500: #1fb6e0;
+  --text: #101216;
+  --text-strong: #101216;
+  --text-muted: rgb(16 18 22 / 48%);
+  --border: rgb(0 0 0 / 4%);
+  --border-strong: rgb(0 0 0 / 8%);
+  --pill-bg: rgb(251 250 255 / 60%);
+  --pill-bg-panel: rgb(250 250 251 / 90%);
+  --pill-bg-hover: rgb(238 238 238 / 60%);
+  --pill-bg-active: rgb(221 221 221 / 30%);
+  --pill-primary-bg: rgb(58 187 223 / 70%);
+  --pill-primary-bg-hover: rgb(58 187 223 / 84%);
+  --pill-primary-bg-active: rgb(32 169 206 / 90%);
+  --pill-shadow: rgb(75 75 75 / 6%);
+  --border-gradient: linear-gradient(
+    135deg,
+    #fff 0%,
+    rgb(255 255 255 / 0%) 46%,
+    rgb(255 255 255 / 0%) 56%,
+    #fff 100%
+  );
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: "Sarasa UI SC", "Sarasa SC", "Inter", "Microsoft YaHei UI", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+@theme inline {
+  --color-accent: var(--color-primary-500);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  body {
+    @apply m-0;
+    background: #f6f6f6;
+    color: var(--text);
+  }
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button,
+  a {
+    touch-action: manipulation;
+  }
+  button:enabled,
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+  :focus-visible {
+    outline: 2px solid #1695b9;
+    outline-offset: 5px;
+  }
+  ::selection {
+    background: #b2e8f6;
+  }
+}
