@@ -17,6 +17,10 @@ export default {
   buildEnd: async ({ reactRouterConfig }) => {
     const clientDir = path.join(reactRouterConfig.buildDirectory, "client");
     if (!fs.existsSync(clientDir)) return;
+    fs.copyFileSync(
+      path.join(clientDir, "__spa-fallback.html"),
+      path.join(clientDir, "404.html"),
+    );
     fs.writeFileSync(path.join(clientDir, "sitemap.xml"), buildSitemapXml(), "utf8");
   },
 } satisfies Config;

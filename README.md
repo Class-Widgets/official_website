@@ -23,7 +23,7 @@ npm run build
 
 WebStorm 可直接在根目录 `package.json` 的 npm Scripts 中运行 `dev`。
 
-静态产物位于 `build/client`。首页、`/download`、`/community` 和 `/docs` 在构建时预渲染，不需要运行生产服务端。托管时需将未匹配的路径回退到 `__spa-fallback.html`，而不是预渲染的 `index.html`，否则 404 页面会叠加在首页内容上。EdgeOne 的对应规则见根目录 `edgeone.json`。
+静态产物位于 `build/client`。首页、`/download`、`/community` 和 `/docs` 在构建时预渲染，不需要运行生产服务端。构建时将 SPA shell 复制为 `404.html`，供静态托管处理未匹配路径。EdgeOne 上不要配置 `/*` 到 SPA shell 的普通重写，否则 JavaScript、样式和校验文件也会返回 HTML，导致页面白屏。
 
 对了我们还有个不错的徽章（不仅支持深浅色还有多语言哦）！具体请参照 [开发文档-下载徽章](https://cw.rinlit.cn/docs/development/download-badge)
 
