@@ -5,6 +5,7 @@ node_modules/
 .cache/
 .react-router/
 package-lock.json
+react-router.config.ts
 public/2/releases.json
 public/version.json
 public/downloadbadge/index.html

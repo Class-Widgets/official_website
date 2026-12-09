@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Config } from "@react-router/dev/config";
-import { getBadgeVariants } from "~/lib/download-badge";
-import { buildSitemapXml, getAllPrerenderPaths } from "~/lib/docs-paths";
+import { getBadgeVariants } from "./src/lib/download-badge";
+import { buildSitemapXml, getAllPrerenderPaths } from "./src/lib/docs-paths";
 
 export default {
   appDirectory: "src",
