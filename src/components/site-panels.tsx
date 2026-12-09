@@ -15,6 +15,8 @@ import {
 
 const REPOSITORY = "https://github.com/RinLit-233-shiroko/Class-Widgets-2";
 const DOCS = "/docs";
+const RELEASE_MANIFEST = "/2/releases.json";
+const WINDOWS_INSTALLER_MIN_VERSION = "2.0.1.0";
 interface Release {
   version: string;
   url: Record<string, string | undefined>;
@@ -22,12 +24,6 @@ interface Release {
 interface Releases {
   release: Release;
   alpha: Release;
-}
-interface GitHubRelease {
-  tag_name: string;
-  prerelease: boolean;
-  draft: boolean;
-  assets: { name: string; browser_download_url: string }[];
 }
 
 type DownloadPlatform = "windows" | "macos";
@@ -123,36 +119,70 @@ function detectPlatform(): DownloadPlatform {
   return "windows";
 }
 
-function readReleases(data: unknown): Releases {
-  if (!Array.isArray(data)) throw new Error("Invalid GitHub releases data");
-  const entries = data as GitHubRelease[];
-  const stableRelease = entries.find((entry) => !entry.draft && !entry.prerelease);
-  const previewRelease = entries.find((entry) => !entry.draft && entry.prerelease);
-  if (!stableRelease || !previewRelease) throw new Error("Release channels are unavailable");
+function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
 
-  const toRelease = (entry: GitHubRelease): Release => {
-    const assets = Object.fromEntries(
-      entry.assets.map((asset) => [asset.name.toLowerCase(), asset.browser_download_url]),
-    );
-    const windowsInstaller = Object.entries(assets).find(([name]) =>
-      /^classwidgets.*-win-installer\.exe$/i.test(name),
-    )?.[1];
-    const windowsPortable = assets["classwidgets-2-windows.zip"];
-    const url = {
-      windows: windowsInstaller ?? windowsPortable,
-      windowsInstaller,
-      windowsPortable,
-      macosArm64: assets["classwidgets-2-macos-arm64.dmg"],
-      macosX64: assets["classwidgets-2-macos-x64.dmg"],
-    };
-    if (!entry.tag_name || !url.windows) throw new Error("Windows release package is unavailable");
-    if (Object.values(url).some((assetUrl) => assetUrl && !/^https:\/\//.test(assetUrl))) {
-      throw new Error("Invalid release asset URL");
-    }
-    return { version: entry.tag_name, url };
+function readReleaseChannel(value: unknown): Release {
+  if (!value || typeof value !== "object") throw new Error("Invalid release channel data");
+  const entry = value as { version?: unknown; url?: unknown };
+  const urls =
+    entry.url && typeof entry.url === "object" ? (entry.url as Record<string, unknown>) : {};
+  const windows = urls.windows;
+  if (typeof entry.version !== "string" || !entry.version) {
+    throw new Error("Invalid release version");
+  }
+  if (typeof windows !== "string" || !isHttpsUrl(windows)) {
+    throw new Error("Invalid Windows release URL");
+  }
+  return { version: entry.version, url: { windows } };
+}
+
+function readManifest(data: unknown): Releases {
+  if (!data || typeof data !== "object") throw new Error("Invalid release manifest");
+  const manifest = data as Record<string, unknown>;
+  return {
+    release: readReleaseChannel(manifest.release),
+    alpha: readReleaseChannel(manifest.alpha),
   };
+}
 
-  return { release: toRelease(stableRelease), alpha: toRelease(previewRelease) };
+function versionParts(version: string): number[] {
+  return version.match(/\d+/g)?.map(Number) ?? [];
+}
+
+function compareVersions(left: string, right: string): number {
+  const leftParts = versionParts(left);
+  const rightParts = versionParts(right);
+  const length = Math.max(leftParts.length, rightParts.length);
+  for (let index = 0; index < length; index += 1) {
+    const difference = (leftParts[index] ?? 0) - (rightParts[index] ?? 0);
+    if (difference !== 0) return difference;
+  }
+  return 0;
+}
+
+function supportsWindowsInstaller(version: string, channel: ReleaseChannel): boolean {
+  if (channel === "alpha") return true;
+  return compareVersions(version, WINDOWS_INSTALLER_MIN_VERSION) > 0;
+}
+
+function releaseAssetUrl(version: string, assetName: string): string {
+  return `${REPOSITORY}/releases/download/${encodeURIComponent(version)}/${assetName}`;
+}
+
+function buildWindowsInstallerUrl(version: string): string {
+  return releaseAssetUrl(version, `ClassWidgets-${version}-Win-Installer.exe`);
+}
+
+function macAssetUrl(version: string, architecture: MacArchitecture): string {
+  const name =
+    architecture === "arm64" ? "ClassWidgets-2-macOS-ARM64.dmg" : "ClassWidgets-2-macOS-X64.dmg";
+  return releaseAssetUrl(version, name);
 }
 
 export function DownloadContent({ copy, locale }: { copy: Copy; locale: Locale }) {
@@ -178,24 +208,41 @@ export function DownloadContent({ copy, locale }: { copy: Copy; locale: Locale }
   }, []);
   useEffect(() => {
     const controller = new AbortController();
-    fetch("https://api.github.com/repos/RinLit-233-shiroko/Class-Widgets-2/releases?per_page=30", {
+    fetch(RELEASE_MANIFEST, {
       signal: controller.signal,
       cache: "no-cache",
-      headers: { Accept: "application/vnd.github+json" },
     })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       })
       .then((data: unknown) => {
-        setResult({ data: readReleases(data), error: false });
+        setResult({ data: readManifest(data), error: false });
       })
       .catch((error: Error) => {
         if (error.name !== "AbortError") setResult({ data: null, error: true });
       });
     return () => controller.abort();
   }, [request]);
-  const release = result.data?.[channel];
+  const manifestRelease = result.data?.[channel];
+  const releaseVersion = manifestRelease?.version;
+  const release: Release | undefined =
+    releaseVersion && manifestRelease
+      ? {
+          version: releaseVersion,
+          url: {
+            windows: supportsWindowsInstaller(releaseVersion, channel)
+              ? buildWindowsInstallerUrl(releaseVersion)
+              : manifestRelease.url.windows,
+            windowsInstaller: supportsWindowsInstaller(releaseVersion, channel)
+              ? buildWindowsInstallerUrl(releaseVersion)
+              : undefined,
+            windowsPortable: manifestRelease.url.windows,
+            macosArm64: macAssetUrl(releaseVersion, "arm64"),
+            macosX64: macAssetUrl(releaseVersion, "x64"),
+          },
+        }
+      : undefined;
   const downloadUrl = (url: string | undefined) => resolveDownloadUrl(url, route);
   const otherMacArchitecture = macArchitecture === "arm64" ? "x64" : "arm64";
   const windowsInstallerUrl = downloadUrl(release?.url.windowsInstaller);

@@ -286,7 +286,7 @@ npm run build
 
 ## 下载数据
 
-下载窗口始终读取 `/2/releases.json`，源文件保持在仓库的 `public/2/releases.json`，字段结构为 `release` / `alpha` → `version` / `url`。仅展示数据中实际提供的下载 URL，不拼接文件名，也不添加代理前缀。现有版本更新 workflow 的源文件路径保留。
+下载窗口始终读取 `/2/releases.json`，源文件保持在仓库的 `public/2/releases.json`，字段结构为 `release` / `alpha` → `version` / `url`。版本号与 Windows ZIP 地址以该文件为准；预览通道始终提供安装器，正式通道在版本高于 `2.0.1.0` 时提供，安装器与 macOS 资源地址按版本号推导。下载链接仍可经过代理前缀，现有版本更新 workflow 的源文件路径保留。
 
 Vite 的 `publicDir` 指向根目录 `public`，该目录内容会原样进入静态产物。
 
